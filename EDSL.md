@@ -54,3 +54,29 @@ As a result, the various `ExtractOp`s are ultimately lowered based on this repre
 - `ExtractOffsetOp` is lowered to a constant zero.
 - `ExtractSizesOp` is lowered to the corresponding tensor sizes.
 - `ExtractStridesOp` computes the stride for each dimension based on the tensor sizes, assuming a row-major layout.
+
+## Setup
+
+The current EDSL implementation depends on a customized `llvm-project` build with Python bindings. Since the development version is still unstable, we recommend installing it inside a virtual environment to avoid affecting your system setup. You can follow the steps below to obtain and install it.
+
+```bash
+git clone https://github.com/triton-lang/llvm-project.git
+git checkout triton-3.5
+```
+
+Next, build it from source. Make sure your environment already has all the required dependencies for compiling `llvm-project`. Then, compile it using the following commands
+```bash
+cmake -G Ninja -B build -S llvm -DLLVM_ENABLE_PROJECTS="mlir;llvm;lld" -DLLVM_TARGETS_TO_BUILD="host;NVPTX;AMDGPU" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DLLVM_ENABLE_LLD=ON -DMLIR_ENABLE_BINDINGS_PYTHON=ON
+cmake --build build
+```
+
+After the build completes, you should be able to find the generated Python artifacts under `build/tools/mlir/python_packages/mlir_core/mlir/`. Next, you need to make them available to your Python interpreter. A safer approach is to do this by setting environment variables
+```bash
+export PYTHONPATH=<LLVM_PROJECT_PREFIX_PATH>/build/tools/mlir/python_packages/mlir_core/mlir/:${PYTHONPATH}
+```
+If you are confident that it will not affect your host environment, you may also directly link it into your Python package manager
+```bash
+ln -s <LLVM_PROJECT_PREFIX_PATH>/build/tools/mlir/python_packages/mlir_core/mlir/ <PYTHON_PREFIX_PATH>/lib64/python3.10/site-packages/mlir
+```
+
+In the future, we plan to release our own managed `llvm-project` wheel package with Python bindings.
