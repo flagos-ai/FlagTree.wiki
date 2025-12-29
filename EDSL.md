@@ -82,26 +82,22 @@ ln -s <LLVM_PROJECT_PREFIX_PATH>/build/tools/mlir/python_packages/mlir_core/mlir
 In the future, we plan to release our own managed `llvm-project` wheel package with Python bindings.
 
 
-## Building the LLVM Wheel Package
+## Setup ———— by Building the LLVM Wheel Package
 ### 1. Install Prerequisites
-bash
 ```
 apt install clang-16
 ```
 ### 2. Clone the LLVM Wheel Builder
-bash
 ```
 git clone --recursive https://github.com/starrryz/llvm-wheel.git 
 cd llvm-wheel
 ```
 ### 3. Build the Wheel Package
-bash
 ```
 python -m build -w
 ```
 This tool is used to build and package the corresponding version of LLVM into a wheel package. The default LLVM version is from: https://github.com/flagos-ai/llvm-project/tree/triton-3.5
 ### 4. Install the LLVM Wheel
-bash
 ```
 pip install ./dist/llvm_wheel-0.1.0-cp312-cp312-linux_x86_64.whl --force-reinstall
 ```
@@ -114,18 +110,15 @@ git clone --branch triton_v3.5_edsl https://github.com/flagos-ai/flagtree.git
 ```
 ### 2. Install Dependencies
 Install system dependencies (ensure you use the correct python3.x version):
-bash
 ```
 apt install zlib1g zlib1g-dev libxml2 libxml2-dev  # Ubuntu
 ```
 ### 3. Install Python Dependencies
-bash
 ```
 cd python
 python3 -m pip install -r requirements.txt
 ```
 ### 4. Install FlagTree Package
-bash
 ```
 python3 -m pip install . --no-build-isolation -v
 ```
