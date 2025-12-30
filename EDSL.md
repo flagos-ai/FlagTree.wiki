@@ -80,6 +80,7 @@ ln -s <LLVM_PROJECT_PREFIX_PATH>/build/tools/mlir/python_packages/mlir_core/mlir
 ```
 
 ~~In the future, we plan to release our own managed `llvm-project` wheel package with Python bindings.~~
+
 now we implement it, see below
 
 ### Setup —— by Building the LLVM Wheel Package
