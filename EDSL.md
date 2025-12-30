@@ -87,7 +87,7 @@ now we implement it, see below
 #### Building LLVM Wheel
 1. Install Prerequisites
 ```
-apt install clang-16
+apt install clang
 ```
 2. Clone the LLVM Wheel Builder && Build the Wheel Package
 ```
