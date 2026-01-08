@@ -51,7 +51,7 @@ TBD
 
 | Hint Name | TL Operation | Description | Branch |
 |-----------|--------------|-------------|--------|
-| `shared_memory` | `tl.load` | Converts a global memory load operation to an asynchronous copy to shared memory, then loads from shared memory. This optimization improves performance by utilizing shared memory for frequently accessed data. The load must be at least 4 bytes and convertible to async load. | `triton_v3.5.x` |
+| `shared_memory` | `tl.load` | Converts a global memory load operation to an asynchronous copy to shared memory, then loads from shared memory. The load must be at least 4 bytes and convertible to async load. | `triton_v3.5.x` |
 
 ### Ascend Backend
 
@@ -63,4 +63,5 @@ TBD
 
 | Hint Name | TL Operation | Description | Branch |
 |-----------|--------------|-------------|--------|
-| TBD | TBD | TBD | TBD |
+| `dma` | `tl.load` | Enables asynchronous DMA transfers for improved performance. Lowers `memref.copy` operations to `memref.dma_start` and `memref.dma_wait` operations. Requires stride-1 memory access patterns. | `triton_v3.3.x` |
+| `shared_memory` | `tl.load` | Loads data into shared memory for faster access. Allocates shared memory (memory space 8) with size 4x (for AIPUcore parallel) the original tensor shape and copies data from global memory. | `triton_v3.3.x` |
