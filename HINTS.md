@@ -1,3 +1,66 @@
 # HINTS
 
-xxx
+## Introduction
+
+FlagTree introduces a non-invasive performance hints injection mechanism that enables hardware-aware optimizations while maintaining **full compatibility with native Triton code**. The mechanism is simple: programmers add inline comments (`#@hint: <hint_name>`) to the corresponding Triton operations (e.g., `tl.load`) to provide hardware-aware optimization hints. These hints are encoded as MLIR attributes during compilation, enabling the mid-end and backend to apply hardware-aware optimizations and multi-platform dynamic adaptation based on an elastic verification strategy.
+
+This mechanism has the following characteristics:
+
+- **Native Compatibility**: Hints are optional—kernels remain valid Triton and run correctly with the original Triton compiler.
+
+- **Low Learning Overhead**: Hints are added via lightweight comments (`flagtree_hints`) without changing core Triton syntax.
+
+- **Stronger Compiler Extensibility**: New optimizations can be introduced by evolving hint schemas and MLIR attributes, avoiding language-level op/syntax extensions.
+
+- **Stronger Performance Capability**: Hardware-aware hints unlock additional compiler optimizations to better utilize hardware features.
+
+
+## Installation
+
+Please refer to the README in the corresponding branch for installation instructions. 
+
+## Usage
+
+Hints are added as inline comments in Triton code using the `#@hint:` prefix. Place the hint comment on the same line as the Triton operation:
+
+```python
+import triton
+import triton.language as tl
+
+@triton.jit
+def kernel(x_ptr, y_ptr, N):
+    pid = tl.program_id(0)
+    x = tl.load(x_ptr + pid)  #@hint: shared_memory
+    y = x + 1
+    tl.store(y_ptr + pid, y)
+```
+
+The format is `#@hint: <hint_name>`, where `<hint_name>` is the specific hint supported by your backend. See the [Appendix](#appendix-supported-hints) for available hints per backend.
+
+## Implementation
+
+TBD
+
+## Future Plans
+
+TBD
+
+## Appendix: Supported Hints
+
+### NVGPU Backend
+
+| Hint Name | TL Operation | Description | Branch |
+|-----------|--------------|-------------|--------|
+| `shared_memory` | `tl.load` | Converts a global memory load operation to an asynchronous copy to shared memory, then loads from shared memory. This optimization improves performance by utilizing shared memory for frequently accessed data. The load must be at least 4 bytes and convertible to async load. | `triton_v3.5.x` |
+
+### Ascend Backend
+
+| Hint Name | TL Operation | Description | Branch |
+|-----------|--------------|-------------|--------|
+| TBD | TBD | TBD | TBD |
+
+### AIPU Backend
+
+| Hint Name | TL Operation | Description | Branch |
+|-----------|--------------|-------------|--------|
+| TBD | TBD | TBD | TBD |
