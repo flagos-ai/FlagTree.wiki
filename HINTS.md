@@ -43,7 +43,13 @@ TBD
 
 ## Future Plans
 
-TBD
+- **Lowering and TLE Integration**: Align the hints lowering pipeline with [TLE](https://github.com/flagos-ai/FlagTree/wiki/TLE), so that hint-driven transformations can seamlessly compose with existing TLE passes and codegen.
+
+- **Unified Registration and Lowering Interface**: Introduce a backend-agnostic registry for hint definitions, verification, and lowering hooks. This provides a single place to manage per-backend hint support, schemas, and lowering behavior.
+
+- **Hint AST for Richer Expressions**: Design a structured hint AST that allows comments to reference variables (e.g., compile-time constants or derived values) instead of only raw strings, improving expressiveness while keeping the source code Triton-compatible.
+
+- **Debuggability**: Add optional debug traces and diagnostics for hint parsing, propagation, and lowering, controlled via environment variables to keep the default path clean.
 
 ## Appendix: Supported Hints
 
