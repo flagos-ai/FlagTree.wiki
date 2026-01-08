@@ -9,6 +9,7 @@ In response to the development challenges of Triton, we have proposed TLE (Trito
 TLE is located in the middle layer of the AI ecosystem, with the upper layer connecting to AI frameworks through graph compilers and operator libraries, and the lower layer interfacing with various hardware Runtimes.
 
 <img alt="TLE Architecture" src="https://github.com/user-attachments/assets/db67c06d-ed56-45db-8f38-f471c0d9ba70" />
+
 **TLE-Lite** is a lightweight extension of Triton, with all features compatible with various hardware backends , requiring only minor modifications to the original Triton kernels to achieve significant performance improvements. It is mainly targeted at algorithm engineers and scenarios of rapid performance optimization. 
 
 **TLE-Struct** abstracts by clustering according to the hardware architecture, classifies (e.g., GPGPU, DSA) to provide extensions , meeting the needs of further Performance optimization. Developers need to have a certain understanding of the characteristics and optimization techniques of the target hardware.
