@@ -57,7 +57,9 @@ TBD
 
 | Hint Name | TL Operation | Description | Branch |
 |-----------|--------------|-------------|--------|
-| TBD | TBD | TBD | TBD |
+| `dot_pad_only_k` | `tl.load` | Optimizes matrix multiplication performance by padding only the K dimension for dot operations. Equivalent to `tl.compile_hint(tensor, "dot_pad_only_k")` in triton-ascend. | triton_v3.2.x_ascend_hints |
+| `bind_sub_block` | `for` loop | Optimizes parallel execution by binding loop iterations to sub-blocks. Equivalent to `tl.parallel(..., bind_sub_block=True)` in triton-ascend. | triton_v3.2.x_ascend_hints |
+| `multibuffer` | `tl.load` | Enables multi-buffering optimization to overlap data transfer and computation (fixed to 2 buffer copies). Equivalent to `tl.multibuffer(tensor, 2)` or `tl.compile_hint(tensor, "multi_buffer", 2)` in triton-ascend. | triton_v3.2.x_ascend_hints |
 
 ### AIPU Backend
 
