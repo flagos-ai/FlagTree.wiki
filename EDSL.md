@@ -1,16 +1,16 @@
-# EDSL (TLE-Raw)
+# EDSL
 
 ## Design
 
 ### Motivation
 
-TBD
+The EDSL is the experimental implementation of TLE-Raw.
 
 ### Structure
 
 ![EDSL Structure](https://raw.githubusercontent.com/wiki/flagos-ai/flagtree/assets/edsl-framework.png)
 
-The main compilation pipeline of the EDSL is divided into two parts. On the one hand, the compiler compiles EDSL kernels and extracts the generated code as strings. On the other hand, we establish a pipeline to inject the compiled MLIR strings into the original Triton IR. The EDSL is the expermental implementation of TLE-Raw.
+The main compilation pipeline of the EDSL is divided into two parts. On the one hand, the compiler compiles EDSL kernels and extracts the generated code as strings. On the other hand, we establish a pipeline to inject the compiled MLIR strings into the original Triton IR. 
 
 #### EDSL Kernel Compilation
 
