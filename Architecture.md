@@ -66,12 +66,7 @@ flagtree/
 │   └── test/                   # Test code (not in code path)
 │       └── tle/                # TLE tests
 │           ├── integration/    # Integration tests
-│           │   ├── test_tle_gemm.py
-│           │   ├── test_tle_local_store.py
-│           │   ├── test_tle_pipeline_e2e.py
-│           │   └── test_tle_tma_copy.py
 │           ├── unit/           # Unit tests
-│           │   └── test_tle.py
 │           └── run_tests.py
 │
 └── third_party/              
