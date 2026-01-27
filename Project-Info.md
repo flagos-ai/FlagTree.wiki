@@ -6,6 +6,8 @@
 
 **Main Repository**: [flagtree](https://github.com/flagos-ai/flagtree)
 
+**Official Document**:[docs](https://docs.flagos.io/projects/FlagTree/en/latest/)
+
 ## Branch Organization
 
 FlagTree uses a multi-branch strategy to support different backends, each based on different Triton versions due to vendor-specific constraints. All main branches are protected and have equal status.
