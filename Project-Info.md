@@ -67,6 +67,10 @@ See the main [README](https://github.com/flagos-ai/flagtree/blob/main/README.md)
 
 ## Documentation Locations
 
+### Official Document
+
+- **FlagTree Tutorial**: https://github.com/flagos-ai/docs/tree/main/course/tutorial/FlagTree
+- **FlagTree Documentation**: https://docs.flagos.io/projects/FlagTree/en/latest/index.html
 ### Wiki Documentation
 
 All documentation is maintained in this wiki:
@@ -78,7 +82,7 @@ All documentation is maintained in this wiki:
 
 ### External Documentation
 
-- **FlagTree Documentation**: https://github.com/flagos-ai/docs/tree/main/course/tutorial/FlagTree
+
 - **Triton Documentation**: [triton-lang.org](https://triton-lang.org/)
 - **MLIR Documentation**: [mlir.llvm.org](https://mlir.llvm.org/)
 
