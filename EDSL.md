@@ -61,7 +61,7 @@ The current EDSL implementation depends on a customized `llvm-project` build wit
 
 ```bash
 git clone https://github.com/triton-lang/llvm-project.git
-git checkout triton-3.5
+git checkout triton_3.6.x
 ```
 
 Next, build it from source. Make sure your environment already has all the required dependencies for compiling `llvm-project`. Then, compile it using the following commands
@@ -91,11 +91,11 @@ apt install clang
 ```
 2. Clone the LLVM Wheel Builder && Build the Wheel Package
 ```
-git clone --recursive https://github.com/starrryz/llvm-wheel.git 
+git clone --recursive https://github.com/flagos-ai/flagtree_mlir.git
 cd llvm-wheel
 python -m build -w
 ```
-This tool is used to build and package the corresponding version of LLVM into a wheel package. The default LLVM version is from: https://github.com/flagos-ai/llvm-project/tree/triton-3.5
+This tool is used to build and package the corresponding version of LLVM into a wheel package. The default LLVM version is from: https://github.com/flagos-ai/llvm-project/tree/triton_v3.6.x
 
 3. Install the LLVM Wheel
 ```
@@ -105,7 +105,7 @@ pip install ./dist/llvm_wheel-0.1.0-cp{}-cp{}-linux_x86_64.whl --force-reinstall
 After installing the LLVM wheel, you can proceed with FlagTree's own build process.
 1. Clone FlagTree Repository and Install Dependencies
 ```
-git clone --branch triton_v3.5_edsl https://github.com/flagos-ai/flagtree.git
+git clone --branch triton_v3.6.x https://github.com/flagos-ai/flagtree.git
 cd flagtree
 apt install zlib1g zlib1g-dev libxml2 libxml2-dev  # Ubuntu
 cd python
