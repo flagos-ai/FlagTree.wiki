@@ -705,6 +705,71 @@ Builtins provided by source:
 - `tle.dsa.max`
 - `tle.dsa.min`
 
+- Common signature: `tle.dsa.<op>(lhs, rhs, out)`
+- Compute model: elementwise binary op over DSA local buffers.
+- Shape rules:
+  - `lhs`, `rhs`, `out` must have the same rank and shape.
+  - No implicit broadcast is assumed in this API layer.
+- Dtype rules:
+  - Three operands should use the same dtype in practice.
+  - Integer dtypes are typical for index/count paths; float dtypes are typical for activation/math paths.
+- Memory-space rules:
+  - Buffers should be allocated in compatible DSA local spaces (for example UB/L1 combinations allowed by backend).
+  - Keep hot operands/results in local space to avoid extra GMEM traffic.
+
+Per-op semantics:
+
+- `tle.dsa.add(lhs, rhs, out)`: `out = lhs + rhs`
+- `tle.dsa.sub(lhs, rhs, out)`: `out = lhs - rhs`
+- `tle.dsa.mul(lhs, rhs, out)`: `out = lhs * rhs`
+- `tle.dsa.div(lhs, rhs, out)`: `out = lhs / rhs` (backend-dependent precision/rounding)
+- `tle.dsa.max(lhs, rhs, out)`: `out = max(lhs, rhs)`
+- `tle.dsa.min(lhs, rhs, out)`: `out = min(lhs, rhs)`
+
+In-place usage:
+
+- You can reuse the same output buffer across steps, for example `tle.dsa.mul(tmp, b, tmp)`.
+- Avoid aliasing inputs/outputs unless backend semantics explicitly allow it.
+
+Example 1: arithmetic chain `((a - b) * b) / scale`
+
+```python
+a_ub = tle.dsa.alloc([BM, BK], dtype=tl.float16, mem_addr_space=tle.dsa.ascend.UB)
+b_ub = tle.dsa.alloc([BM, BK], dtype=tl.float16, mem_addr_space=tle.dsa.ascend.UB)
+scale_ub = tle.dsa.alloc([BM, BK], dtype=tl.float16, mem_addr_space=tle.dsa.ascend.UB)
+tmp_ub = tle.dsa.alloc([BM, BK], dtype=tl.float16, mem_addr_space=tle.dsa.ascend.UB)
+out_ub = tle.dsa.alloc([BM, BK], dtype=tl.float16, mem_addr_space=tle.dsa.ascend.UB)
+
+tle.dsa.copy(a_ptrs, a_ub, [BM, BK])
+tle.dsa.copy(b_ptrs, b_ub, [BM, BK])
+tle.dsa.copy(scale_ptrs, scale_ub, [BM, BK])
+
+tle.dsa.sub(a_ub, b_ub, tmp_ub)      # tmp = a - b
+tle.dsa.mul(tmp_ub, b_ub, tmp_ub)    # tmp = tmp * b
+tle.dsa.div(tmp_ub, scale_ub, out_ub)  # out = tmp / scale
+
+tle.dsa.copy(out_ub, out_ptrs, [BM, BK])
+```
+
+Example 2: clamp by `max` + `min`
+
+```python
+x_ub = tle.dsa.alloc([BM, BK], dtype=tl.float16, mem_addr_space=tle.dsa.ascend.UB)
+floor_ub = tle.dsa.alloc([BM, BK], dtype=tl.float16, mem_addr_space=tle.dsa.ascend.UB)
+ceil_ub = tle.dsa.alloc([BM, BK], dtype=tl.float16, mem_addr_space=tle.dsa.ascend.UB)
+tmp_ub = tle.dsa.alloc([BM, BK], dtype=tl.float16, mem_addr_space=tle.dsa.ascend.UB)
+y_ub = tle.dsa.alloc([BM, BK], dtype=tl.float16, mem_addr_space=tle.dsa.ascend.UB)
+
+tle.dsa.copy(x_ptrs, x_ub, [BM, BK])
+tle.dsa.copy(floor_ptrs, floor_ub, [BM, BK])
+tle.dsa.copy(ceil_ptrs, ceil_ub, [BM, BK])
+
+tle.dsa.max(x_ub, floor_ub, tmp_ub)  # tmp = max(x, floor)
+tle.dsa.min(tmp_ub, ceil_ub, y_ub)   # y = min(tmp, ceil)
+
+tle.dsa.copy(y_ub, y_ptrs, [BM, BK])
+```
+
 ```python
 tle.dsa.add(a_ub, b_ub, c_ub)
 tle.dsa.mul(c_ub, b_ub, c_ub)
