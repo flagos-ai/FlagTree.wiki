@@ -23,7 +23,7 @@ Language extensions and compiler optimizations. Each document covers both progra
 
 - **[TLE (Triton Language Extensions)](https://github.com/flagos-ai/FlagTree/wiki/TLE)** - TLE-Lite, TLE-Struct, TLE-Raw: multi-level extensions to Triton
 - **[HINTS](https://github.com/flagos-ai/FlagTree/wiki/HINTS)** - Non-invasive performance hints via `#@hint:` comments
-- **[TLERaw](https://github.com/flagos-ai/FlagTree/wiki/TLERaw)** - MLIR-based DSL for writing native code and integrating with Triton kernels
+- **[TLE-Raw](https://github.com/flagos-ai/FlagTree/wiki/TLE-Raw)** - MLIR-based DSL for writing native code and integrating with Triton kernels
 
 ### Project Information
 
