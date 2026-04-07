@@ -58,7 +58,7 @@ In `third_party/tle/dialect/lib/Transforms/DSLRegionInline.cpp`, `DSLRegionOp` i
 The current TLE-Raw implementation depends on a customized `llvm-project` build with Python bindings. Since the development version is still unstable, we recommend installing it inside a virtual environment to avoid affecting your system setup. You can follow the steps below to obtain and install it.
 
 ```bash
-git clone https://github.com/triton-lang/llvm-project.git
+git clone https://github.com/flagos-ai/llvm-project.git
 git checkout triton_3.6.x
 ```
 
