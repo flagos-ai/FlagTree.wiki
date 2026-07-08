@@ -101,25 +101,10 @@ Lowering paths:
 
 ##### 3.2.1.1 `tle.load`
 
-`tle.load` extends `tl.load` with async hint support.
-
-- Signature: `tle.load(ptr, mask=None, other=None, is_async=False)`
-- Purpose: keep `tl.load` semantics while adding async scheduling hints.
-- Practical guidance:
-  - Use `is_async=True` for global-memory reads that are later reused in compute-heavy regions.
-  - Keep `mask` and `other` explicit on boundary tiles to avoid undefined values.
-
-Simple examples:
+Extension of `tl.load` with async hint support:
 
 ```python
-offs = base + tl.arange(0, BLOCK)
-mask = offs < n_elements
-x = tle.load(x_ptr + offs, mask=mask, other=0.0, is_async=True)
-
-for k in tl.range(0, K, BK, num_stages=2):
-    a = tle.load(a_ptr + k * stride_a, is_async=True)
-    b = tle.load(b_ptr + k * stride_b, is_async=True)
-    acc = tl.dot(a, b, acc)
+x = tle.load(..., is_async=True)
 ```
 
 #### 3.2.2 Tensor Slicing
@@ -128,126 +113,45 @@ for k in tl.range(0, K, BK, num_stages=2):
 
 Split input tensor into a sub-tile grid using a child-tile shape and extract tile at specified coordinates.
 
-- Signature: `x.extract_tile(index, shape)`
-- Returns: sub-tile view at `index`.
 - GPU: supports extraction from registers and shared memory.
-- Typical use: local transforms on sub-regions without manual pointer arithmetic.
+
+```python
+# x is [4, 4]
+# z is [2, 2]
+# Split x into shape=[2, 2] sub-tiles and return tile at [0, 0]
+z = x.extract_tile(index=[0, 0], shape=[2, 2])
+```
 
 ##### 3.2.2.2 `tle.insert_tile`
 
 Split input tensor into a sub-tile grid using child-tile shape and update tile at specified coordinates.
 
-- Signature: `x.insert_tile(tile, index)`
-- Returns: full tensor with the selected sub-tile updated.
 - GPU: supports updates in registers and shared memory.
-- Typical use: write processed activation, quant/dequant, or normalization results back into a larger tile.
-
-Simple example:
 
 ```python
-# x: [4, 4]
-sub = x.extract_tile(index=[1, 0], shape=[2, 2])  # rows [2:4], cols [0:2]
-sub = tl.maximum(sub, 0.0)
-x = x.insert_tile(sub, index=[1, 0])
+# x is [4, 4], y is [2, 2], z is [4, 4]
+# Split x into shape=[2, 2] sub-tiles, update tile [0, 0] with y,
+# and return full updated [4, 4] tensor
+z = x.insert_tile(y, index=[0, 0])
 ```
 
-#### 3.2.3 Scan/Sort Ops
+#### 3.2.3 Pipeline
 
-Scan/sort ops provide prefix, rank, and selection primitives for kernels such as histogram-based top-k, stream compaction, and block-local ordering. TLE-Lite keeps these operations semantic rather than hardware-bound: users describe the scan/sort intent, and each backend chooses an appropriate register/shared-memory lowering strategy.
+##### 3.2.3.1 `tle.pipe`
 
-##### 3.2.3.1 `tle.cumsum`
+`tle.pipe` is TLE's explicit dataflow edge: a writer fills one stage of a group of shared-memory buffers and `commit`s it; readers `wait` until that stage is ready, consume it, then `release` it. It combines "which buffer stage contains the data" and "when producer/consumer visibility is established" into one typed pipe descriptor, and is intended for CTA-local load/compute overlap, single-producer/single-consumer (SPSC), and single-producer/multi-consumer (SPMC) pipelines.
 
-`tle.cumsum(input, axis=0, reverse=False, dtype=None)` computes an exclusive cumulative sum and the total sum along `axis` in one operation.
-
-- Signature: `tle.cumsum(input, axis=0, reverse=False, dtype=None)`
-- Purpose: compute the exclusive prefix/suffix sum and the total sum of a block tensor with one semantic scan op.
-- Returns: `(exclusive_sum, total_sum)`.
-- Typical use: build per-block ranks for top-k, histogram prefixing, stream compaction, and block-local partitioning.
-- `exclusive` has the same shape as `input`; `total` is the scalar sum of the scanned block.
-- `reverse=True` computes a reverse-exclusive sum, which is useful for suffix counts in descending radix/top-k selection.
-- `dtype` optionally controls the accumulation/result type. By default, narrow integer inputs are widened to 32-bit integers, and `bfloat16` is promoted to `float32`.
-- Add the original input back to `exclusive_sum` when an inclusive cumulative sum is needed.
-- Keep masked loads explicit and feed zero for inactive lanes so `total_sum` describes only valid elements.
-- Supported inputs are static rank-1 block tensors with `axis=0`, which matches the histogram and radix-selection workloads already used by TLE top-k kernels.
-
-Simple example:
+Automatic software pipelining can still be triggered with `tl.range(..., num_stages=...)`:
 
 ```python
-exclusive, total = tle.cumsum(x, axis=0)
-inclusive = exclusive + x
+for yoff in tl.range(0, ynumel, YBLOCK, num_stages=2):
+    Q = tl.load(...)
+    K = tl.load(...)
+    KT = tl.trans(K)
+    V = tl.dot(Q, KT)
 ```
 
-#### 3.2.4 Pipeline
-
-##### 3.2.4.1 Pipe and Stages
-
-`tle.pipe` describes an explicit dataflow edge between a producer and one or more consumers. It records both the shared-memory stage that carries a logical chunk and the synchronization needed to make that chunk visible, so CTA-local load/compute overlap and warp-specialized producer/consumer code can use one typed descriptor instead of hand-managed barriers.
-
-- Signature: `tle.pipe(*, capacity, scope="cta", name=None, readers=None, one_shot=False, **fields)`
-- Purpose: create a typed pipe for explicit CTA-local producer/consumer dataflow, ring-buffer stage reuse, and synchronization edges.
-- Parameters:
-  - `capacity`: compile-time positive integer, the number of pipe stages. The leading dimension of every payload field must equal `capacity`.
-  - `scope`: supported value is `"cta"`.
-  - `name`: optional pipe name for IR/diagnostics; if provided, it must be a string.
-  - `readers`: optional reader-name list. Omit it for the default SPSC reader; pass values such as `("left", "right")` for SPMC.
-  - `one_shot`: whether the pipe is a single ready/full edge, useful for one-time broadcast data. `one_shot=True` does not support `close`.
-  - `**fields`: one or more payload buffers. Each field must be a shared-memory buffered tensor returned by `tle.gpu.alloc(..., scope=tle.gpu.smem)`, with rank >= 2.
-- Name rules:
-  - Pipe field names and reader names must be Python identifiers.
-  - Names must not start with `_`.
-  - `fields` and `readers` are reserved names.
-- The object returned by `tle.pipe(...)` is the pipe descriptor. It owns the staged payload fields and creates producer/consumer endpoints through `writer()` and `reader(...)`.
-- `capacity` stages form a ring buffer. `iter` maps to `stage = iter % capacity`, with a phase bit distinguishing reuse rounds.
-
-##### 3.2.4.2 Producer
-
-A producer is the code that owns `pipe.writer()`. It acquires a writable stage, fills every required field for the logical chunk, and commits the chunk so consumers can observe it.
-
-- `pipe_value.writer() -> pipe_writer`: creates the single writer endpoint for the pipe.
-- The writer always sees all payload fields.
-- `writer.acquire(iter) -> pipe_slot`: acquires the stage for producer writes and returns a slot whose fields have the leading `capacity` dimension removed.
-- Produce field data between `writer.acquire(iter)` and `writer.commit(iter)`.
-- `writer.commit(iter) -> None`: marks the stage ready for all subscribed consumers. All field writes for that logical chunk must be complete before `commit`.
-- `writer.close(iter) -> None`: publishes a closed stage for close-aware consumer loops. `one_shot=True` pipes do not support `close`.
-- `commit` is the producer-side visibility boundary.
-
-##### 3.2.4.3 Consumer
-
-A consumer is the code that owns `pipe.reader(...)`. It waits for a published chunk, reads the returned slot, and releases the stage after all reads are complete.
-
-- `pipe_value.reader(name=None, fields=None) -> pipe_reader`: creates a consumer endpoint.
-- For an SPSC pipe (`readers=None`), `name` must be omitted.
-- For an SPMC pipe (`readers=("mma", "epilogue")`), `name` is required and must match a declared reader.
-- `fields` may be a non-empty compile-time tuple/list of unique payload field names. If omitted, the consumer subscribes to all fields.
-- A field-subset consumer narrows the endpoint view and the returned `wait().slot`; it does not create a separate pipe.
-- `reader.wait(iter) -> pipe_wait_result`: waits until the selected stage is ready or closed and returns both the slot and the closed flag.
-- Normal consumers use `wait_result.slot`; close-aware consumers also inspect `wait_result.is_closed`.
-- `reader.release(iter) -> None`: releases the consumed stage for reuse by the producer. Call it after all reads from `wait(iter).slot` are complete.
-- `wait` is the consumer-side visibility boundary. `release` is the consumer-side free signal.
-
-##### 3.2.4.4 Payload Fields
-
-- `**fields` defines the data carried by each stage. Each field is exposed on `pipe_slot` by name, for example `slot.q` or `slot.scale`.
-- `pipe_slot` also exposes `fields: dict[str, tle.gpu.buffered_tensor]`.
-- `pipe_wait_result` contains `slot: pipe_slot` and `is_closed: tl.tensor`.
-- A pipe may carry one field or multiple fields. Split pipes by logical lifecycle and reader protocol, not by the low-level transport used to fill each field.
-- Different fields in the same slot may be produced by different mechanisms, such as TMA copy, cp.async-style copy, or `tle.gpu.local_ptr` plus `tl.store`. Users still call one `writer.commit(iter)` after all fields for that logical chunk are produced.
-- The compiler infers each field's transport from producer-side IR; transport is not a user-facing pipe attribute and should not be encoded in pipe names, field names, or extra attributes.
-- Use `pipe.reader(name, fields=(...))` when a reader only consumes a subset of fields; this narrows the reader view without creating another token.
-- Keep pipe-field provenance visible. Opaque shared-memory pointer escapes, untracked shared stores, or unprovable overlapping writes are rejected instead of lowered with a silent fallback.
-- NVIDIA lowering maps CTA-scoped SMEM pipes to NVWS/mbarrier synchronization. Multi-field payloads are accepted when payload window, field ownership, participant count, and source-order safety can be proven at pipe-field root granularity.
-
-##### 3.2.4.5 Lifecycle
-
-- In an SPSC pipe, one producer publishes to one default consumer.
-- In an SPMC pipe, one producer publishes the same logical chunk to named consumers such as `("mma", "epilogue")`.
-- `iter` is the logical chunk id. The same `iter` should be used for the producer and every consumer that participates in that chunk.
-- The normal cyclic lifecycle is `writer.acquire(iter)` -> produce fields -> `writer.commit(iter)` -> `reader.wait(iter)` -> consume fields -> `reader.release(iter)`.
-- `one_shot=True` models a single ready/full edge, usually with `capacity=1`; do not rely on cyclic reuse or `close` in that mode.
-
-##### 3.2.4.6 Simple Example
-
-Automatic software pipelining can still be triggered with `tl.range(..., num_stages=...)`. Use an explicit pipe when the producer/consumer split should be visible in the program.
+Use an explicit pipe when the producer/consumer split should be visible in the program:
 
 ```python
 stage_buf = tle.gpu.alloc([2, BLOCK], dtype=tl.float32, scope=tle.gpu.smem)
@@ -256,27 +160,42 @@ writer = pipe.writer()
 reader = pipe.reader()
 offs = tl.arange(0, BLOCK)
 
-slot = writer.acquire(k)
-tl.store(tle.gpu.local_ptr(slot.x), tl.load(x_ptr + k * BLOCK + offs))
-writer.commit(k)
+# producer partition
+for k in tl.range(0, n_tiles):
+    slot = writer.acquire(k)
+    tl.store(tle.gpu.local_ptr(slot.x), tl.load(x_ptr + k * BLOCK + offs))
+    writer.commit(k)
 
-ready = reader.wait(k)
-x = tl.load(tle.gpu.local_ptr(ready.slot.x))
-reader.release(k)
+# consumer partition
+for k in tl.range(0, n_tiles):
+    wait = reader.wait(k)
+    x = tl.load(tle.gpu.local_ptr(wait.slot.x))
+    acc += x
+    reader.release(k)
 ```
 
-#### 3.2.5 Distributed
+A mixed pipe is the same `tle.pipe` abstraction used for a payload with
+multiple fields whose bytes are produced by different mechanisms. For example,
+one field may be filled by a TMA copy, another by `cp.async`, and another by a
+CUDA-core `tl.store` through `tle.gpu.local_ptr`. Users still create one logical
+pipe for the chunk lifecycle and call one `commit` after producing the fields.
+The compiler infers each field's transport from the producer-side IR; transport
+is not a user-facing pipe attribute.
+
+The motivation is to keep synchronization aligned with the logical dataflow
+edge instead of the implementation transport. Without mixed pipe support, a
+kernel often has to split one logical chunk into `q_pipe`, `v_pipe`,
+`scale_pipe`, and similar transport-specific pipes, which duplicates ready/free
+barriers and makes warp-specialized code diverge from the intended algorithm.
+Mixed pipe lets these fields share the same slot, phase, reader set, and
+ready/free protocol while still preserving field-level provenance and
+compile-time hazard checks.
+
+#### 3.2.4 Distributed
 
 Triton distributed API has four core parts: device mesh definition, sharding specification, resharding (collective communication), and remote access (point-to-point communication).
 
-Recommended workflow:
-
-1. Define topology with `tle.device_mesh`.
-2. Mark tensor layout with `tle.sharding`.
-3. Transform layout with `tle.reshard`.
-4. Keep compute kernels operating on logical tensor views.
-
-##### 3.2.5.1 Device Mesh
+##### 3.2.4.1 Device Mesh
 
 `tle.device_mesh` defines physical device topology and serves as the context foundation for distributed operations.
 
@@ -337,7 +256,7 @@ topology = {
 mesh = tle.device_mesh(topology=topology)
 ```
 
-##### 3.2.5.2 Sharding Specification
+##### 3.2.4.2 Sharding Specification
 
 `tle.sharding` declares tensor distribution state on the device mesh:
 
@@ -370,22 +289,7 @@ x_shard = tle.sharding(
 x = tle.make_sharded_tensor(x_ptr, sharding=x_shard, shape=[4, 4])
 ```
 
-##### 3.2.5.3 `tle.shard_id`
-
-- Signature: `tle.shard_id(mesh, axis)`
-- Returns current program's coordinate on a mesh axis.
-- `axis` can be a mesh-axis name (e.g. `"node"`, `"device"`, `"cluster_x"`) or an axis index.
-- Typical use: build peer shard IDs for ring exchange, staged all-reduce, and cluster-cooperative kernels.
-
-Simple example:
-
-```python
-mesh = tle.device_mesh({"node": 2, "device": 4})
-node_rank = tle.shard_id(mesh, "node")      # 0..1
-device_rank = tle.shard_id(mesh, "device")  # 0..3
-```
-
-##### 3.2.5.4 Synchronization
+##### 3.2.4.3 Synchronization
 
 In complex distributed kernels (e.g., ring all-reduce or row/column-independent pipelines), only “same-row” or “same-column” blocks often need synchronization rather than the whole cluster. Global synchronization introduces unnecessary waiting.
 
@@ -399,12 +303,9 @@ def distributed_barrier(mesh):
     pass
 ```
 
-##### 3.2.5.5 Remote Access
+##### 3.2.4.4 Remote Access
 
 `tle.remote` obtains a handle for tensor data located on other devices. This maps to point-to-point communication or direct memory access (RDMA/NVLink load).
-
-- `tle.remote` reads/writes explicit remote shards.
-- `tle.distributed_barrier` synchronizes only the mesh/sub-mesh you pass in.
 
 ```python
 def remote(tensor, shard_id, scope):
@@ -417,16 +318,7 @@ def remote(tensor, shard_id, scope):
     """
 ```
 
-Simple example:
-
-```python
-next_device = (tle.shard_id(mesh, "device") + 1) % mesh.shape[1]
-remote_x = tle.remote(x, shard_id=(tle.shard_id(mesh, "node"), next_device), scope=mesh)
-tle.distributed_barrier(mesh)
-neighbor_vals = tl.load(remote_x)
-```
-
-##### 3.2.5.6 Resharding
+##### 3.2.4.5 Resharding
 
 `tle.reshard` is the entrypoint for collectives. Compiler compares source and target specs and inserts communication primitives automatically.
 
@@ -446,15 +338,7 @@ def reshard(tensor, spec):
     """
 ```
 
-Simple example:
-
-```python
-x_spec = tle.sharding(mesh, split=["device"], partial=[])
-x = tle.make_sharded_tensor(x_ptr, sharding=x_spec, shape=[M, K])
-x_full = tle.reshard(x, spec=tle.sharding(mesh, split=[], partial=[]))
-```
-
-##### 3.2.5.7 Distributed GEMM
+##### 3.2.4.6 Distributed GEMM
 
 NVIDIA Hopper (H100) and newer architectures introduce Thread Block Cluster, allowing groups of CTAs to cooperate via DSMEM for high-bandwidth, low-latency exchange.
 
@@ -481,60 +365,136 @@ def distributed_dot(a, b, c=None):
 
 Open question: what additional distributed primitives are needed?
 
-#### 3.2.6 Integrated Examples
+#### 3.2.5 API Reference and Practical Examples
 
-##### 3.2.6.1 Async Filter and Compaction
+##### 3.2.5.1 `tle.load`
 
-This combines `tle.load` and `tle.cumsum`: masked async loads bring a tile into registers, a predicate builds per-lane active flags, and `tle.cumsum` assigns compact output offsets plus the per-block active count.
+- Signature: `tle.load(ptr, mask=None, other=None, is_async=False)`
+- Use case: Keep `tl.load` semantics while adding async scheduling hints.
+- Practical guidance:
+  - Use `is_async=True` for global-memory reads that are later reused in compute-heavy regions.
+  - Keep `mask` and `other` explicit on boundary tiles to avoid undefined values.
+
+Example: guarded async load for tail tiles
 
 ```python
-pid = tl.program_id(0)
-offs = pid * BLOCK + tl.arange(0, BLOCK)
+offs = base + tl.arange(0, BLOCK)
 mask = offs < n_elements
-
 x = tle.load(x_ptr + offs, mask=mask, other=0.0, is_async=True)
-keep = (x > threshold) & mask
-active = keep.to(tl.int32)
-
-write_offsets, active_total = tle.cumsum(active, axis=0)
-block_base = tl.load(block_offsets_ptr + pid)
-
-tl.store(out_ptr + block_base + write_offsets, x, mask=keep)
-tl.store(block_counts_ptr + pid, active_total)
 ```
 
-##### 3.2.6.2 Pipelined Tile Post-processing
-
-This combines `tle.pipe`, shared-memory pointer views, and tile slicing. The producer stages global tiles into shared memory, while the consumer reads the ready stage, applies a local transform to one sub-tile, and writes the updated tile to the output.
+Example: async load + compute overlap pattern
 
 ```python
-tile_buf = tle.gpu.alloc([2, BM, BN], dtype=tl.float32, scope=tle.gpu.smem)
-pipe = tle.pipe(capacity=2, scope="cta", name="post_pipe", tile=tile_buf)
+for k in tl.range(0, K, BK, num_stages=2):
+    a = tle.load(a_ptr + k * stride_a, is_async=True)
+    b = tle.load(b_ptr + k * stride_b, is_async=True)
+    acc = tl.dot(a, b, acc)
+```
+
+##### 3.2.5.2 `tle.extract_tile` and `tle.insert_tile`
+
+- `extract_tile`: read a sub-tile view from a larger tile tensor.
+- `insert_tile`: write a processed sub-tile back to a larger tile tensor.
+- Typical use: local transforms (activation, quant/dequant, normalization) on sub-regions without manual pointer arithmetic.
+
+Example: tilewise post-processing in registers
+
+```python
+# x: [4, 4]
+sub = x.extract_tile(index=[1, 0], shape=[2, 2])  # rows [2:4], cols [0:2]
+sub = tl.maximum(sub, 0.0)  # ReLU on the sub-tile
+x = x.insert_tile(sub, index=[1, 0])
+```
+
+##### 3.2.5.3 `tle.pipe`
+
+- Signature: `tle.pipe(*, capacity, scope="cta", name=None, readers=None, one_shot=False, **fields)`
+- Purpose: create a typed pipe for explicit CTA-local producer/consumer dataflow, ring-buffer stage reuse, and synchronization edges.
+- Parameters:
+  - `capacity`: compile-time positive integer, the number of pipe stages. The leading dimension of every payload field must equal `capacity`.
+  - `scope`: the current MVP supports `"cta"`.
+  - `name`: optional pipe name for IR/diagnostics; if provided, it must be a string.
+  - `readers`: optional reader-name list. Omit it for the default SPSC reader; pass values such as `("left", "right")` for SPMC.
+  - `one_shot`: whether the pipe is a single ready/full edge, useful for one-time broadcast data. `one_shot=True` does not support `close`.
+  - `**fields`: one or more payload buffers. Each field must be a shared-memory buffered tensor returned by `tle.gpu.alloc(..., scope=tle.gpu.smem)`, with rank >= 2.
+- Endpoint API:
+  - `pipe.writer() -> pipe_writer`
+  - `pipe.reader(name=None, fields=None) -> pipe_reader`
+  - `writer.acquire(iter) -> pipe_slot`
+  - `writer.commit(iter) -> None`
+  - `writer.close(iter) -> None`
+  - `reader.wait(iter) -> pipe_wait_result`
+  - `reader.release(iter) -> None`
+- Semantics:
+  - `iter` maps to `stage = iter % capacity`, with a phase bit distinguishing ring-buffer reuse rounds.
+  - `writer.acquire` returns the slot for the current stage; fields are exposed by name on the slot, for example `slot.kv`.
+  - `reader.wait` returns `{slot, is_closed}`. Normal reads use `wait.slot`; close-aware flows inspect `is_closed`.
+  - `reader(..., fields=("kv_r",))` subscribes to only a subset of fields, reducing unnecessary dependencies.
+  - Current lowering maps CTA-scoped SMEM pipes to GPU NVWS token/mbarrier synchronization.
+
+Example 1: SPSC double-buffered load/compute
+
+```python
+smem = tle.gpu.alloc([2, BLOCK], dtype=tl.float32, scope=tle.gpu.smem)
+pipe = tle.pipe(capacity=2, scope="cta", name="tile_pipe", tile=smem)
 writer = pipe.writer()
 reader = pipe.reader()
+offs = tl.arange(0, BLOCK)
 
-rows = tl.arange(0, BM)[:, None]
-cols = tl.arange(0, BN)[None, :]
+# producer partition
+for i in tl.range(0, n_tiles):
+    slot = writer.acquire(i)
+    ptr = tle.gpu.local_ptr(slot.tile)
+    tl.store(ptr, tl.load(gmem_ptr + i * BLOCK + offs))
+    writer.commit(i)
 
-for t in tl.range(0, n_tiles):
-    slot = writer.acquire(t)
-    vals = tle.load(x_ptr + tile_offset(t, rows, cols), mask=tile_mask(t, rows, cols), other=0.0, is_async=True)
-    tl.store(tle.gpu.local_ptr(slot.tile, (rows, cols)), vals)
-    writer.commit(t)
-
-for t in tl.range(0, n_tiles):
-    ready = reader.wait(t)
-    tile = tl.load(tle.gpu.local_ptr(ready.slot.tile, (rows, cols)))
-    sub = tile.extract_tile(index=[0, 0], shape=[BM // 2, BN // 2])
-    sub = tl.maximum(sub, 0.0)
-    tile = tile.insert_tile(sub, index=[0, 0])
-    tl.store(out_ptr + tile_offset(t, rows, cols), tile, mask=tile_mask(t, rows, cols))
-    reader.release(t)
+# consumer partition
+for i in tl.range(0, n_tiles):
+    ready = reader.wait(i)
+    tile = tl.load(tle.gpu.local_ptr(ready.slot.tile))
+    acc += tile
+    reader.release(i)
 ```
 
-##### 3.2.6.3 Multi-field Pipe with Selective Readers
+Example 2: SPMC readers and partial-field subscription
 
-This combines one multi-field pipe payload with reader field subsets. One pipe slot carries both a TMA-produced tile and a locally produced scale vector; the MMA reader subscribes only to the tile, while the epilogue reader consumes both fields.
+```python
+kv = tle.gpu.alloc([PIPE_CAPACITY, BK, D], dtype=tl.float16, scope=tle.gpu.smem)
+meta = tle.gpu.alloc(
+    [PIPE_CAPACITY, BK],
+    dtype=tl.int32,
+    scope=tle.gpu.smem,
+    nv_mma_shared_layout=False,
+)
+pipe = tle.pipe(
+    capacity=PIPE_CAPACITY,
+    scope="cta",
+    name="kv_pipe",
+    readers=("qk", "value"),
+    kv=kv,
+    meta=meta,
+)
+
+writer = pipe.writer()
+qk_reader = pipe.reader("qk")
+value_reader = pipe.reader("value", fields=("kv",))
+
+slot = writer.acquire(k)
+tl.store(tle.gpu.local_ptr(slot.kv), kv_tile)
+tl.store(tle.gpu.local_ptr(slot.meta), valid_mask.to(tl.int32))
+writer.commit(k)
+
+qk_slot = qk_reader.wait(k).slot
+qk = tl.dot(q, tl.trans(tl.load(tle.gpu.local_ptr(qk_slot.kv))))
+qk_reader.release(k)
+
+value_slot = value_reader.wait(k).slot
+acc = tl.dot(prob, tl.load(tle.gpu.local_ptr(value_slot.kv)), acc)
+value_reader.release(k)
+```
+
+Example 3: mixed pipe with inferred TMA and local-store transports
 
 ```python
 q = tle.gpu.alloc([PIPE_CAPACITY, BM, BK], dtype=tl.float16, scope=tle.gpu.smem)
@@ -548,7 +508,7 @@ scale = tle.gpu.alloc(
 pipe = tle.pipe(
     capacity=PIPE_CAPACITY,
     scope="cta",
-    name="multi_field_inputs",
+    name="mixed_inputs",
     readers=("mma", "epilogue"),
     q=q,
     scale=scale,
@@ -568,30 +528,87 @@ q_tile = tl.load(tle.gpu.local_ptr(q_ready.q))
 mma_reader.release(k)
 
 epilogue_ready = epilogue_reader.wait(k).slot
-q_for_epilogue = tl.load(tle.gpu.local_ptr(epilogue_ready.q))
 scale_tile = tl.load(tle.gpu.local_ptr(epilogue_ready.scale, (tl.arange(0, BM),)))
 epilogue_reader.release(k)
 ```
 
-##### 3.2.6.4 Distributed Exchange and Reshard
+The example above is one logical pipe, not one TMA pipe plus one local-store
+pipe. `slot.q` is classified as a TMA-produced field because it is the
+destination of `tle.gpu.copy`. `slot.scale` is classified as a local-store field
+because it is written through `tle.gpu.local_ptr` and `tl.store`. Both fields
+become visible to subscribed readers after the same `writer.commit(k)` and the
+readers' `wait(k)`.
 
-This combines `tle.device_mesh`, `tle.sharding`, `tle.shard_id`, `tle.remote`, `tle.distributed_barrier`, and `tle.reshard`. A shard reads a neighbor's tile for ring-style exchange, then materializes a replicated view before local compute.
+Usage rules for mixed pipes:
+
+- Split pipes by logical lifecycle and reader protocol, not by transport.
+- Allocate one shared-memory field per payload component; all fields use the
+  same leading `capacity` dimension.
+- Produce every field between the matching `writer.acquire(iter)` and
+  `writer.commit(iter)`.
+- Use the natural operation for each field: descriptor/TMA copy, cp.async-style
+  copy, or `tle.gpu.local_ptr` plus `tl.store`.
+- Let the compiler infer the transport. Do not encode transport in pipe names,
+  field names, or user attributes.
+- Use `pipe.reader(name, fields=(...))` when a reader only consumes a subset of
+  fields; this narrows the reader view without creating another token.
+- Keep pipe-field provenance visible. Opaque shared-memory pointer escapes,
+  untracked shared stores, or unprovable overlapping writes are rejected instead
+  of lowered with a silent fallback.
+
+The current NVIDIA lowering maps accepted mixed pipes to NVWS/mbarrier
+synchronization. It supports provable TMA/local-store and TMA/cp.async mixed
+payloads at pipe-field root granularity and fails fast when the payload window,
+field ownership, participant count, or source-order safety cannot be proven.
+
+##### 3.2.5.4 `tle.device_mesh` + `tle.sharding` + `tle.reshard`
+
+- Recommended workflow:
+  1. Define topology with `tle.device_mesh`.
+  2. Mark tensor layout with `tle.sharding`.
+  3. Transform layout with `tle.reshard`.
+  4. Keep compute kernels operating on logical tensor views.
+
+Example: split-by-device input, then all-gather before compute
 
 ```python
 mesh = tle.device_mesh({"node": 2, "device": 4})
 x_spec = tle.sharding(mesh, split=["device"], partial=[])
 x = tle.make_sharded_tensor(x_ptr, sharding=x_spec, shape=[M, K])
 
+# [S] -> [B] on device axis (all-gather)
+x_full = tle.reshard(x, spec=tle.sharding(mesh, split=[], partial=[]))
+```
+
+##### 3.2.5.5 `tle.shard_id`
+
+- Signature: `tle.shard_id(mesh, axis)`
+- Returns current program's coordinate on a mesh axis.
+- `axis` can be a mesh-axis name (e.g. `"node"`, `"device"`, `"cluster_x"`) or an axis index.
+- Typical use: build peer shard IDs for ring exchange, staged all-reduce, and cluster-cooperative kernels.
+
+Example: query current program coordinates on node/device axes
+
+```python
+mesh = tle.device_mesh({"node": 2, "device": 4})
+node_rank = tle.shard_id(mesh, "node")      # 0..1
+device_rank = tle.shard_id(mesh, "device")  # 0..3
+```
+
+##### 3.2.5.6 `tle.remote` + `tle.distributed_barrier`
+
+- `tle.remote` reads/writes explicit remote shards.
+- `tle.distributed_barrier` synchronizes only the mesh/sub-mesh you pass in.
+
+Example: remote read from neighbor shard (ring-like exchange)
+
+```python
 node_rank = tle.shard_id(mesh, "node")
 device_rank = tle.shard_id(mesh, "device")
 next_device = (device_rank + 1) % mesh.shape[1]
-
-neighbor_x = tle.remote(x, shard_id=(node_rank, next_device), scope=mesh)
+remote_x = tle.remote(x, shard_id=(node_rank, next_device), scope=mesh)
 tle.distributed_barrier(mesh)
-neighbor_vals = tl.load(neighbor_x)
-
-x_full = tle.reshard(x, spec=tle.sharding(mesh, split=[], partial=[]))
-acc = local_compute(x_full, neighbor_vals)
+neighbor_vals = tl.load(remote_x)
 ```
 
 ### 3.3 TLE-Struct
@@ -730,11 +747,42 @@ vals = tl.load(remote_ptr)
 
 ###### 3.3.1.1.5 `tle.gpu.copy`
 
-Memory copy:
+Copy data between global and GPU local memory. The API covers normal tensor
+load/store paths and TMA descriptor paths.
+
+- Signature: `tle.gpu.copy(src, dst, shape, offsets=None, barrier=None)`
+- Direction is inferred from operand types:
+  - `tl.tensor` or TMA descriptor -> `tle.gpu.buffered_tensor`: global to local/shared.
+  - `tle.gpu.buffered_tensor` -> `tl.tensor` or TMA descriptor: local/shared to global.
+- `shape` is the tile shape to copy.
+- `offsets` is required for TMA descriptor copies and gives descriptor
+  coordinates.
+- `barrier` is an optional explicit TMA completion barrier. It is only valid
+  for NVIDIA global-to-shared TMA loads where `src` is a TMA descriptor and
+  `dst` is a shared-memory `tle.gpu.buffered_tensor`. The barrier must be
+  allocated with `expect_bytes`, either by `tle.gpu.alloc_barrier(...)` or by an
+  indexed slot from `tle.gpu.alloc_barriers(...)`.
 
 ```python
 tle.gpu.copy(a_ptrs + ystride_a * yoffs[None, :], a_smem, [XBLOCK, YBLOCK])
 ```
+
+Example: TMA load with an explicit completion barrier.
+
+```python
+a_bar = tle.gpu.alloc_barrier(expect_bytes=BLOCK_M * BLOCK_K * 2)
+tle.gpu.copy(
+    a_desc,
+    a_smem,
+    [BLOCK_M, BLOCK_K],
+    [pid_m * BLOCK_M, pid_k * BLOCK_K],
+    barrier=a_bar,
+)
+tle.gpu.barrier_wait(a_bar, phaseIdx=0)
+```
+
+`copy(..., barrier=...)` does not support normal copies, shared-to-global TMA
+stores, named barriers, or barriers without `expect_bytes`.
 
 ##### 3.3.1.2 Execution Orchestration
 
@@ -753,6 +801,25 @@ tle.gpu.copy(a_ptrs + ystride_a * yoffs[None, :], a_smem, [XBLOCK, YBLOCK])
   - Worker callees receive the corresponding `"ttg.num-warps"` attribute, and the region records `requestedRegisters`.
   - Captured worker arguments are deduplicated in IR, so multiple workers can share the same pipe endpoint or buffer handle.
   - `warp_specialize` does not itself provide data-visibility ordering. Producer/consumer ordering should be expressed with `tle.pipe` `commit/wait/release`, barriers, or other synchronization primitives.
+  - `functions_and_args[0]` usually holds the producer/default body and uses the kernel launch `num_warps`. `functions_and_args[1:]` usually hold consumer or MMA worker bodies.
+  - When multiple workers reuse the same JIT function, pass constexpr arguments such as `CID` to distinguish their behavior.
+  - `tle.gpu.alloc_barrier(s)` and `tle.gpu.wgmma_wait` enable TLE WGMMA user-promise pipeline mode. If this marker exists before `warp_specialize`, the front end inlines partition functions instead of keeping `tt.call` calls, so explicit barrier and WGMMA dependencies stay visible to lowering.
+
+If a worker partition uses a barrier, allocate the barrier before
+`tle.gpu.warp_specialize` and pass it through `functions_and_args`:
+
+```python
+empty = tle.gpu.alloc_barrier(arrive_count=2, init=tle.gpu.READY)
+tle.gpu.warp_specialize(
+    [
+        (producer, (...,)),
+        (consumer, (empty, 0)),
+        (consumer, (empty, 1)),
+    ],
+    [4, 4],
+    [168, 168],
+)
+```
 
 Example: one producer partition loads shared memory, one consumer worker computes.
 
@@ -815,6 +882,155 @@ tle.gpu.warp_specialize(
     [4, 4],
     [240, 168],
 )
+```
+
+###### 3.3.1.2.2 `tle.gpu` barrier APIs
+
+TLE GPU barriers expose the synchronization primitives needed by manual
+Hopper producer/consumer pipelines, including TMA completion barriers,
+empty/full mbarriers, and lightweight named barriers between warp groups.
+
+API overview:
+
+- `tle.gpu.alloc_barriers(num_barriers, arrive_count=1, init=tle.gpu.PENDING, expect_bytes=None) -> tle.gpu.barrier`
+- `tle.gpu.alloc_barrier(arrive_count=1, init=tle.gpu.PENDING, expect_bytes=None) -> tle.gpu.barrier`
+- `tle.gpu.barrier_wait(bar, phaseIdx=None) -> None`
+- `tle.gpu.barrier_arrive(bar, arrive_count=1, phaseIdx=None) -> None`
+- `tle.gpu.PENDING`: initial state is not passable.
+- `tle.gpu.READY`: initial state is passable; only valid on the mbarrier path.
+- `tle.gpu.barrier`: value type returned by allocation APIs; arrays are indexed with `bars[i]`.
+- `tle.gpu.barrier_type`: type descriptor for barrier values.
+
+Allocation parameters:
+
+- `num_barriers`: number of barrier slots; must be a positive compile-time integer.
+- `arrive_count`: pending arrival count. For mbarriers it is the logical arrival count. For named barriers it is the number of participating threads, usually `num_warps * 32`.
+- `init`: `tle.gpu.PENDING` or `tle.gpu.READY`.
+- `expect_bytes`: positive compile-time byte count for TMA global-to-shared completion barriers, or `None`.
+
+Backend selection:
+
+- Passing `phaseIdx` to `barrier_wait` or `barrier_arrive` selects the mbarrier path.
+- Omitting `phaseIdx` selects the named-barrier path.
+- A single barrier slot cannot mix mbarrier and named-barrier use.
+- `expect_bytes` barriers and `init=tle.gpu.READY` barriers require the mbarrier path.
+- Named barriers require a static barrier slot index such as `sync[0]`; dynamic slot indices are rejected.
+
+For ring-buffer reuse, pass the logical use id of the slot as `phaseIdx`. The
+lowering maps it to the hardware phase internally.
+
+```python
+bars = tle.gpu.alloc_barriers(
+    num_barriers=NUM_SLOTS,
+    arrive_count=1,
+    init=tle.gpu.READY,
+)
+
+for k_iter in range(0, NUM_ITERS):
+    slot = k_iter % NUM_SLOTS
+    use_id = k_iter // NUM_SLOTS
+
+    tle.gpu.barrier_wait(bars[slot], phaseIdx=use_id)
+    # use shared-memory slot `slot`
+    tle.gpu.barrier_arrive(bars[slot], phaseIdx=use_id)
+```
+
+Example: named barrier synchronization between two 4-warp worker partitions.
+
+```python
+@triton.jit
+def consumer(sync, CID: tl.constexpr):
+    if CID == 0:
+        tle.gpu.barrier_arrive(sync[0])
+    else:
+        tle.gpu.barrier_wait(sync[0])
+
+
+sync = tle.gpu.alloc_barriers(num_barriers=1, arrive_count=256)
+tle.gpu.warp_specialize(
+    [
+        (producer, (...,)),
+        (consumer, (sync, 0)),
+        (consumer, (sync, 1)),
+    ],
+    [4, 4],
+    [168, 168],
+)
+```
+
+Example: empty/full synchronization around TMA loads.
+
+```python
+@triton.jit
+def producer(a_desc, a_smem, a_empty, a_full):
+    phase: tl.constexpr = 0
+    tle.gpu.barrier_wait(a_empty, phaseIdx=phase)
+    tle.gpu.copy(a_desc, a_smem, [BLOCK_M, BLOCK_K], [0, 0], barrier=a_full)
+
+
+@triton.jit
+def consumer(a_smem, a_empty, a_full):
+    phase: tl.constexpr = 0
+    tle.gpu.barrier_wait(a_full, phaseIdx=phase)
+    # consume a_smem ...
+    tle.gpu.barrier_arrive(a_empty, phaseIdx=phase)
+
+
+a_empty = tle.gpu.alloc_barrier(init=tle.gpu.READY)
+a_full = tle.gpu.alloc_barrier(expect_bytes=A_TILE_BYTES)
+```
+
+###### 3.3.1.2.3 `tle.gpu.wgmma` and `tle.gpu.wgmma_wait`
+
+`tle.gpu.wgmma` issues an asynchronous Hopper WGMMA operation and returns an
+accumulator dependency value. Call `tle.gpu.wgmma_wait(...)` before ordinary
+tensor ops, reductions, or stores consume the accumulator.
+
+```python
+tle.gpu.wgmma(
+    a,
+    b,
+    acc=None,
+    input_precision=None,
+    max_num_imprecise_acc=None,
+    out_dtype=tl.float32,
+    trans_a: tl.constexpr = False,
+    trans_b: tl.constexpr = False,
+) -> tl.tensor
+
+tle.gpu.wgmma_wait(pendings, acc=None) -> tl.tensor
+```
+
+Operands and result rules:
+
+- `a` may be a shared-memory `tle.gpu.buffered_tensor` or a register `tl.tensor`.
+- `b` must currently be a shared-memory `tle.gpu.buffered_tensor`.
+- Shared-memory operands must use the default NVIDIA MMA shared layout and be rank-2 tiles.
+- `trans_a` and `trans_b` are compile-time booleans.
+- Shape constraints: `M >= 64` and divisible by 64, `N >= 8` and divisible by 8, `K >= 16`, and `a.K == b.K`.
+- Non-FP8 operands must have the same dtype and be one of `tl.int8`, `tl.float16`, `tl.bfloat16`, or `tl.float32`.
+- `out_dtype` controls the accumulator dtype; `tl.bfloat16` output is unsupported.
+- `max_num_imprecise_acc` controls FP8 imprecise accumulation. It does not change the returned tensor dtype.
+- `wgmma_wait(pendings, acc)` waits until at most `pendings` WGMMA groups remain outstanding. `wgmma_wait(acc)` is equivalent to `wgmma_wait(0, acc)`.
+
+Example: single WGMMA.
+
+```python
+a_smem = tle.gpu.alloc([64, 16], dtype=tl.float16, layout=None, scope=tle.gpu.smem)
+b_smem = tle.gpu.alloc([16, 16], dtype=tl.float16, layout=None, scope=tle.gpu.smem)
+
+acc = tle.gpu.wgmma(a_smem, b_smem, out_dtype=tl.float32)
+acc = tle.gpu.wgmma_wait(0, acc)
+```
+
+Example: keep one pending WGMMA group in a manual pipeline.
+
+```python
+acc = tle.gpu.wgmma(a0_smem, b0_smem, acc)
+acc = tle.gpu.wgmma(a1_smem, b1_smem, acc)
+acc = tle.gpu.wgmma_wait(1, acc)
+# independent work can run while one WGMMA group remains pending
+acc = tle.gpu.wgmma_wait(0, acc)
 ```
 
 #### 3.3.2 DSA
@@ -1251,29 +1467,24 @@ With shared-memory extensions in `tle-struct`, radix-select-based TopK can impro
 
 ### 4.4 TopK Selector
 
-TopK selector performance uses `python/tutorials/tle/deepseek_v32/01-topk_selector.py`; the table below is taken from `build/topk_selector/zhihu.md`. Environment: single NVIDIA H800. Latency is reported in milliseconds.
+TopK selector performance is evaluated with `python/tutorials/tle/deepseek_v32/01-topk_selector.py` (`plot_name=tle-radix-topk-selector`).
 
-Providers: Triton, TRT-LLM prefill, TRT-LLM prefill-1024T, FlashInfer, TileLang, and TLE (ours). The batch=1 table also includes TLE cluster (ours).
+#### 4.4.1 RTX 5060 Ti (Local Measurement)
 
-#### 4.4.1 Batch=1
+- Runtime: local benchmark (GeForce RTX 5060 Ti), `--skip_correctness --warmup 10 --rep 80`.
 
-| seq_len | topk | Triton (ms) | TRT-LLM prefill (ms) | TRT-LLM prefill-1024T (ms) | FlashInfer (ms) | TLE (ours) (ms) | TLE cluster (ours) (ms) | TileLang (ms) |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 8192 | 256 | 0.044672 | 0.011456 | 0.010400 | 0.013312 | 0.010848 | 0.018048 | 0.016416 |
-| 32768 | 1024 | 0.141888 | 0.025184 | 0.018592 | 0.022400 | 0.021952 | 0.022656 | 0.034880 |
-| 131072 | 2048 | 0.565440 | 0.075456 | 0.048880 | 0.044544 | 0.052368 | 0.029984 | 0.126576 |
-| 262144 | 2048 | 1.116624 | 0.129600 | 0.079360 | 0.048160 | 0.090480 | 0.038448 | N/A |
-| 524288 | 2048 | 2.172256 | 0.237504 | 0.139712 | 0.048064 | 0.164864 | 0.054832 | N/A |
-
-#### 4.4.2 Batch=64
-
-| seq_len | topk | Triton (ms) | TRT-LLM prefill (ms) | TRT-LLM prefill-1024T (ms) | FlashInfer (ms) | TLE (ours) (ms) | TileLang (ms) |
+| batch | seq_len | topk | Torch-TopK | Triton-Radix | TileLang | TLE-Radix | **Speedup (Torch-TopK / TLE-Radix)** |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 4096 | 128 | 0.031040 | 0.010336 | 0.009840 | 0.012832 | 0.010144 | 0.015040 |
-| 8192 | 256 | 0.046656 | 0.012640 | 0.011488 | 0.014512 | 0.012304 | 0.018496 |
-| 32768 | 1024 | 0.144480 | 0.026912 | 0.020416 | 0.025376 | 0.024000 | 0.037792 |
-| 131072 | 2048 | 0.601968 | 0.092256 | 0.061152 | 0.067392 | 0.063040 | 0.152448 |
-| 262144 | 2048 | 1.251968 | 0.173760 | 0.106656 | 0.126032 | 0.112032 | N/A |
-| 524288 | 2048 | 2.412192 | 0.311104 | 0.183168 | 0.195776 | 0.198592 | N/A |
+| 64 | 4096 | 128 | 0.038912 | 0.039456 | 0.020480 | **0.015808** | 2.46x |
+| 64 | 8192 | 256 | 0.088624 | 0.053248 | 0.028672 | **0.023936** | 3.70x |
+| 64 | 32768 | 1024 | 0.158272 | 0.131616 | 0.073728 | **0.062912** | 2.52x |
+| 64 | 32768 | 2048 | 0.163264 | 0.133120 | 0.075776 | **0.065536** | 2.49x |
 
-TileLang is skipped by this benchmark script for `seq_len >= 262144`; the table records those entries as N/A.
+#### 4.4.2 H800 (`tle-radix-topk-selector`)
+
+| batch | seq_len | topk | Torch-TopK | Triton-Radix | TileLang | TLE-Radix | **Speedup (Torch-TopK / TLE-Radix)** |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 4096 | 128 | 0.045728 | 0.054256 | **0.017200** | 0.017472 | 2.62x |
+| 64 | 8192 | 256 | 0.097344 | 0.072512 | 0.020960 | **0.020928** | 4.65x |
+| 64 | 32768 | 1024 | 0.125008 | 0.176768 | 0.043088 | **0.041856** | 2.99x |
+| 64 | 32768 | 2048 | 0.125072 | 0.179264 | 0.044256 | **0.041984** | 2.98x |
