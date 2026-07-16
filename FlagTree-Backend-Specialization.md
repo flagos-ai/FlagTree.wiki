@@ -34,62 +34,42 @@ spec_path(__path__)
 适用范围：基本原则是不在父子目录同时劫持 `__path__`，因为这会导致子目录的主干代码被特化的父目录屏蔽。如果遇到这样的特化需求，方案一是父目录的改动直接合入主干代码（例如 `python/triton/` 中的文件），方案二是仅对父目录劫持，特化代码需完整实现整套子目录（例如 `python/triton/experimental/gluon/` 中的文件或子目录）。
 
 ```shell
-python/triton
-├── FLAGTREE_BACKEND  # 安装 FlagTree 时自动生成，记录安装时设置的后端，运行时可通过 from triton._flagtree_backend import FLAGTREE_BACKEND 获取
-├── __init__.py  # 不允许 spec_path
-├── backends
-│   └── __init__.py  # 不允许 spec_path
-├── compiler
-│   └── __init__.py  # 允许 spec_path
-├── experimental
-│   ├── __init__.py  # 不允许 spec_path
-│   ├── gluon
-│   │   ├── __init__.py  # 允许 spec_path
-│   │   ├── amd
-│   │   │   └── __init__.py  # 不允许 spec_path
-│   │   ├── language
-│   │   │   ├── __init__.py  # 不允许 spec_path
-│   │   │   ├── amd
-│   │   │   │   ├── __init__.py  # 不允许 spec_path
-│   │   │   │   ├── xxx
-│   │   │   │   │   └── __init__.py  # 不允许 spec_path
-│   │   │   ├── extra
-│   │   │   │   └── __init__.py  # 不允许 spec_path
-│   │   │   └── nvidia
-│   │   │       ├── __init__.py  # 不允许 spec_path
-│   │   │       ├── ampere
-│   │   │       │   └── __init__.py  # 不允许 spec_path
-│   │   │       ├── blackwell
-│   │   │       │   └── __init__.py  # 不允许 spec_path
-│   │   │       └── hopper
-│   │   │           └── __init__.py  # 不允许 spec_path
-│   │   └── nvidia
-│   │       └── __init__.py  # 不允许 spec_path
-│   └── tle
-│       ├── __init__.py  # 不允许 spec_path
-│       ├── language
-│       │   ├── __init__.py  # 不允许 spec_path
-│       │   ├── gpu
-│       │   │   ├── __init__.py  # 不允许 spec_path，特化直接实现在子目录
+python/triton  # 不允许 spec_path
+├── FLAGTREE_BACKEND      # 安装 FlagTree 时自动生成，记录安装时设置的后端，运行时可通过 from triton._flagtree_backend import FLAGTREE_BACKEND 获取
+├── _filecheck.py         # 如有特化需求使用 spec|spec_func
+├── _flagtree_backend.py  # 用于 import FLAGTREE_BACKEND，不允许后端修改
+├── _internal_testing.py  # 如有特化需求直接在该主干文件中实现（符合 Triton 惯例）
+├── _utils.py             # 如有特化需求使用 spec|spec_func
+├── backends              # 不允许 spec_path
+├── compiler              # 允许 spec_path （在 __init__.py 调用，下同）
+├── errors.py             # 如有特化需求使用 spec|spec_func
+├── experimental  # 不允许 spec_path
+│   ├── gluon       # 允许 spec_path
+│   │   ├── amd       # 不允许 spec_path
+│   │   ├── language  # 不允许 spec_path
+│   │   │   ├── amd          # 不允许 spec_path
+│   │   │   │   ├── xxx        # 不允许 spec_path
+│   │   │   ├── extra        # 不允许 spec_path
+│   │   │   └── nvidia       # 不允许 spec_path
+│   │   │       ├── ampere     # 不允许 spec_path
+│   │   │       ├── blackwell  # 不允许 spec_path
+│   │   │       └── hopper     # 不允许 spec_path
+│   │   └── nvidia    # 不允许 spec_path
+│   └── tle         # 不允许 spec_path
+│       ├── language  # 不允许 spec_path
+│       │   ├── gpu     # 不允许 spec_path，特化直接实现在后端子目录
 │       │   │   ├── iluvatar
 │       │   │   └── mthreads
-│       │   └── raw
-│       │       └── __init__.py  # 不允许 spec_path
-│       └── raw
-│           ├── __init__.py  # 不允许 spec_path
-│           └── xxx
-│              └── __init__.py  # 不允许 spec_path
-├── flagtree_spec.py
-├── knobs.py
-├── language
-│   ├── __init__.py  # 允许 spec_path
-│   └── extra
-│       └── __init__.py  # 不允许 spec_path
-├── runtime
-│   └── __init__.py  # 允许 spec_path
-├── testing.py
-└── tools
-    └── __init__.py  # 允许 spec_path
+│       │   └── raw     # 不允许 spec_path
+│       └── raw       # 不允许 spec_path
+│           └── xxx     # 不允许 spec_path
+├── flagtree_spec.py  # 定义特化接口 spec_path|spec|spec_func，不允许后端修改
+├── knobs.py          # 定义环境变量开关，如有特化需求直接在该主干文件中实现（符合 Triton 惯例）
+├── language          # 允许 spec_path
+│   └── extra           # 不允许 spec_path
+├── runtime           # 允许 spec_path
+├── testing.py        # 如有特化需求使用 spec|spec_func
+└── tools             # 允许 spec_path
 ```
 
 ## 2. 特化一个函数调用
