@@ -55,14 +55,14 @@ python/triton  # 不允许 spec_path
 │   │   │       ├── blackwell  # 不允许 spec_path
 │   │   │       └── hopper     # 不允许 spec_path
 │   │   └── nvidia    # 不允许 spec_path
-│   └── tle         # 不允许 spec_path
-│       ├── language  # 不允许 spec_path
-│       │   ├── gpu     # 不允许 spec_path，特化直接实现在后端子目录
+│   └── tle         # 不允许特化，必须适配通用接口，或将变更需求合入通用接口
+│       ├── language  # 不允许特化
+│       │   ├── gpu     # 不允许特化，后端接口直接放在此处的子目录
 │       │   │   ├── iluvatar
 │       │   │   └── mthreads
-│       │   └── raw     # 不允许 spec_path
-│       └── raw       # 不允许 spec_path
-│           └── xxx     # 不允许 spec_path
+│       │   └── raw     # 不允许特化
+│       └── raw       # 不允许特化
+│           └── xxx     # 不允许特化
 ├── flagtree_spec.py  # 定义特化接口 spec_path|spec|spec_func，不允许后端修改
 ├── knobs.py          # 定义环境变量开关，如有特化需求直接在该主干文件中实现（符合 Triton 惯例）
 ├── language          # 允许 spec_path
