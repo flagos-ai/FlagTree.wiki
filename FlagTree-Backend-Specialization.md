@@ -35,7 +35,8 @@ spec_path(__path__)
 
 ```shell
 python/triton  # 不允许 spec_path
-├── FLAGTREE_BACKEND      # 安装 FlagTree 时自动生成，记录安装时设置的后端，运行时可通过 from triton._flagtree_backend import FLAGTREE_BACKEND 获取
+├── FLAGTREE_BACKEND      # 安装 FlagTree 时自动生成并记录环境变量 FLAGTREE_BACKEND
+│                         # 运行时可通过 from triton._flagtree_backend import FLAGTREE_BACKEND 获取
 ├── _filecheck.py         # 如有特化需求使用 spec|spec_func
 ├── _flagtree_backend.py  # 用于 import FLAGTREE_BACKEND，不允许后端修改
 ├── _internal_testing.py  # 如有特化需求直接在该主干文件中实现（符合 Triton 惯例）
