@@ -1,12 +1,10 @@
-# FlagTree Backend Specialization
-
 FlagTree 设计的后端统一特化，目的是整合后端接入范式，清晰化管理后端的特化实现，为后端维护特有变更、复用 FlagTree 公共能力、升级 Triton 版本、避免编辑模式出错等提供了工程基础。
 
 具体实施方案是将各后端对 Triton 的特化，从以往的直接修改主干代码或者是将整套代码放在后端目录，标准化为在复用主干代码的基础上，在后端目录中给出差异化实现。
 
 主干代码在原则上，既不允许直接出现某后端的特化实现，也不允许对后端做选择判断后特化实现，除非该主干代码文件原先已有后端选择实现。
 
-# FlagTree Backend Specialization (Python)
+# Python Code Specialization
 
 `python/triton/` 目录下的主干代码，可通过调用接口，连接到 `third_party/${backend_name}/backend/spec/triton/` 目录下的特化实现。接口定义在 `python/triton/flagtree_spec.py`。
 
@@ -136,4 +134,4 @@ from triton.flagtree_spec import spec_func
 apply_with_path = spec_func("apply_with_path")
 ```
 
-# FlagTree Backend Specialization (C++)
+# C++ Code Specialization
