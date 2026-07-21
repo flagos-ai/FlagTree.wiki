@@ -34,28 +34,28 @@ spec_path(__path__)
 适用范围：基本原则是不在父子目录同时劫持 `__path__`，因为这会导致子目录的主干代码被特化的父目录屏蔽。如果遇到这样的特化需求，方案一是父目录的改动直接合入主干代码（例如 `python/triton/` 中的文件），方案二是仅对父目录劫持，特化代码需完整实现整套子目录（例如 `python/triton/experimental/gluon/` 中的文件或子目录）。
 
 ```shell
-python/triton  # 不允许 spec_path
+python/triton  # 不允许劫持路径
 ├── FLAGTREE_BACKEND      # 安装 FlagTree 时自动生成并记录环境变量 FLAGTREE_BACKEND
 │                         # 运行时可通过 from triton._flagtree_backend import FLAGTREE_BACKEND 获取
 ├── _filecheck.py         # 如有特化需求使用 spec|spec_func
 ├── _flagtree_backend.py  # 用于 import FLAGTREE_BACKEND，不允许后端修改
 ├── _internal_testing.py  # 如有特化需求直接在该主干文件中实现（符合 Triton 惯例）
 ├── _utils.py             # 如有特化需求使用 spec|spec_func
-├── backends              # 不允许 spec_path
+├── backends              # 不允许劫持路径
 ├── compiler              # 允许 spec_path （在 __init__.py 调用，下同）
 ├── errors.py             # 如有特化需求使用 spec|spec_func
-├── experimental  # 不允许 spec_path
+├── experimental  # 不允许劫持路径
 │   ├── gluon       # 允许 spec_path
-│   │   ├── amd       # 不允许 spec_path
-│   │   ├── language  # 不允许 spec_path
-│   │   │   ├── amd          # 不允许 spec_path
-│   │   │   │   ├── xxx        # 不允许 spec_path
-│   │   │   ├── extra        # 不允许 spec_path
-│   │   │   └── nvidia       # 不允许 spec_path
-│   │   │       ├── ampere     # 不允许 spec_path
-│   │   │       ├── blackwell  # 不允许 spec_path
-│   │   │       └── hopper     # 不允许 spec_path
-│   │   └── nvidia    # 不允许 spec_path
+│   │   ├── amd       # 不允许劫持路径
+│   │   ├── language  # 不允许劫持路径
+│   │   │   ├── amd          # 不允许劫持路径
+│   │   │   │   ├── xxx        # 不允许劫持路径
+│   │   │   ├── extra        # 不允许劫持路径
+│   │   │   └── nvidia       # 不允许劫持路径
+│   │   │       ├── ampere     # 不允许劫持路径
+│   │   │       ├── blackwell  # 不允许劫持路径
+│   │   │       └── hopper     # 不允许劫持路径
+│   │   └── nvidia    # 不允许劫持路径
 │   └── tle         # 不允许特化，必须适配通用接口，或将变更需求合入通用接口
 │       ├── language  # 不允许特化
 │       │   ├── gpu     # 不允许特化，后端接口直接放在此处的子目录
@@ -67,7 +67,7 @@ python/triton  # 不允许 spec_path
 ├── flagtree_spec.py  # 定义特化接口 spec_path|spec|spec_func，不允许后端修改
 ├── knobs.py          # 定义环境变量开关，如有特化需求直接在该主干文件中实现（符合 Triton 惯例）
 ├── language          # 允许 spec_path
-│   └── extra           # 不允许 spec_path
+│   └── extra           # 不允许劫持路径
 ├── runtime           # 允许 spec_path
 ├── testing.py        # 如有特化需求使用 spec|spec_func
 └── tools             # 允许 spec_path
