@@ -12,6 +12,7 @@ FlagTree 设计的后端统一特化，目的是整合后端接入范式，清�
 ```shell
 cd python/triton/spec/
 ln -s ../../../third_party/${backend_name}/spec/ ${backend_name}
+git add ${backend_name}
 ```
 
 接口定义在 `python/triton/_flagtree_spec.py`。
