@@ -6,7 +6,15 @@ FlagTree 设计的后端统一特化，目的是整合后端接入范式，清�
 
 # Python Code Specialization
 
-`python/triton/` 目录下的主干代码，可通过调用接口，连接到 `third_party/${backend_name}/backend/spec/triton/` 目录下的特化实现。接口定义在 `python/triton/flagtree_spec.py`。
+`python/triton/` 目录下的主干代码，可通过调用接口，连接到 `third_party/${backend_name}/spec/triton/` 目录下的特化实现。
+注意各后端需要在 `python/triton/spec/` 目录下建立到 `third_party/${backend_name}/spec/` 的软链接，并提交到仓库。
+
+```shell
+cd python/triton/spec/
+ln -s ../../../third_party/${backend_name}/spec/ ${backend_name}
+```
+
+接口定义在 `python/triton/_flagtree_spec.py`。
 
 ## 1. 特化整个 py 文件
 
@@ -16,12 +24,12 @@ FlagTree 设计的后端统一特化，目的是整合后端接入范式，清�
 
 目标：mthreads 后端需要在 `python/triton/tools/` 另行实现 `compile.py`、`link.py`、`ragged_tma.py`，目录下其他文件复用主干代码
 
-特化代码：在 `third_party/mthreads/backend/spec/triton/runtime/` 添加与主干代码不同的 `compile.py`、`link.py`、`ragged_tma.py`，不添加与主干代码完全相同或功能完全被主干代码包含的文件，也不必添加 `__init__.py`
+特化代码：在 `third_party/mthreads/spec/triton/runtime/` 添加与主干代码不同的 `compile.py`、`link.py`、`ragged_tma.py`，不添加与主干代码完全相同或功能完全被主干代码包含的文件，也不必添加 `__init__.py`
 
 主干目录初始化代码：`python/triton/tools/__init__.py` 调用接口
 
 ```python
-from triton.flagtree_spec import spec_path
+from triton._flagtree_spec import spec_path
 
 # flagtree backend path specialization
 spec_path(__path__)
@@ -35,19 +43,20 @@ spec_path(__path__)
 python/triton  # 不允许劫持路径
 ├── FLAGTREE_BACKEND      # 安装 FlagTree 时自动生成并记录环境变量 FLAGTREE_BACKEND
 │                         # 运行时可通过 from triton._flagtree_backend import FLAGTREE_BACKEND 获取
-├── _filecheck.py         # 如有特化需求使用 spec|spec_func
+├── _filecheck.py         # 如有特化需求使用 spec_call|spec_func
 ├── _flagtree_backend.py  # 用于 import FLAGTREE_BACKEND，不允许后端修改
+├── _flagtree_spec.py     # 定义特化接口 spec_path|spec_call|spec_func，不允许后端修改
 ├── _internal_testing.py  # 如有特化需求直接在该主干文件中实现（符合 Triton 惯例）
-├── _utils.py             # 如有特化需求使用 spec|spec_func
+├── _utils.py             # 如有特化需求使用 spec_call|spec_func
 ├── backends              # 不允许劫持路径
 ├── compiler              # 允许 spec_path （在 __init__.py 调用，下同）
-├── errors.py             # 如有特化需求使用 spec|spec_func
+├── errors.py             # 如有特化需求使用 spec_call|spec_func
 ├── experimental  # 不允许劫持路径
 │   ├── gluon       # 允许 spec_path
 │   │   ├── amd       # 不允许劫持路径
 │   │   ├── language  # 不允许劫持路径
 │   │   │   ├── amd          # 不允许劫持路径
-│   │   │   │   ├── xxx        # 不允许劫持路径
+│   │   │   │   └── xxx        # 不允许劫持路径
 │   │   │   ├── extra        # 不允许劫持路径
 │   │   │   └── nvidia       # 不允许劫持路径
 │   │   │       ├── ampere     # 不允许劫持路径
@@ -57,29 +66,29 @@ python/triton  # 不允许劫持路径
 │   └── tle         # 不允许特化，必须适配通用接口，或将变更需求合入通用接口
 │       ├── language  # 不允许特化
 │       │   ├── gpu     # 不允许特化，后端接口直接放在此处的子目录
-│       │   │   ├── iluvatar
-│       │   │   └── mthreads
+│       │   │   └── {backend_name}
 │       │   └── raw     # 不允许特化
 │       └── raw       # 不允许特化
 │           └── xxx     # 不允许特化
-├── flagtree_spec.py  # 定义特化接口 spec_path|spec|spec_func，不允许后端修改
 ├── knobs.py          # 定义环境变量开关，如有特化需求直接在该主干文件中实现（符合 Triton 惯例）
 ├── language          # 允许 spec_path
 │   └── extra           # 不允许劫持路径
 ├── runtime           # 允许 spec_path
-├── testing.py        # 如有特化需求使用 spec|spec_func
+├── spec              # 不允许特化，本身就是后端特化软链接集
+│   └── {backend_name}  # 不允许特化，这是到 third_party/{backend_name}/spec 的软链接
+├── testing.py        # 如有特化需求使用 spec_call|spec_func
 └── tools             # 允许 spec_path
 ```
 
 ## 2. 特化一个函数调用
 
-`spec` 接口原理：通过 `third_parth/{backend_name}/backend/spec/triton/__init__.py` 调用后端定义的函数，该功能常用于在 `__init__.py` 修改模块的导出符号，也可用于其他 py 文件
+`spec_call` 接口原理：通过 `third_parth/{backend_name}/spec/triton/__init__.py` 调用后端定义的函数，该功能常用于在 `__init__.py` 修改模块的导出符号，也可用于其他 py 文件
 
 案例：https://github.com/flagos-ai/FlagTree/pull/687
 
 目标：mthreads 后端需要在 `python/triton/language/__init__.py` 添加导出 `squeeze`, `unsqueeze` 等符号
 
-特化代码：新增文件 `third_party/mthreads/backend/spec/triton/language/__init__.py` 实现 `language_extend_globals` 函数，注意其中的 import 必须使用绝对路径
+特化代码：新增文件 `third_party/mthreads/spec/triton/language/__init__.py` 实现 `language_extend_globals` 函数，注意其中的 import 必须使用绝对路径
 
 ```python
 def language_extend_globals(globals_dict):
@@ -89,7 +98,7 @@ def language_extend_globals(globals_dict):
     globals_dict["unsqueeze"] = unsqueeze
 ```
 
-特化顶层初始化代码：`third_party/mthreads/backend/spec/triton/__init__.py` 导入该函数
+特化顶层初始化代码：`third_party/mthreads/spec/triton/__init__.py` 导入该函数
 
 ```python
 from .language import language_extend_globals
@@ -98,12 +107,12 @@ from .language import language_extend_globals
 主干目录初始化代码：`python/triton/language/__init__.py` 通过接口调用 `language_extend_globals` 函数，注意用于修改模块的导出符号时，`spec` 应放在所有 import 之后
 
 ```python
-from triton.flagtree_spec import spec
+from triton._flagtree_spec import spec_call
 
 ...  # import
 
-# flagtree backend specialization
-spec("language_extend_globals", globals())
+# flagtree backend call specialization
+spec_call("language_extend_globals", globals())
 
 __all__ = [ ... ]
 
@@ -111,7 +120,7 @@ __all__ = [ ... ]
 
 ## 3. 新增或修改一个函数定义
 
-`spec_func` 接口原理：通过 `third_parth/{backend_name}/backend/spec/triton/__init__.py` 返回后端新增或修改的函数定义，可用于任意的 py 文件
+`spec_func` 接口原理：通过 `third_parth/{backend_name}/spec/triton/__init__.py` 返回后端新增或修改的函数定义，可用于任意的 py 文件
 
 案例：https://github.com/flagos-ai/FlagTree/pull/687
 
@@ -119,7 +128,7 @@ __all__ = [ ... ]
 
 注意：由于 `python/triton/` 是所有目录的父目录，不允许使用 `spec_path` 劫持 `__path__`，因此无法整文件特化 `_utils.py`，转而使用 `spec_func` 添加函数定义
 
-特化顶层初始化代码：`third_party/mthreads/backend/spec/triton/__init__.py` 导入该函数
+特化顶层初始化代码：`third_party/mthreads/spec/triton/__init__.py` 导入该函数
 
 ```python
 from ._utils import apply_with_path
@@ -128,7 +137,7 @@ from ._utils import apply_with_path
 主干目录代码：`python/triton/_utils.py` 通过接口导入 `apply_with_path` 的函数定义
 
 ```python
-from triton.flagtree_spec import spec_func
+from triton._flagtree_spec import spec_func
 
 # flagtree backend func specialization
 apply_with_path = spec_func("apply_with_path")
