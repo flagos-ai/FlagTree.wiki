@@ -1,1 +1,1 @@
-[iluvatar](User-Manual-for-Installation/iluvatar.md)
+[iluvatar](User-Manual-for-Installation/iluvatar)
