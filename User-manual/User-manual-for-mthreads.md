@@ -31,6 +31,7 @@ docker run -dit \
     -v /data:/data -v /home:/home -v /tmp:/tmp \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
+```
 
 **1.2 Manually download the FlagTree dependencies**
 
