@@ -10,14 +10,13 @@
 If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
 ```shell
-# Plan A: docker pull (60.5GB)
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-mthreads3.6-py310-torch2.7.1-musa5.1.0-ubuntu22.04:202605-base
+# Plan A: docker pull (53.8GB)
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-mthreads-py310-torch2.7.1-musa4.3.5-mcc5.1.0-ubuntu22.04:202607-3.6-base
 docker pull ${IMAGE}
-# Plan B: docker load (17GB)
-IMAGE=flagtree-mthreads3.6-py310-torch2.7.1-musa5.1.0-ubuntu22.04:202605-base
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-mthreads3.6-py310-torch2.7.1-musa5.1.0-ubuntu22.04.202605-base.tar.gz
-docker load -i flagtree-mthreads3.6-py310-torch2.7.1-musa5.1.0-ubuntu22.04.202605-base.tar.gz
-mcc_version  # 5.1.0
+# Plan B: docker load (15GB)
+IMAGE=flagtree-mthreads-py310-torch2.7.1-musa4.3.5-mcc5.1.0-ubuntu22.04:202607-3.6-base
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-mthreads-py310-torch2.7.1-musa4.3.5-mcc5.1.0-ubuntu22.04.202607-3.6-base.tar.gz
+docker load -i flagtree-mthreads-py310-torch2.7.1-musa4.3.5-mcc5.1.0-ubuntu22.04.202607-3.6-base.tar.gz
 ```
 
 ```shell
@@ -28,20 +27,10 @@ docker run -dit \
     --shm-size 16gb \
     --security-opt seccomp=unconfined \
     -e MTHREADS_VISIBLE_DEVICES=all -e MTHREADS_DRIVER_CAPABILITIES=all \
-    -v /usr/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu \
-    -v /lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu \
-    -v /etc/alternatives:/etc/alternatives \
     -v /etc/localtime:/etc/localtime:ro \
     -v /data:/data -v /home:/home -v /tmp:/tmp \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
-
-python3 -c "import torch"
-# If "ImportError: libmusa.so.4: cannot open shared object file: No such file or directory" occurs,
-# create a symbolic link as follows.
-cd /usr/lib/x86_64-linux-gnu/
-ln -s libmusa.so.4.3.* libmusa.so.4
-```
 
 **1.2 Manually download the FlagTree dependencies**
 
@@ -127,7 +116,6 @@ docker pull ${IMAGE}
 IMAGE=flagtree-mthreads3.2-py310-torch2.7.1-musa5.1.0-ubuntu22.04:202605-base
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-mthreads3.2-py310-torch2.7.1-musa5.1.0-ubuntu22.04.202605-base.tar.gz
 docker load -i flagtree-mthreads3.2-py310-torch2.7.1-musa5.1.0-ubuntu22.04.202605-base.tar.gz
-mcc_version  # 5.1.0
 ```
 
 ```shell
@@ -182,6 +170,8 @@ python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
 RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
 python3.10 -m pip install flagtree===0.5.1+mthreads3.2 $RES
 ```
+
+The mthreads3.2 version requires installing the FlagTree dependencies according to steps `1.2`.
 
 After installing `flagtree`, you can check it with:
 
