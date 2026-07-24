@@ -28,7 +28,7 @@ docker run -dit \
     --security-opt seccomp=unconfined \
     -e MTHREADS_VISIBLE_DEVICES=all -e MTHREADS_DRIVER_CAPABILITIES=all \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home -v /tmp:/tmp \
+    -v /data:/data -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
