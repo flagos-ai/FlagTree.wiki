@@ -10,20 +10,22 @@
 If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
 ```shell
-# Plan A: docker pull (31.6GB)
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04:202606-1.9.17-base
+# Plan A: docker pull (19.2GB)
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04:202607-1.10.6-base
 docker pull ${IMAGE}
-# Plan B: docker load (6.4GB)
-IMAGE=flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04:202606-1.9.17-base
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04.202606-1.9.17-base.tar.gz
-docker load -i flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04.202606-1.9.17-base.tar.gz
+# Plan B: docker load (4.0GB)
+IMAGE=flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04:202607-1.10.6-base
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04.202607-1.10.6-base.tar.gz
+docker load -i flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04.202607-1.10.6-base.tar.gz
 ```
 
 ```shell
 cat /sys/module/enflame/version
-    # if version < 1.9.17, terminate the processes using GCU, and execute the following commands on the host:
-    # wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/TopsRider_Triton_gcu-3.6.0_1.0.20260610.cc.1.9.17_deb_amd64.run  # 1.8GB
-    # bash TopsRider_Triton_gcu-3.6.0_1.0.20260610.cc.1.9.17_deb_amd64.run --driver -y
+    # if version < 1.10.6, terminate the processes using GCU,
+    #     and execute the following commands on the host:
+    # TopsRider=TopsRider_Triton_gcu-3.6.0-1.0.20260722.cc.1.10.6_deb_amd64.run
+    # wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/${TopsRider}  # 2.0GB
+    # bash ${TopsRider} --driver -y    # on the host
 efsmi
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
@@ -32,6 +34,7 @@ docker run -dit \
     -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
+dpkg -s triton-gcu    # Version: 3.6.0+1.0.20260722.cc.1.10.6
 ```
 
 **1.2 Manually download the FlagTree dependencies**
