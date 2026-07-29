@@ -40,6 +40,8 @@ mkdir -p ~/.flagtree/iluvatar; cd ~/.flagtree/iluvatar
 # llvm
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/iluvatar-llvm22-x86_64_v0.6.0.tar.gz
 tar zxvf iluvatar-llvm22-x86_64_v0.6.0.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/iluvatarTritonPlugin-cpython3.10-glibc2.30-glibcxx3.4.28-cxxabi1.3.12-ubuntu-x86_64_v0.3.0.tar.gz
+tar zxvf iluvatarTritonPlugin-cpython3.10-glibc2.30-glibcxx3.4.28-cxxabi1.3.12-ubuntu-x86_64_v0.3.0.tar.gz
 ```
 
 **1.3 Manually download the Triton dependencies**
