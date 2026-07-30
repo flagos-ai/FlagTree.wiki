@@ -49,8 +49,8 @@ python/triton  # 不允许劫持路径
 ├── _flagtree_spec.py     # 定义特化接口 spec_path|spec_call|spec_func，不允许后端修改
 ├── _internal_testing.py  # 如有特化需求直接在该主干文件中实现（符合 Triton 惯例）
 ├── _utils.py             # 如有特化需求使用 spec_call|spec_func
-├── backends              # 不允许劫持路径
-├── compiler              # 允许 spec_path （在 __init__.py 调用，下同）
+├── backends              # 允许 spec_path （在 __init__.py 调用，下同）
+├── compiler              # 允许 spec_path
 ├── errors.py             # 如有特化需求使用 spec_call|spec_func
 ├── experimental  # 不允许劫持路径
 │   ├── gluon       # 允许 spec_path
