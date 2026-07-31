@@ -5,18 +5,28 @@
 
 ## 1. Build and run environment
 
-**1.1 Use the image (910B)**
+**1.1 Use the image (910B|910C)**
 
 If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
 ```shell
-# Plan A: docker pull (13.3GB)
+# 910B Plan A: docker pull (13.3GB)
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend3.5-910b-py311-cann9.0.0-ubuntu22.04-aarch64:202606-torch2.9.0-base
 docker pull ${IMAGE}
-# Plan B: docker load (4.8GB)
+# 910B Plan B: docker load (4.8GB)
 IMAGE=flagtree-ascend3.5-910b-py311-cann9.0.0-ubuntu22.04-aarch64:202606-torch2.9.0-base
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend3.5-910b-py311-cann9.0.0-ubuntu22.04-aarch64.202606-torch2.9.0-base.tar.gz
 docker load -i flagtree-ascend3.5-910b-py311-cann9.0.0-ubuntu22.04-aarch64.202606-torch2.9.0-base.tar.gz
+```
+
+```shell
+# 910C Plan A: docker pull (19.2GB)
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64:202607-torch2.10.0-vllm0.20.2
+docker pull ${IMAGE}
+# 910C Plan B: docker load (6.6GB)
+IMAGE=flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64:202607-torch2.10.0-vllm0.20.2
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64.202607-torch2.10.0-vllm0.20.2.tar.gz
+docker load -i flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64.202607-torch2.10.0-vllm0.20.2.tar.gz
 ```
 
 ```shell
@@ -40,7 +50,8 @@ docker exec -it ${CONTAINER} /bin/bash
 
 **1.2 Install CANN**
 
-- A2 CANN is already installed in the 910B image. For 910C, register an account at https://www.hiascend.com/developer/download/community/result?module=cann and download the corresponding `cann-ops` for your platform.
+- A2 CANN is already installed in the 910B image. A3 CANN is already installed in the 910C image. 
+- You can register an account at https://www.hiascend.com/developer/download/community/result?module=cann and download the corresponding `cann-ops` for your platform.
 
 ```shell
 # cann-toolkit (A2|A3)
