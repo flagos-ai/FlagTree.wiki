@@ -43,7 +43,7 @@ docker run -dit -u 0 --user=root \
     --device=/dev/davinci6 --device=/dev/davinci7 \
     --device=/dev/davinci_manager --device=/dev/devmm_svm --device=/dev/hisi_hdc \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home -v /tmp:/tmp \
+    -v /data:/data -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
