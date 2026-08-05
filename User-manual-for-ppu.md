@@ -36,7 +36,14 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**1.2 Manually download the Triton dependencies**
+**1.2 Manually download the LLVM**
+
+```shell
+RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
+python3.12 -m pip install mlir $RES
+```
+
+**1.3 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
 If you do not want to build FlagTree or Triton from source, you do not need to download the Triton dependencies.
