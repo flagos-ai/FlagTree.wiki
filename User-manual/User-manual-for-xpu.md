@@ -35,7 +35,7 @@ docker run -dit \
     --device=/dev/xpu6:/dev/xpu6 --device=/dev/xpu7:/dev/xpu7 \
     --device=/dev/xpuctrl:/dev/xpuctrl --device /dev/fuse \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home -v /tmp:/tmp \
+    -v /data:/data -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
@@ -141,7 +141,7 @@ docker run -dit \
     --device=/dev/xpu6:/dev/xpu6 --device=/dev/xpu7:/dev/xpu7 \
     --device=/dev/xpuctrl:/dev/xpuctrl --device /dev/fuse \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home -v /tmp:/tmp \
+    -v /data:/data -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
