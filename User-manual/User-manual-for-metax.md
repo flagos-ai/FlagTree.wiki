@@ -28,7 +28,7 @@ docker run -dit \
     --security-opt seccomp=unconfined --security-opt apparmor=unconfined \
     --device=/dev/dri --device=/dev/mxcd \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home -v /tmp:/tmp \
+    -v /data:/data -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
@@ -121,7 +121,7 @@ docker run -dit \
     --security-opt seccomp=unconfined --security-opt apparmor=unconfined \
     --device=/dev/dri --device=/dev/mxcd \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home -v /tmp:/tmp \
+    -v /data:/data -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
