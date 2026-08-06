@@ -26,7 +26,7 @@ docker run -dit \
     --shm-size 100gb --ulimit memlock=-1 \
     --security-opt seccomp=unconfined --security-opt apparmor=unconfined \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home -v /tmp:/tmp \
+    -v /data:/data -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
