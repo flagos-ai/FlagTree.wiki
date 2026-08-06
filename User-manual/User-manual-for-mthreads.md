@@ -130,7 +130,7 @@ docker run -dit \
     -v /lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu \
     -v /etc/alternatives:/etc/alternatives \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home -v /tmp:/tmp \
+    -v /data:/data -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
@@ -228,7 +228,7 @@ docker run -dit \
     -v /lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu \
     -v /etc/alternatives:/etc/alternatives \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home -v /tmp:/tmp \
+    -v /data:/data -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
