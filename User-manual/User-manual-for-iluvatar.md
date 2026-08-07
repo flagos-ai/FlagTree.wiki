@@ -78,6 +78,7 @@ python3 -m pip show flagtree
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
+git checkout main
 export FLAGTREE_BACKEND=iluvatar
 MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
 ```
