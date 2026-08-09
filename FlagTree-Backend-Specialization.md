@@ -19,9 +19,9 @@ git add ${backend_name}
 
 ## 1. 特化整个 py 文件
 
-`spec_path` 接口原理：在 `__init__.py` 劫持 `__path__`，优先在后端特化路径查找同名文件（模块），若不存在才使用主干代码
+**`spec_path` 接口原理**：在 `__init__.py` 劫持 `__path__`，优先在后端特化路径查找同名文件（模块），若不存在才使用主干代码
 
-案例：https://github.com/flagos-ai/FlagTree/pull/687
+**案例**：[FlagTree/pull/687](https://github.com/flagos-ai/FlagTree/pull/687)（mthreads），[FlagTree/pull/862](https://github.com/flagos-ai/FlagTree/pull/862)（iluvatar）
 
 目标：mthreads 后端需要在 `python/triton/tools/` 另行实现 `compile.py`、`link.py`、`ragged_tma.py`，目录下其他文件复用主干代码
 
@@ -38,7 +38,7 @@ spec_path(__path__)
 ...
 ```
 
-适用范围：基本原则是不在父子目录同时劫持 `__path__`，因为这会导致子目录的主干代码被特化的父目录屏蔽。如果遇到这样的特化需求，方案一是父目录的改动直接合入主干代码（例如 `python/triton/` 中的文件），方案二是仅对父目录劫持，特化代码需完整实现整套子目录（例如 `python/triton/experimental/gluon/` 中的文件或子目录）。
+**适用范围**：基本原则是不在父子目录同时劫持 `__path__`，因为这会导致子目录的主干代码被特化的父目录屏蔽。如果遇到这样的特化需求，方案一是父目录的改动直接合入主干代码（例如 `python/triton/` 中的文件），方案二是仅对父目录劫持，特化代码需完整实现整套子目录（例如 `python/triton/experimental/gluon/` 中的文件或子目录）。
 
 ```shell
 python/triton  # 不允许劫持路径
@@ -83,9 +83,9 @@ python/triton  # 不允许劫持路径
 
 ## 2. 特化一个函数调用
 
-`spec_call` 接口原理：通过 `third_parth/{backend_name}/spec/triton/__init__.py` 调用后端定义的函数，该功能常用于在 `__init__.py` 修改模块的导出符号，也可用于其他 py 文件
+**`spec_call` 接口原理**：通过 `third_parth/{backend_name}/spec/triton/__init__.py` 调用后端定义的函数，该功能常用于在 `__init__.py` 修改模块的导出符号，也可用于其他 py 文件
 
-案例：https://github.com/flagos-ai/FlagTree/pull/687
+**案例**：[FlagTree/pull/687](https://github.com/flagos-ai/FlagTree/pull/687)（mthreads），[FlagTree/pull/862](https://github.com/flagos-ai/FlagTree/pull/862)（iluvatar）
 
 目标：mthreads 后端需要在 `python/triton/language/__init__.py` 添加导出 `squeeze`, `unsqueeze` 等符号
 
@@ -121,9 +121,9 @@ __all__ = [ ... ]
 
 ## 3. 新增或修改一个函数定义
 
-`spec_func` 接口原理：通过 `third_parth/{backend_name}/spec/triton/__init__.py` 返回后端新增或修改的函数定义，可用于任意的 py 文件
+**`spec_func` 接口原理**：通过 `third_parth/{backend_name}/spec/triton/__init__.py` 返回后端新增或修改的函数定义，可用于任意的 py 文件
 
-案例：https://github.com/flagos-ai/FlagTree/pull/687
+**案例**：[FlagTree/pull/687](https://github.com/flagos-ai/FlagTree/pull/687)（mthreads），[FlagTree/pull/862](https://github.com/flagos-ai/FlagTree/pull/862)（iluvatar）
 
 目标：mthreads 后端需要在 `python/triton/_utils.py` 添加 `apply_with_path` 的函数定义
 
