@@ -27,7 +27,7 @@ git add ${backend_name}
 
 特化的整代码文件：在 `third_party/iluvatar/spec/triton/backends/` 添加与主干代码不同的 `compile.py`，不添加与主干代码完全相同或功能完全被主干代码包含的文件，也不必添加 `__init__.py`
 
-主干目录初始化代码：`python/triton/backends/__init__.py` 调用接口
+主干目录代码：`python/triton/backends/__init__.py` 调用接口
 
 ```python
 from triton._flagtree_spec import spec_path
@@ -44,7 +44,7 @@ spec_path(__path__)
 
 特化的整代码文件：在 `third_party/mthreads/spec/triton/tools/` 添加与主干代码不同的 `compile.py`、`link.py`、`ragged_tma.py`，不添加与主干代码完全相同或功能完全被主干代码包含的文件，也不必添加 `__init__.py`
 
-主干目录初始化代码：`python/triton/tools/__init__.py` 调用接口
+主干目录代码：`python/triton/tools/__init__.py` 调用接口
 
 ```python
 from triton._flagtree_spec import spec_path
@@ -119,14 +119,14 @@ def filecheck_make_ir(src, target, options, codegen_fns, module_map, context):
 from ._filecheck import filecheck_make_ir
 ```
 
-主干目录初始化代码：`python/triton/_filecheck.py` 的 `run_parser` 函数中，通过接口调用 `filecheck_make_ir` 函数
+主干目录代码：`python/triton/_filecheck.py` 的 `run_parser` 函数中，通过接口调用 `filecheck_make_ir` 函数
 
 ```python
 from triton._flagtree_spec import spec_call
 
 def run_parser(...):
     ...
-    # module = backend.make_ir(src, options, codegen_fns, module_map, context)  # 原代码
+    # module = backend.make_ir(src, options, codegen_fns, module_map, context)  # 原主干代码
     # flagtree backend call specialization
     module = spec_call("filecheck_make_ir", src, target, options, codegen_fns, module_map, context)
     if module is None:
@@ -163,7 +163,7 @@ def language_extend_globals(globals_dict):
 from .language import language_extend_globals
 ```
 
-主干目录初始化代码：`python/triton/language/__init__.py` 通过接口调用 `language_extend_globals` 函数，注意用于修改模块的导出符号时，`spec` 应放在所有 import 之后
+主干目录代码：`python/triton/language/__init__.py` 通过接口调用 `language_extend_globals` 函数，注意用于修改模块的导出符号时，`spec` 应放在所有 import 之后
 
 ```python
 from triton._flagtree_spec import spec_call
@@ -242,3 +242,57 @@ apply_with_path = spec_func("apply_with_path")
 ```
 
 # C++ Code Specialization
+
+## 1. 特化整个`.td`文件
+
+**`flagtree_spec_td_set` 接口原理**：优先在后端特化路径查找同名的`.td`文件，若不存在才使用主干的`.td`文件
+
+**案例**：[FlagTree/pull/940](https://github.com/flagos-ai/FlagTree/pull/940)（enflame）
+
+目标：enflame 后端需要自定义 `include/triton/Dialect/TritonGPU/Transforms/Passes.td`
+
+特化的整个`.td`文件：`third_party/enflame/spec_cpp/include/triton/Dialect/TritonGPU/Transforms/Passes.td`
+
+主干目录脚本：`include/triton/Dialect/TritonGPU/Transforms/CMakeLists.txt` 改为调用接口
+
+```shell
+# set(LLVM_TARGET_DEFINITIONS Passes.td)  # 原主干实现
+flagtree_spec_td_set(LLVM_TARGET_DEFINITIONS Passes.td)
+...
+```
+
+## 2. 特化整个`.h`/`.hpp`头文件
+
+**原理**：通过 `CMakeLists.txt` 调用 `cmake/FlagTreeOptions.cmake` 中的 `flagtree_include_directories`，保证 `third_party/{backend_name}/spec_cpp/include/` 目录下的头文件优先被包含，早于 `include/`
+
+**案例**：[FlagTree/pull/940](https://github.com/flagos-ai/FlagTree/pull/940)（enflame）
+
+目标：enflame 后端需要自定义 `include/triton/Dialect/TritonGPU/Transforms/Passes.h`
+
+特化的整个`.h`文件：`third_party/enflame/spec_cpp/include/triton/Dialect/TritonGPU/Transforms/Passes.h`
+
+主干目录代码：无需任何修改
+
+## 3. 特化整个`.c`/`.cc`/`.cpp`/`.cxx`文件
+
+**原理**：通过 `CMakeLists.txt` 调用 `cmake/FlagTreeBackendSpec.cmake` 中的 `flagtree_apply_backend_source_overrides`，保证 `third_party/{backend_name}/spec_cpp/lib/` 目录下的源码文件优先被使用
+
+**案例**：[FlagTree/pull/940](https://github.com/flagos-ai/FlagTree/pull/940)（enflame）
+
+目标：enflame 后端需要自定义 `lib/Dialect/TritonGPU/IR/Ops.cpp`
+
+特化的整个`.cpp`文件：`third_party/enflame/spec_cpp/lib/Dialect/TritonGPU/IR/Ops.cpp`
+
+主干目录代码：无需任何修改
+
+## 4. 特化`python/src/`目录下的整个`.h`/`.cc`文件
+
+**原理**：通过 `CMakeLists.txt` 调用 `cmake/FlagTreeOptions.cmake` 中的 `flagtree_python_src_path_set`，保证 `third_party/{backend_name}/python/src/` 目录下的头文件优先被包含，源码文件优先被使用
+
+**案例**：[FlagTree/pull/843](https://github.com/flagos-ai/FlagTree/pull/843)（ppu）
+
+目标：ppu 后端需要自定义 `python/src/gluon_ir.cc`，目录下其他文件复用主干代码
+
+特化的整个`.cc`文件：`third_party/ppu/python/src/gluon_ir.cc`
+
+主干目录代码：无需任何修改
