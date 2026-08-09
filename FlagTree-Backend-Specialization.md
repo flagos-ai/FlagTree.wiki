@@ -4,6 +4,8 @@ FlagTree 设计的后端统一特化，目的是整合后端接入范式，清�
 
 主干代码在原则上，既不允许直接出现某后端的特化实现，也不允许对后端做选择判断后特化实现，除非该主干代码文件原先已有后端选择实现。
 
+---
+
 # Python Code Specialization
 
 `python/triton/` 目录下的主干代码，可通过调用接口，连接到 `third_party/${backend_name}/spec/triton/` 目录下的特化实现。
