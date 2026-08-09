@@ -241,6 +241,8 @@ from triton._flagtree_spec import spec_func
 apply_with_path = spec_func("apply_with_path")
 ```
 
+---
+
 # C++ Code Specialization
 
 ## 1. 特化整个`.td`文件
