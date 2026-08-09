@@ -21,11 +21,28 @@ git add ${backend_name}
 
 **`spec_path` 接口原理**：在 `__init__.py` 劫持 `__path__`，优先在后端特化路径查找同名文件（模块），若不存在才使用主干代码
 
-**案例**：[FlagTree/pull/687](https://github.com/flagos-ai/FlagTree/pull/687)（mthreads），[FlagTree/pull/862](https://github.com/flagos-ai/FlagTree/pull/862)（iluvatar）
+**案例一**：[FlagTree/pull/862](https://github.com/flagos-ai/FlagTree/pull/862)（iluvatar）
+
+目标：iluvatar 后端需要在 `python/triton/backends/` 另行实现 `compile.py`，目录下其他文件复用主干代码
+
+特化的整代码文件：在 `third_party/iluvatar/spec/triton/backends/` 添加与主干代码不同的 `compile.py`，不添加与主干代码完全相同或功能完全被主干代码包含的文件，也不必添加 `__init__.py`
+
+主干目录初始化代码：`python/triton/backends/__init__.py` 调用接口
+
+```python
+from triton._flagtree_spec import spec_path
+
+# flagtree backend path specialization
+spec_path(__path__)
+
+...
+```
+
+**案例二**：[FlagTree/pull/687](https://github.com/flagos-ai/FlagTree/pull/687)（mthreads）
 
 目标：mthreads 后端需要在 `python/triton/tools/` 另行实现 `compile.py`、`link.py`、`ragged_tma.py`，目录下其他文件复用主干代码
 
-特化代码：在 `third_party/mthreads/spec/triton/runtime/` 添加与主干代码不同的 `compile.py`、`link.py`、`ragged_tma.py`，不添加与主干代码完全相同或功能完全被主干代码包含的文件，也不必添加 `__init__.py`
+特化的整代码文件：在 `third_party/mthreads/spec/triton/tools/` 添加与主干代码不同的 `compile.py`、`link.py`、`ragged_tma.py`，不添加与主干代码完全相同或功能完全被主干代码包含的文件，也不必添加 `__init__.py`
 
 主干目录初始化代码：`python/triton/tools/__init__.py` 调用接口
 
@@ -85,11 +102,52 @@ python/triton  # 不允许劫持路径
 
 **`spec_call` 接口原理**：通过 `third_parth/{backend_name}/spec/triton/__init__.py` 调用后端定义的函数，该功能常用于在 `__init__.py` 修改模块的导出符号，也可用于其他 py 文件
 
-**案例**：[FlagTree/pull/687](https://github.com/flagos-ai/FlagTree/pull/687)（mthreads），[FlagTree/pull/862](https://github.com/flagos-ai/FlagTree/pull/862)（iluvatar）
+**案例一**：[FlagTree/pull/862](https://github.com/flagos-ai/FlagTree/pull/862)（iluvatar）
+
+目标：iluvatar 后端需要在 `python/triton/_filecheck.py` 修改 `run_parser` 函数中的部分实现
+
+特化函数定义代码：新增文件 `third_party/iluvatar/spec/triton/_filecheck.py` 实现 `filecheck_make_ir` 函数，用于替换 `run_parser` 函数中的部分实现
+
+```python
+def filecheck_make_ir(src, target, options, codegen_fns, module_map, context):
+    return src.make_ir(target, options, codegen_fns, module_map, context)
+```
+
+特化顶层初始化代码：`third_party/iluvatar/spec/triton/__init__.py` 导入该函数
+
+```python
+from ._filecheck import filecheck_make_ir
+```
+
+主干目录初始化代码：`python/triton/_filecheck.py` 的 `run_parser` 函数中，通过接口调用 `filecheck_make_ir` 函数
+
+```python
+from triton._flagtree_spec import spec_call
+
+def run_parser(...):
+    ...
+    # module = backend.make_ir(src, options, codegen_fns, module_map, context)  # 原代码
+    # flagtree backend call specialization
+    module = spec_call("filecheck_make_ir", src, target, options, codegen_fns, module_map, context)
+    if module is None:
+        module = backend.make_ir(src, options, codegen_fns, module_map, context)
+    ...
+```
+
+注意：iluvatar 后端同时需要在 `python/triton/_filecheck.py` 修改 `stub_target`，由于此前已有后端（mthreads）特化修改 `stub_target`，因此不用在主干代码重复添加下列代码
+
+```python
+# flagtree backend call specialization
+stub_target = spec_call("spec_get_stub_target")
+if not stub_target:
+    stub_target = GPUTarget("cuda", 100, 32)
+```
+
+**案例二**：[FlagTree/pull/687](https://github.com/flagos-ai/FlagTree/pull/687)（mthreads）
 
 目标：mthreads 后端需要在 `python/triton/language/__init__.py` 添加导出 `squeeze`, `unsqueeze` 等符号
 
-特化代码：新增文件 `third_party/mthreads/spec/triton/language/__init__.py` 实现 `language_extend_globals` 函数，注意其中的 import 必须使用绝对路径
+特化函数定义代码：新增文件 `third_party/mthreads/spec/triton/language/__init__.py` 实现 `language_extend_globals` 函数，注意其中的 import 必须使用绝对路径
 
 ```python
 def language_extend_globals(globals_dict):
@@ -123,11 +181,50 @@ __all__ = [ ... ]
 
 **`spec_func` 接口原理**：通过 `third_parth/{backend_name}/spec/triton/__init__.py` 返回后端新增或修改的函数定义，可用于任意的 py 文件
 
-**案例**：[FlagTree/pull/687](https://github.com/flagos-ai/FlagTree/pull/687)（mthreads），[FlagTree/pull/862](https://github.com/flagos-ai/FlagTree/pull/862)（iluvatar）
+**案例一**：[FlagTree/pull/862](https://github.com/flagos-ai/FlagTree/pull/862)（iluvatar）
+
+目标：iluvatar 后端需要在 `python/triton/testing.py` 修改 `get_max_tensorcore_tflops`、`nvsmi` 的函数定义
+
+注意：由于 `python/triton/` 是所有目录的父目录，不允许使用 `spec_path` 劫持 `__path__`，因此无法整文件特化 `_utils.py`，转而使用 `spec_func` 添加函数定义
+
+特化函数定义代码：新增文件 `third_party/iluvatar/spec/triton/testing.py`
+
+```python
+def get_max_tensorcore_tflops(...):
+    ...
+
+def nvsmi(...):
+    ...
+```
+
+特化顶层初始化代码：`third_party/iluvatar/spec/triton/__init__.py` 导入该函数
+
+```python
+from .testing import get_max_tensorcore_tflops, nvsmi
+```
+
+主干目录代码：`python/triton/testing.py` 通过接口导入 `get_max_tensorcore_tflops`、`nvsmi` 的函数定义
+
+```python
+from triton._flagtree_spec import spec_func
+
+# flagtree backend func specialization
+nvsmi = spec_func("nvsmi") or nvsmi
+get_max_tensorcore_tflops = spec_func("get_max_tensorcore_tflops") or get_max_tensorcore_tflops
+```
+
+**案例二**：[FlagTree/pull/687](https://github.com/flagos-ai/FlagTree/pull/687)（mthreads）
 
 目标：mthreads 后端需要在 `python/triton/_utils.py` 添加 `apply_with_path` 的函数定义
 
 注意：由于 `python/triton/` 是所有目录的父目录，不允许使用 `spec_path` 劫持 `__path__`，因此无法整文件特化 `_utils.py`，转而使用 `spec_func` 添加函数定义
+
+特化函数定义代码：新增文件 `third_party/mthreads/spec/triton/_utils.py`
+
+```python
+def apply_with_path(...):
+    ...
+```
 
 特化顶层初始化代码：`third_party/mthreads/spec/triton/__init__.py` 导入该函数
 
