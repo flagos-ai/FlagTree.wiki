@@ -289,6 +289,16 @@ flagtree_spec_td_set(LLVM_TARGET_DEFINITIONS Passes.td)
 
 主干目录代码：无需任何修改
 
+构建日志：
+
+```shell
+  -- =====================================
+  -- flagtree backend cmake specialization
+  -- SPEC: lib/Conversion/TritonGPUToLLVM/FuncOpToLLVM.cpp -> TritonGPUToLLVM
+  -- SPEC: lib/Dialect/TritonGPU/IR/Ops.cpp -> TritonGPUIR
+  -- =====================================
+```
+
 ## 4. 特化`python/src/`目录下的整个`.h`/`.cc`文件
 
 **原理**：通过 `CMakeLists.txt` 调用 `cmake/FlagTreeOptions.cmake` 中的 `flagtree_python_src_path_set`，保证 `third_party/{backend_name}/python/src/` 目录下的头文件优先被包含，源码文件优先被使用
