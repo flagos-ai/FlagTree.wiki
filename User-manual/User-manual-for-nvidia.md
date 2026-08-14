@@ -149,6 +149,24 @@ Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree
 IMAGE=harbor.baai.ac.cn/flagrelease-public/flagrelease-nvidia-release-model_qwen3.6-35b-a3b-nomtp-tree_0.4.0-gems_4.2.1rc0-vllm_0.16.0-cx_none-python_3.12.3-torch_cuda-2.10.0-pcp_cuda13.1-gpu_nvidia003-arc_amd64-driver_570.133.20:202604152143
 ```
 
+**4.2 Install FlagOS**
+
+Install flagtree as described above.
+
+Install flag_gems and vllm-plugin-fl as follows.
+
+```shell
+git clone https://github.com/flagos-ai/FlagGems.git
+cd FlagGems; git checkout 5.3.0-rc2
+python3 -m pip install --no-build-isolation .
+```
+
+```shell
+git clone https://github.com/flagos-ai/vllm-plugin-FL.git
+cd vllm-plugin-FL
+python3 -m pip install --no-build-isolation .
+```
+
 **4.2 Download the model**
 
 ```shell
