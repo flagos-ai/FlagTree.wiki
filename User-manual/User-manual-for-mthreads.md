@@ -97,7 +97,7 @@ Refer to [Tests of mthreads3.6 backend](https://github.com/flagos-ai/FlagTree/tr
 
 ## 4. Run Qwen vLLM benchmark
 
-**4.1 Use the image**
+**4.1 Use the image (MTT-S5000)**
 
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-mthreads-py310-torch2.7.1-musa4.3.5-mcc5.1.0-ubuntu22.04:202607-3.6-vllm0.20.2
