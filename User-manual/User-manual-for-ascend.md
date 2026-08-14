@@ -132,6 +132,54 @@ Before testing, you need to execute `source /usr/local/Ascend/ascend-toolkit/set
 
 Refer to [Tests of ascend3.5 backend](https://github.com/flagos-ai/FlagTree/blob/triton_v3.5.x/.github/workflows/ascend3.5-build-and-test.yml)
 
+## 4. Run Qwen vLLM benchmark
+
+**4.1 Use the image (910C)**
+
+```shell
+IMAGE=harbor.baai.ac.cn/flagtree/IMAGE=flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64:202608-torch2.10.0-vllm0.20.2
+```
+
+**4.2 Install FlagOS**
+
+Install flagtree as described above.
+
+Install flag_gems and vllm-plugin-fl as follows.
+
+```shell
+git clone https://github.com/flagos-ai/FlagGems.git
+cd FlagGems; git checkout qwen-vllm_for_ascend
+python3 -m pip install --no-build-isolation .
+```
+
+```shell
+git clone https://github.com/flagos-ai/vllm-plugin-FL.git
+cd vllm-plugin-FL
+python3 -m pip install --no-build-isolation .
+```
+
+**4.3 Download the model**
+
+```shell
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B \
+    --local_dir ${MODEL_DIR}/Qwen3.6-27B
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
+    --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B
+```
+
+**4.4 Run the benchmark**
+
+```shell
+export BENCH_SCRIPT_DIR="${GIT_DIR}/FlagTree/.github/workflows/benchmark/ascend/ascend3.5-qwen3.6"
+cd ${MODEL_DIR}
+bash ${BENCH_SCRIPT_DIR}/start.sh
+bash ${BENCH_SCRIPT_DIR}/test.sh
+bash ${BENCH_SCRIPT_DIR}/perf.sh
+bash ${BENCH_SCRIPT_DIR}/stop.sh
+```
+
+Refer to [Qwen Benchmark of ascend3.5 backend](https://github.com/flagos-ai/FlagTree/tree/triton_v3.5.x/.github/workflows/ascend3.5-qwen-benchmark.yaml)
+
 ---
 
 # 💫 Huawei Ascend（华为昇腾）[ascend](https://github.com/flagos-ai/FlagTree/blob/triton_v3.2.x/third_party/ascend)3.2
