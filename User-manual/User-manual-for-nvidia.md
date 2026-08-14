@@ -141,7 +141,7 @@ unset LLVM_SYSPATH LLVM_INCLUDE_DIRS LLVM_LIBRARY_DIR
 
 Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/hopper-build-and-test.yml)
 
-## 4. Run vLLM benchmark
+## 4. Run Qwen vLLM benchmark
 
 **4.1 Use the image**
 
@@ -154,8 +154,10 @@ IMAGE=harbor.baai.ac.cn/flagrelease-public/flagrelease-nvidia-release-model_qwen
 ```shell
 python3 -m pip install modelscope
 python3 -m pip install --upgrade --force-reinstall setuptools==80
-python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B --local_dir ${MODEL_DIR}/Qwen3.6-27B
-python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B-nomtp-nvidia-FlagOS --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B-nomtp
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B \
+    --local_dir ${MODEL_DIR}/Qwen3.6-27B
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
+    --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B
 ```
 
 **4.3 Run the benchmark**
