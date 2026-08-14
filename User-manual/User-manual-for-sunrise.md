@@ -17,10 +17,10 @@ TODO
 
 ```shell
 mkdir -p ~/.flagtree/sunrise; cd ~/.flagtree/sunrise
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/llvm-1fdc1dfa-triton-v3.6.x.tar.gz
-tar zxvf llvm-1fdc1dfa-triton-v3.6.x.tar.gz
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/sunriseTritonPlugin_v0.6.0.tar.gz
-tar zxvf sunriseTritonPlugin_v0.6.0.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/llvm-9027ac27-triton-v3.6.x.tar.gz
+tar zxvf llvm-9027ac27-triton-v3.6.x.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/sunriseTritonPlugin_v0.6.0.4.tar.gz
+tar zxvf sunriseTritonPlugin_v0.6.0.4.tar.gz
 ```
 
 **1.3 Manually download the Triton dependencies**
