@@ -192,6 +192,54 @@ MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
 
 Refer to [Tests of mthreads3.2 backend](https://github.com/flagos-ai/FlagTree/tree/triton_v3.2.x/.github/workflows/mthreads-build-and-test.yml)
 
+## 4. Run Qwen vLLM benchmark
+
+**4.1 Use the image**
+
+```shell
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-mthreads-py310-torch2.7.1-musa4.3.5-mcc5.1.0-ubuntu22.04:202607-3.6-vllm0.20.2
+```
+
+**4.2 Install FlagOS**
+
+Install flagtree as described above.
+
+Install flag_gems and vllm-plugin-fl as follows.
+
+```shell
+git clone https://github.com/flagos-ai/FlagGems.git
+cd FlagGems; git checkout v5.0.0
+python3 -m pip install --no-build-isolation .
+```
+
+```shell
+git clone https://github.com/flagos-ai/vllm-plugin-FL.git
+cd vllm-plugin-FL
+python3 -m pip install --no-build-isolation .
+```
+
+**4.3 Download the model**
+
+```shell
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B \
+    --local_dir ${MODEL_DIR}/Qwen3.6-27B
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
+    --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B
+```
+
+**4.4 Run the benchmark**
+
+```shell
+export BENCH_SCRIPT_DIR="${GIT_DIR}/FlagTree/.github/workflows/benchmark/mthreads/mthreads3.6-qwen3.6"
+cd ${MODEL_DIR}
+bash ${BENCH_SCRIPT_DIR}/start.sh
+bash ${BENCH_SCRIPT_DIR}/test.sh
+bash ${BENCH_SCRIPT_DIR}/perf.sh
+bash ${BENCH_SCRIPT_DIR}/stop.sh
+```
+
+Refer to [Qwen Benchmark of mthreads3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/mthreads3.6-qwen-benchmark.yaml)
+
 ---
 
 # 💫 Moore Threads（摩尔线程）[mthreads](https://github.com/flagos-ai/flagtree/tree/triton_v3.1.x/third_party/mthreads/)3.1
