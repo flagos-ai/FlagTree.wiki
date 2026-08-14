@@ -141,6 +141,36 @@ unset LLVM_SYSPATH LLVM_INCLUDE_DIRS LLVM_LIBRARY_DIR
 
 Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/hopper-build-and-test.yml)
 
+## 4. Run vLLM benchmark
+
+**4.1 Use the image**
+
+```shell
+IMAGE=harbor.baai.ac.cn/flagrelease-public/flagrelease-nvidia-release-model_qwen3.6-35b-a3b-nomtp-tree_0.4.0-gems_4.2.1rc0-vllm_0.16.0-cx_none-python_3.12.3-torch_cuda-2.10.0-pcp_cuda13.1-gpu_nvidia003-arc_amd64-driver_570.133.20:202604152143
+```
+
+**4.2 Download the model**
+
+```shell
+python3 -m pip install modelscope
+python3 -m pip install --upgrade --force-reinstall setuptools==80
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B --local_dir ${MODEL_DIR}/Qwen3.6-27B
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B-nomtp-nvidia-FlagOS --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B-nomtp
+```
+
+**4.3 Run the benchmark**
+
+```shell
+export BENCH_SCRIPT_DIR="${GIT_DIR}/FlagTree/.github/workflows/benchmark/nvidia/nv3.6-qwen3.6"
+cd ${MODEL_DIR}
+bash ${BENCH_SCRIPT_DIR}/start.sh
+bash ${BENCH_SCRIPT_DIR}/test.sh
+bash ${BENCH_SCRIPT_DIR}/perf.sh
+bash ${BENCH_SCRIPT_DIR}/stop.sh
+```
+
+Refer to [Qwen Benchmark of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/nvidia3.6-qwen-benchmark.yaml)
+
 # Q&A
 
 **Q: After installation, running the program reports: version GLIBC or GLIBCXX not found**
