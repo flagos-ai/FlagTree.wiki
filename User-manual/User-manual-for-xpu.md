@@ -17,8 +17,6 @@ docker pull ${IMAGE}
 IMAGE=flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04:202606-base
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202606-base.tar.gz
 docker load -i flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202606-base.tar.gz
-# Confirm pybind11 version
-python3 -c 'import pybind11; print(pybind11.__version__)'  # Should be 3.0.4
 ```
 
 ```shell
@@ -38,6 +36,9 @@ docker run -dit \
     -v /data:/data -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
+
+# Confirm pybind11 version
+python3 -c 'import pybind11; print(pybind11.__version__)'  # Should be 3.0.4
 ```
 
 **1.2 Manually download the FlagTree dependencies**
