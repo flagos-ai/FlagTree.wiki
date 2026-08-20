@@ -20,6 +20,8 @@
 
 ### 💫 Moore Threads（摩尔线程）[mthreads](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-mthreads)
 
+### 💫 SpacemiT（进迭时空）[spacemit](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-spacemit)
+
 ### 💫 Sunrise（曦望芯科）[sunrise](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-sunrise)
 
 ### 💫 T-Head（平头哥）[ppu](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-ppu)
