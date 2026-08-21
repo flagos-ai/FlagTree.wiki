@@ -4,6 +4,8 @@
 
 ### 💫 NVIDIA [tileir](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-tileir)
 
+### 💫 AMD [amd](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-amd)
+
 ### 💫 ARM China（安谋科技）[aipu](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-aipu)
 
 ### 💫 Enflame（燧原）[enflame](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-enflame)
@@ -48,6 +50,7 @@ RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simpl
 |:---------|:---------|:---------|:---------|
 |nvidia    |python3.12 -m pip install flagtree===0.6.1 $RES                 |3.6|GLIBC_2.39<br>GLIBCXX_3.4.33<br>CXXABI_1.3.15|
 |tileir    |python3.12 -m pip install flagtree===0.6.1+tileir3.6 $RES       |3.6|GLIBC_2.39<br>GLIBCXX_3.4.33<br>CXXABI_1.3.15|
+|amd       |python3.12 -m pip install flagtree===0.6.1+amd3.6 $RES          |3.6|GLIBC_2.39<br>GLIBCXX_3.4.33<br>CXXABI_1.3.15|
 |aipu      |python3.10 -m pip install flagtree===0.5.0+aipu3.3 $RES         |3.3|GLIBC_2.35<br>GLIBCXX_3.4.30<br>CXXABI_1.3.13|
 |ascend    |python3.11 -m pip install flagtree===0.6.1+ascend3.5 $RES       |3.5|GLIBC_2.35<br>GLIBCXX_3.4.30<br>CXXABI_1.3.13|
 |ascend    |python3.11 -m pip install flagtree===0.6.0+ascend3.2 $RES       |3.2|GLIBC_2.35<br>GLIBCXX_3.4.30<br>CXXABI_1.3.13|
