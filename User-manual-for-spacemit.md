@@ -85,8 +85,9 @@ python3 -m pip show flagtree
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
 git checkout main
-export FLAGTREE_BACKEND=spacemit
-MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
+export SPACEMIT_CACHE="${HOME}/.flagtree/spacemit"
+set -a; source third_party/spacemit/spacemit-ci.env; set +a
+bash third_party/spacemit/scripts/install_flagtree_plugin.sh
 ```
 
 ## 3. Testing and validation
