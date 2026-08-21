@@ -1,6 +1,6 @@
 # 💫 NVIDIA [nvidia](https://github.com/flagos-ai/FlagTree/tree/main/third_party/nvidia/)
 
-- Based on Triton 3.1/3.2/3.3/3.4/3.5/3.6, x64
+- Based on Triton 3.1/3.2/3.3/3.4/3.5/3.6/3.7, x64
 
 ## 1. Environment for build and run
 
@@ -101,6 +101,9 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.5.x-linux-x6
 # For Triton 3.6 (x64)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/build-deps-triton_3.6.x-linux-x64.tar.gz
 sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.6.x-linux-x64.tar.gz
+# For Triton 3.7 (x64)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/build-deps-triton_3.7.x-linux-x64.tar.gz
+sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.7.x-linux-x64.tar.gz
 ```
 
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
@@ -134,6 +137,7 @@ cd python; git checkout -b triton_v3.2.x origin/triton_v3.2.x  # For Triton 3.2
 cd python; git checkout -b triton_v3.3.x origin/triton_v3.3.x  # For Triton 3.3
 git checkout -b triton_v3.4.x origin/triton_v3.4.x  # For Triton 3.4
 git checkout -b triton_v3.5.x origin/triton_v3.5.x  # For Triton 3.5
+git checkout -b triton_v3.7.x origin/triton_v3.7.x  # For Triton 3.7
 git checkout main                                   # For Triton 3.6
 unset FLAGTREE_BACKEND
 MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
@@ -143,7 +147,7 @@ unset LLVM_SYSPATH LLVM_INCLUDE_DIRS LLVM_LIBRARY_DIR
 
 ## 3. Testing and validation
 
-Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/hopper-build-and-test.yml)
+Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/nvidia3.6-build-and-test.yml)
 
 ## 4. Run Qwen vLLM benchmark
 
