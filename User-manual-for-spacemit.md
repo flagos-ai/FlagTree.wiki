@@ -11,9 +11,9 @@ If your network connection is available, you do not need to perform the later st
 
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-spacemit-py312-torch2.10.0-ubuntu24.04:202607-3.6-base
-# Plan A: docker pull (31.2GB)
+# Plan A: docker pull (19.4GB)
 docker pull ${IMAGE}
-# Plan B: docker load (GB)
+# Plan B: docker load (11GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-spacemit-py312-torch2.10.0-ubuntu24.04.202607-3.6-base.tar.gz
 docker load -i flagtree-spacemit-py312-torch2.10.0-ubuntu24.04.202607-3.6-base.tar.gz
 ```
