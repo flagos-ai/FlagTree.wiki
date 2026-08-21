@@ -12,7 +12,7 @@ If your network connection is available, you do not need to perform the later st
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-amd-py312-torch2.11-rocm7.2.3-gfx1100-ubuntu22.04:202608-3.6-base
 # Plan A: docker pull (35.9GB)
 docker pull ${IMAGE}
-# Plan B: docker load (16GB)
+# Plan B: docker load (12GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-amd-py312-torch2.11-rocm7.2.3-gfx1100-ubuntu22.04.202608-3.6-base.tar.gz
 docker load -i flagtree-amd-py312-torch2.11-rocm7.2.3-gfx1100-ubuntu22.04.202608-3.6-base.tar.gz
 ```
