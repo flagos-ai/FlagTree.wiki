@@ -9,6 +9,8 @@
 
 If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
+Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
+
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04:202607-base
 # Plan A: docker pull (19.2GB)
@@ -19,12 +21,14 @@ docker load -i flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04.202607-base.tar
 ```
 
 ```shell
-# host
 TopsRider=TopsRider_Triton_gcu-3.6.0+1.0.20260826.cc.1.10.25_deb_amd64.run    # gcu400
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/${TopsRider}    # 2.0GB
-bash ${TopsRider} --driver -y    # on the host
-cat /sys/module/enflame/version    # 1.10.25
-efsmi    # Driver Ver: 1.10.25
+TopsRider=TopsRider_Triton_gcu-3.6.0+1.0.20260826.cc.1.9.29_deb_amd64.run     # gcu300
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/${TopsRider}        # 2.0GB
+
+# host
+bash ${TopsRider} --driver -y      # on the host
+cat /sys/module/enflame/version    # 1.10.25 (gcu400) | 1.9.29 (gcu300)
+efsmi    # Driver Ver: 1.10.25 (gcu400) | 1.9.29 (gcu300)
 
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
@@ -35,9 +39,8 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 
 # container
-TopsRider=TopsRider_Triton_gcu-3.6.0+1.0.20260826.cc.1.10.25_deb_amd64.run    # gcu400
 bash ${TopsRider} --container -y    # in the container
-dpkg -s triton-gcu    # Version: 3.6.0+1.0.20260826.cc.1.10.25
+dpkg -s triton-gcu    # Version: 1.10.25 (gcu400) | 1.9.29 (gcu300)
 ```
 
 **1.2 Manually download the FlagTree dependencies**
