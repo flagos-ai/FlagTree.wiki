@@ -65,7 +65,7 @@ Note that the script will prompt for manual confirmation during execution.
 # Note: First install PyTorch, then execute the following commands
 python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
 RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.10 -m pip install flagtree===0.6.2a1+mthreads3.6 $RES
+python3.10 -m pip install flagtree===0.6.2a3+mthreads3.6 $RES
 ```
 
 After installing `flagtree`, you can check it with:
