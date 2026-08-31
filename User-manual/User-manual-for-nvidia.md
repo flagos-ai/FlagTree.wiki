@@ -154,7 +154,26 @@ Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree
 **4.1 Use the image**
 
 ```shell
-IMAGE=harbor.baai.ac.cn/flagrelease-public/flagrelease-nvidia-release-model_qwen3.6-35b-a3b-nomtp-tree_0.4.0-gems_4.2.1rc0-vllm_0.16.0-cx_none-python_3.12.3-torch_cuda-2.10.0-pcp_cuda13.1-gpu_nvidia003-arc_amd64-driver_570.133.20:202604152143
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.11.0_cu130-cuda13.0-ubuntu24.04:202608-3.6-vllm0.24.0
+# Plan A: docker pull (38.4GB)
+docker pull ${IMAGE}
+# Plan B: docker load (15GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-py312-torch2.11.0_cu130-cuda13.0-ubuntu24.04.202608-3.6-vllm0.24.0.tar.gz
+docker load -i flagtree-py312-torch2.11.0_cu130-cuda13.0-ubuntu24.04.202608-3.6-vllm0.24.0.tar.gz
+```
+
+```shell
+CONTAINER=flagtree-dev-xxx
+docker run -dit \
+    --entrypoint /bin/bash \
+    --net=host --uts=host --ipc=host --privileged \
+    --shm-size 512g \
+    --security-opt seccomp=unconfined \
+    --gpus=all \
+    -v /etc/localtime:/etc/localtime:ro \
+    -v /data:/data -v /home:/home \
+    -w /root --name ${CONTAINER} ${IMAGE}
+docker exec -it ${CONTAINER} /bin/bash
 ```
 
 **4.2 Install FlagOS**
@@ -165,21 +184,19 @@ Install flag_gems and vllm-plugin-fl as follows.
 
 ```shell
 git clone https://github.com/flagos-ai/FlagGems.git
-cd FlagGems; git checkout 5.3.0-rc2
+cd FlagGems; git checkout v5.3.5
 python3 -m pip install --no-build-isolation .
 ```
 
 ```shell
 git clone https://github.com/flagos-ai/vllm-plugin-FL.git
-cd vllm-plugin-FL
+cd vllm-plugin-FL; git checkout v0.3.0-rc0
 python3 -m pip install --no-build-isolation .
 ```
 
 **4.2 Download the model**
 
 ```shell
-python3 -m pip install modelscope
-python3 -m pip install --upgrade --force-reinstall setuptools==80
 python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B \
     --local_dir ${MODEL_DIR}/Qwen3.6-27B
 python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
@@ -191,8 +208,10 @@ python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
 ```shell
 export BENCH_SCRIPT_DIR="${GIT_DIR}/FlagTree/.github/workflows/benchmark/nvidia/nv3.6-qwen3.6"
 cd ${MODEL_DIR}
+vim ${BENCH_SCRIPT_DIR}/start.sh  # Edit vllm serve Qwen3.6-27B or Qwen3.6-35B-A3B
 bash ${BENCH_SCRIPT_DIR}/start.sh
 bash ${BENCH_SCRIPT_DIR}/test.sh
+vim ${BENCH_SCRIPT_DIR}/all_perf.py  # Edit TOKENIZER_PATH
 bash ${BENCH_SCRIPT_DIR}/perf.sh
 bash ${BENCH_SCRIPT_DIR}/stop.sh
 ```
