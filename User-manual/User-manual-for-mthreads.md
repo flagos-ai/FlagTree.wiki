@@ -3,11 +3,9 @@
 - Based on Triton 3.6, x64
 - Available for S4000/S5000
 
-## 1. Build and run environment
+## 1. Quick start
 
 **1.1 Use the image (Triton 3.6, MTT-S5000)**
-
-If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-mthreads-py310-torch2.7.1-musa4.3.5-mcc5.1.0-ubuntu22.04:202608-3.6-base
@@ -32,7 +30,20 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**1.2 Manually download the FlagTree dependencies**
+**1.2 Source-free Installation**
+
+```shell
+# Note: First install PyTorch, then execute the following commands
+python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
+RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
+python3.10 -m pip install flagtree===0.6.2a3+mthreads3.6 $RES
+```
+
+## 2. Build from Source
+
+**2.1 Manually download the FlagTree dependencies**
+
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 mkdir -p ~/.flagtree/mthreads; cd ~/.flagtree/mthreads
@@ -42,10 +53,10 @@ wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/mthreads_local_binary_
 tar zxvf mthreads_local_binary_v0.6.1.tar.gz
 ```
 
-**1.3 Manually download the Triton dependencies**
+**2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
-If you do not want to build FlagTree or Triton from source, you do not need to download the Triton dependencies.
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -57,24 +68,7 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.6.x-linux-x6
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
 Note that the script will prompt for manual confirmation during execution.
 
-## 2. Installation Commands
-
-**2.1 Source-free Installation**
-
-```shell
-# Note: First install PyTorch, then execute the following commands
-python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
-RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.10 -m pip install flagtree===0.6.2a3+mthreads3.6 $RES
-```
-
-After installing `flagtree`, you can check it with:
-
-```shell
-python3 -m pip show flagtree
-```
-
-**2.2 Build from Source**
+**2.3 Build Commands**
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -92,6 +86,12 @@ apt install -y libhiredis0.14
 ```
 
 ## 3. Testing and validation
+
+After installing `flagtree`, you can check it with:
+
+```shell
+python3 -m pip show flagtree
+```
 
 Refer to [Tests of mthreads3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/mthreads3.6-build-and-test.yml)
 
@@ -150,11 +150,9 @@ Refer to [Qwen Benchmark of mthreads3.6 backend](https://github.com/flagos-ai/Fl
 - Based on Triton 3.2, x64
 - Available for S4000/S5000
 
-## 1. Build and run environment
+## 1. Quick start
 
 **1.1 Use the image (Triton 3.2, MTT-S5000)**
-
-If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
 ```shell
 # Plan A: docker pull (59.4GB)
@@ -183,7 +181,22 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**1.2 Manually download the FlagTree dependencies**
+**1.2 Source-free Installation**
+
+```shell
+# Note: First install PyTorch, then execute the following commands
+python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
+RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
+python3.10 -m pip install flagtree===0.5.1+mthreads3.2 $RES
+```
+
+The mthreads3.2 version requires installing the FlagTree dependencies according to steps `2.1`.
+
+## 2. Build from Source
+
+**2.1 Manually download the FlagTree dependencies**
+
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 mkdir -p ~/.flagtree/mthreads; cd ~/.flagtree/mthreads
@@ -193,10 +206,10 @@ wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/mthreadsTritonPlugin-t
 tar zxvf mthreadsTritonPlugin-triton3.2-cpython3.10-glibc2.35-glibcxx3.4.30-cxxabi1.3.13-x64_v0.5.0.tar.gz
 ```
 
-**1.3 Manually download the Triton dependencies**
+**2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
-If you do not want to build FlagTree or Triton from source, you do not need to download the Triton dependencies.
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -208,26 +221,7 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.2.x-linux-x6
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
 Note that the script will prompt for manual confirmation during execution.
 
-## 2. Installation Commands
-
-**2.1 Source-free Installation**
-
-```shell
-# Note: First install PyTorch, then execute the following commands
-python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
-RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.10 -m pip install flagtree===0.5.1+mthreads3.2 $RES
-```
-
-The mthreads3.2 version requires installing the FlagTree dependencies according to steps `1.2`.
-
-After installing `flagtree`, you can check it with:
-
-```shell
-python3 -m pip show flagtree
-```
-
-**2.2 Build from Source**
+**2.3 Build Commands**
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree/python
@@ -238,6 +232,12 @@ MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
 
 ## 3. Testing and validation
 
+After installing `flagtree`, you can check it with:
+
+```shell
+python3 -m pip show flagtree
+```
+
 Refer to [Tests of mthreads3.2 backend](https://github.com/flagos-ai/FlagTree/tree/triton_v3.2.x/.github/workflows/mthreads-build-and-test.yml)
 
 ---
@@ -247,12 +247,11 @@ Refer to [Tests of mthreads3.2 backend](https://github.com/flagos-ai/FlagTree/tr
 - Based on Triton 3.1, x64/aarch64
 - Available for S4000/S5000
 
-## 1. Build and run environment
+## 1. Quick start
 
 **1.1 Use the preinstalled image (Triton 3.1, MTT-S5000)**
 
-If you use this preinstalled image, you do not need to perform the later step 1.x.
-If your network connection is available, you also do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
+If you use this preinstalled image, you do not need to perform the later installation steps.
 
 ```shell
 # Plan A: docker pull (55.3GB)
@@ -281,7 +280,22 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**1.2 Manually download the FlagTree dependencies**
+**1.2 Source-free Installation**
+
+```shell
+# Note: First install PyTorch, then execute the following commands
+python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
+RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
+python3.10 -m pip install flagtree===0.5.1+mthreads3.1 $RES
+```
+
+`flagtree` is already installed in the preinstalled image.
+
+## 2. Build from Source
+
+**2.1 Manually download the FlagTree dependencies**
+
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 mkdir -p ~/.flagtree/mthreads; cd ~/.flagtree/mthreads
@@ -299,10 +313,10 @@ wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/mthreadsTritonPlugin-c
 tar zxvf mthreadsTritonPlugin-cpython3.10-glibc2.35-glibcxx3.4.30-cxxabi1.3.13-ubuntu-aarch64_v0.4.0.tar.gz
 ```
 
-**1.3 Manually download the Triton dependencies**
+**2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
-If you do not want to build FlagTree or Triton from source, you do not need to download the Triton dependencies.
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -314,24 +328,7 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.1.x-linux-x6
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
 Note that the script will prompt for manual confirmation during execution.
 
-## 2. Installation Commands
-
-**2.1 Source-free Installation**
-
-```shell
-# Note: First install PyTorch, then execute the following commands
-python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
-RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.10 -m pip install flagtree===0.5.1+mthreads3.1 $RES
-```
-
-`flagtree` is already installed in the preinstalled image. You can check it with:
-
-```shell
-python3 -m pip show flagtree
-```
-
-**2.2 Build from Source**
+**2.3 Build Commands**
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree/python
@@ -341,6 +338,12 @@ MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
 ```
 
 ## 3. Testing and validation
+
+You can check the installed `flagtree` with:
+
+```shell
+python3 -m pip show flagtree
+```
 
 Refer to [Tests of mthreads3.1 backend](https://github.com/flagos-ai/flagtree/blob/triton_v3.1.x/.github/workflows/mthreads-build-and-test.yml)
 

@@ -3,11 +3,9 @@
 - Based on Triton 3.6, x64
 - Available for P800
 
-## 1. Build and run environment
+## 1. Quick start
 
 **1.1 Use the image (P800)**
-
-If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
 ```shell
 # Plan A: docker pull (59.9GB)
@@ -41,7 +39,20 @@ docker exec -it ${CONTAINER} /bin/bash
 python3 -c 'import pybind11; print(pybind11.__version__)'  # Should be 3.0.4
 ```
 
-**1.2 Manually download the FlagTree dependencies**
+**1.2 Source-free Installation**
+
+```shell
+# Note: First install PyTorch, then execute the following commands
+python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
+RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
+python3.10 -m pip install flagtree===0.6.1+xpu3.6 $RES
+```
+
+## 2. Build from Source
+
+**2.1 Manually download the FlagTree dependencies**
+
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 mkdir -p ~/.flagtree/xpu; cd ~/.flagtree/xpu
@@ -58,10 +69,10 @@ wget https://klx-sdk-release-public.su.bcebos.com/XTriton/llvm22/20260615/xtdk-l
 tar zxvf xtdk-llvm22-ubuntu2004_x86_64.tar.gz -C llvm_trust --strip-components=1
 ```
 
-**1.3 Manually download the Triton dependencies**
+**2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
-If you do not want to build FlagTree or Triton from source, you do not need to download the Triton dependencies.
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -73,24 +84,7 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.6.x-linux-x6
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
 Note that the script will prompt for manual confirmation during execution.
 
-## 2. Installation Commands
-
-**2.1 Source-free Installation**
-
-```shell
-# Note: First install PyTorch, then execute the following commands
-python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
-RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.10 -m pip install flagtree===0.6.1+xpu3.6 $RES
-```
-
-After installing `flagtree`, you can check it with:
-
-```shell
-python3 -m pip show flagtree
-```
-
-**2.2 Build from Source**
+**2.3 Build Commands**
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -100,6 +94,12 @@ MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
 ```
 
 ## 3. Testing and validation
+
+After installing `flagtree`, you can check it with:
+
+```shell
+python3 -m pip show flagtree
+```
 
 Before testing, you need to execute `export XPU_EVENT_KL3_ENABLE=1`
 
@@ -112,11 +112,9 @@ Refer to [Tests of xpu3.6 backend](https://github.com/flagos-ai/FlagTree/tree/ma
 - Based on Triton 3.0, x64
 - Available for P800
 
-## 1. Build and run environment
+## 1. Quick start
 
 **1.1 Use the image (P800)**
-
-If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
 ```shell
 # Plan A: docker pull (44.9GB)
@@ -147,7 +145,20 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**1.2 Manually download the FlagTree dependencies**
+**1.2 Source-free Installation**
+
+```shell
+# Note: First install PyTorch, then execute the following commands
+python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
+RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
+python3.10 -m pip install flagtree===0.5.1+xpu3.0 $RES
+```
+
+## 2. Build from Source
+
+**2.1 Manually download the FlagTree dependencies**
+
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 mkdir -p ~/.flagtree/xpu; cd ~/.flagtree/xpu
@@ -159,10 +170,10 @@ wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-device-libs-ubuntu
 tar zxvf xpu-device-libs-ubuntu-x64_v0.3.6.1.1.tar.gz
 ```
 
-**1.3 Manually download the Triton dependencies**
+**2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
-If you do not want to build FlagTree or Triton from source, you do not need to download the Triton dependencies.
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -174,24 +185,7 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.1.x-linux-x6
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
 Note that the script will prompt for manual confirmation during execution.
 
-## 2. Installation Commands
-
-**2.1 Source-free Installation**
-
-```shell
-# Note: First install PyTorch, then execute the following commands
-python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
-RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.10 -m pip install flagtree===0.5.1+xpu3.0 $RES
-```
-
-After installing `flagtree`, you can check it with:
-
-```shell
-python3 -m pip show flagtree
-```
-
-**2.2 Build from Source**
+**2.3 Build Commands**
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree/python
@@ -201,6 +195,12 @@ MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
 ```
 
 ## 3. Testing and validation
+
+After installing `flagtree`, you can check it with:
+
+```shell
+python3 -m pip show flagtree
+```
 
 Before testing, you need to execute `export XPU_EVENT_KL3_ENABLE=1`
 

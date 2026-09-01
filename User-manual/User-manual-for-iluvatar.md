@@ -3,11 +3,9 @@
 - Based on Triton 3.6, x64
 - Available for MR-V100, BI-V150
 
-## 1. Build and run environment
+## 1. Quick start
 
 **1.1 Use the image (BI-V150)**
-
-If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
 ```shell
 modinfo iluvatar | grep "description"  # f65d8ac7
@@ -33,7 +31,20 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**1.2 Manually download the FlagTree dependencies**
+**1.2 Source-free Installation**
+
+```shell
+# Note: First install PyTorch, then execute the following commands
+python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
+RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
+python3.12 -m pip install flagtree===0.6.2a2+iluvatar3.6 $RES
+```
+
+## 2. Build from Source
+
+**2.1 Manually download the FlagTree dependencies**
+
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 mkdir -p ~/.flagtree/iluvatar; cd ~/.flagtree/iluvatar
@@ -42,10 +53,10 @@ wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/iluvatar-llvm22-x86_64
 tar zxvf iluvatar-llvm22-x86_64_v0.6.0.tar.gz
 ```
 
-**1.3 Manually download the Triton dependencies**
+**2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
-If you do not want to build FlagTree or Triton from source, you do not need to download the Triton dependencies.
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -57,24 +68,7 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.6.x-linux-x6
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
 Note that the script will prompt for manual confirmation during execution.
 
-## 2. Installation Commands
-
-**2.1 Source-free Installation**
-
-```shell
-# Note: First install PyTorch, then execute the following commands
-python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
-RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.12 -m pip install flagtree===0.6.2a2+iluvatar3.6 $RES
-```
-
-After installing `flagtree`, you can check it with:
-
-```shell
-python3 -m pip show flagtree
-```
-
-**2.2 Build from Source**
+**2.3 Build Commands**
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -85,6 +79,12 @@ MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
 
 ## 3. Testing and validation
 
+After installing `flagtree`, you can check it with:
+
+```shell
+python3 -m pip show flagtree
+```
+
 Refer to [Tests of iluvatar3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/iluvatar3.6-build-and-test.yml)
 
 ---
@@ -94,11 +94,9 @@ Refer to [Tests of iluvatar3.6 backend](https://github.com/flagos-ai/FlagTree/tr
 - Based on Triton 3.1, x64
 - Available for MR-V100, BI-V150
 
-## 1. Build and run environment
+## 1. Quick start
 
 **1.1 Use the image (BI-V150)**
-
-If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
 ```shell
 modinfo iluvatar | grep "description"  # f65d8ac7
@@ -124,7 +122,20 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**1.2 Manually download the FlagTree dependencies**
+**1.2 Source-free Installation**
+
+```shell
+# Note: First install PyTorch, then execute the following commands
+python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
+RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
+python3.12 -m pip install flagtree===0.5.1+iluvatar3.1 $RES
+```
+
+## 2. Build from Source
+
+**2.1 Manually download the FlagTree dependencies**
+
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 mkdir -p ~/.flagtree/iluvatar; cd ~/.flagtree/iluvatar
@@ -148,10 +159,10 @@ wget "https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/${PLUGIN_TGZ}"
 tar zxvf "${PLUGIN_TGZ}"
 ```
 
-**1.3 Manually download the Triton dependencies**
+**2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
-If you do not want to build FlagTree or Triton from source, you do not need to download the Triton dependencies.
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -163,24 +174,7 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.1.x-linux-x6
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
 Note that the script will prompt for manual confirmation during execution.
 
-## 2. Installation Commands
-
-**2.1 Source-free Installation**
-
-```shell
-# Note: First install PyTorch, then execute the following commands
-python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
-RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.12 -m pip install flagtree===0.5.1+iluvatar3.1 $RES
-```
-
-After installing `flagtree`, you can check it with:
-
-```shell
-python3 -m pip show flagtree
-```
-
-**2.2 Build from Source**
+**2.3 Build Commands**
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree/python
@@ -190,6 +184,12 @@ MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
 ```
 
 ## 3. Testing and validation
+
+After installing `flagtree`, you can check it with:
+
+```shell
+python3 -m pip show flagtree
+```
 
 Refer to [Tests of iluvatar3.1 backend](https://github.com/flagos-ai/flagtree/blob/triton_v3.1.x/.github/workflows/iluvatar3.1-build-and-test.yml)
 

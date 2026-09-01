@@ -2,11 +2,9 @@
 
 - Based on Triton 3.1/3.2/3.3/3.4/3.5/3.6/3.7, x64
 
-## 1. Environment for build and run
+## 1. Quick start
 
 **1.1 Use the image (for Triton 3.6)**
-
-If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-amd-py312-torch2.11-rocm7.2.3-gfx1100-ubuntu22.04:202608-3.6-base
@@ -31,7 +29,20 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**1.2 Manually download the LLVM**
+**1.2 Source-free Installation**
+
+```shell
+# Note: First install PyTorch, then execute the following commands
+python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
+RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
+python3.12 -m pip install flagtree===0.6.1+amd3.6 $RES
+```
+
+## 2. Build from Source
+
+**2.1 Manually download the LLVM**
+
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 cd ${YOUR_LLVM_DOWNLOAD_DIR}
@@ -74,10 +85,10 @@ RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simpl
 python3.12 -m pip install mlir $RES
 ```
 
-**1.3 Manually download the Triton dependencies**
+**2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
-If you do not want to build FlagTree or Triton from source, you do not need to download the Triton dependencies.
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -110,24 +121,7 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.7.x-linux-x6
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
 Note that the script will prompt for manual confirmation during execution.
 
-## 2. Installation Commands
-
-**2.1 Source-free Installation**
-
-```shell
-# Note: First install PyTorch, then execute the following commands
-python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
-RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.12 -m pip install flagtree===0.6.1+amd3.6 $RES
-```
-
-After installing `flagtree`, you can check it with:
-
-```shell
-python3 -m pip show flagtree
-```
-
-**2.2 Build from Source**
+**2.3 Build Commands**
 
 ```shell
 apt update; apt install zlib1g zlib1g-dev libxml2 libxml2-dev nlohmann-json3-dev
@@ -147,5 +141,11 @@ unset LLVM_SYSPATH LLVM_INCLUDE_DIRS LLVM_LIBRARY_DIR
 ```
 
 ## 3. Testing and validation
+
+After installing `flagtree`, you can check it with:
+
+```shell
+python3 -m pip show flagtree
+```
 
 Refer to [Tests of amd3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/amd3.6-build-and-test.yml)

@@ -3,11 +3,9 @@
 - Based on Triton 3.6, x64
 - Available for Hopper/Blackwell
 
-## 1. Build and run environment
+## 1. Quick start
 
 **1.1 Use the image (Hopper/Blackwell)**
-
-If your network connection is available, you do not need to perform the later step 1.x, because dependencies will be fetched automatically during the build.
 
 ```shell
 # Plan A: docker pull (24.9GB)
@@ -34,7 +32,20 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**1.2 Install the FlagTree dependencies**
+**1.2 Source-free Installation**
+
+```shell
+# Note: First install PyTorch, then execute the following commands
+python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
+RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
+python3.12 -m pip install flagtree===0.6.1+tileir3.6 $RES
+```
+
+## 2. Build from Source
+
+**2.1 Install the FlagTree dependencies**
+
+If your network connection is available, you do not need to install the dependencies which will be fetched automatically during the build.
 
 ```shell
 # For Triton 3.6
@@ -42,10 +53,10 @@ RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simpl
 python3.12 -m pip install mlir $RES
 ```
 
-**1.3 Manually download the Triton dependencies**
+**2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
-If you do not want to build FlagTree or Triton from source, you do not need to download the Triton dependencies.
+If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -57,24 +68,7 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.6.x-linux-x6
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
 Note that the script will prompt for manual confirmation during execution.
 
-## 2. Installation Commands
-
-**2.1 Source-free Installation**
-
-```shell
-# Note: First install PyTorch, then execute the following commands
-python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
-RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.12 -m pip install flagtree===0.6.1+tileir3.6 $RES
-```
-
-After installing `flagtree`, you can check it with:
-
-```shell
-python3 -m pip show flagtree
-```
-
-**2.2 Build from Source**
+**2.3 Build Commands**
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
@@ -87,5 +81,11 @@ MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
 ```
 
 ## 3. Testing and validation
+
+After installing `flagtree`, you can check it with:
+
+```shell
+python3 -m pip show flagtree
+```
 
 Refer to [Tests of tileir3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/tileir3.6-build-and-test.yml)
