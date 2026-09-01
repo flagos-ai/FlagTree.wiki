@@ -8,14 +8,13 @@
 **1.1 Use the image (TX81)**
 
 ```shell
-tsm_smi  # SMI V260604163331.01
-# Plan A: docker pull (13.2GB)
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-tsingmicro3.3-py310-torch2.7.0-ubuntu22.04:20260604163331-clean
+tsm_smi  # SMI V0.28791.2.01
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-tsingmicro-py310-torch2.7.0-ubuntu22.04:202606-3.3-V0.28791.2.01-base
+# Plan A: docker pull (11.9GB)
 docker pull ${IMAGE}
-# Plan B: docker load (5.5GB)
-IMAGE=flagtree-tsingmicro3.3-py310-torch2.7.0-ubuntu22.04:20260604163331-clean
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-tsingmicro3.3-py310-torch2.7.0-ubuntu22.04.20260604163331-clean.tar.gz
-docker load -i flagtree-tsingmicro3.3-py310-torch2.7.0-ubuntu22.04.20260604163331-clean.tar.gz
+# Plan B: docker load (5.0GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-tsingmicro-py310-torch2.7.0-ubuntu22.04.202606-3.3-V0.28791.2.01-base.tar.gz
+docker load -i flagtree-tsingmicro-py310-torch2.7.0-ubuntu22.04.202606-3.3-V0.28791.2.01-base.tar.gz
 ```
 
 ```shell
