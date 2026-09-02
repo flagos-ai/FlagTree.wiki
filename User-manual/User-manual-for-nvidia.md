@@ -155,7 +155,7 @@ After installing `flagtree`, you can check it with:
 python3 -m pip show flagtree
 ```
 
-Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/nvidia3.6-build-and-test.yml)
+Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/nvidia3.6-build-and-test.yml), [Tests of nvidia3.7 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/nvidia3.7-build-and-test.yml), [Tests of nvidia3.8 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/nvidia3.8-build-and-test.yml)
 
 ## 4. Run Qwen vLLM benchmark
 
