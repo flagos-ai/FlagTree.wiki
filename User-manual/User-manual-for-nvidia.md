@@ -1,6 +1,6 @@
 # 💫 NVIDIA [nvidia](https://github.com/flagos-ai/FlagTree/tree/main/third_party/nvidia/)
 
-- Based on Triton 3.1/3.2/3.3/3.4/3.5/3.6/3.7, x64
+- Based on Triton 3.1/3.2/3.3/3.4/3.5/3.6/3.7/3.8, x64
 
 ## 1. Quick start
 
@@ -69,6 +69,10 @@ export LLVM_SYSPATH=${YOUR_LLVM_DOWNLOAD_DIR}/llvm-7d5de303-ubuntu-x64
 wget https://oaitriton.blob.core.windows.net/public/llvm-builds/llvm-1f126a6d-ubuntu-x64-1.tar.gz
 tar zxvf llvm-1f126a6d-ubuntu-x64-1.tar.gz
 export LLVM_SYSPATH=${YOUR_LLVM_DOWNLOAD_DIR}/llvm-1f126a6d-ubuntu-x64-1
+# For Triton 3.8
+wget https://oaitriton.blob.core.windows.net/public/llvm-builds/llvm-5f07f818-ubuntu-x64-1.tar.gz
+tar zxvf llvm-5f07f818-ubuntu-x64-1.tar.gz
+export LLVM_SYSPATH=${YOUR_LLVM_DOWNLOAD_DIR}/llvm-5f07f818-ubuntu-x64-1
 # For Triton 3.6 (Plan A)
 wget https://oaitriton.blob.core.windows.net/public/llvm-builds/llvm-f6ded0be-ubuntu-x64.tar.gz
 tar zxvf llvm-f6ded0be-ubuntu-x64.tar.gz
@@ -115,6 +119,9 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.6.x-linux-x6
 # For Triton 3.7 (x64)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/build-deps-triton_3.7.x-linux-x64.tar.gz
 sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.7.x-linux-x64.tar.gz
+# For Triton 3.8 (x64)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/build-deps-triton_3.8.x-linux-x64.tar.gz
+sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.8.x-linux-x64.tar.gz
 ```
 
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
@@ -132,6 +139,7 @@ cd python; git checkout -b triton_v3.3.x origin/triton_v3.3.x  # For Triton 3.3
 git checkout -b triton_v3.4.x origin/triton_v3.4.x  # For Triton 3.4
 git checkout -b triton_v3.5.x origin/triton_v3.5.x  # For Triton 3.5
 git checkout -b triton_v3.7.x origin/triton_v3.7.x  # For Triton 3.7
+git checkout -b triton_v3.8.x origin/triton_v3.8.x  # For Triton 3.8
 git checkout main                                   # For Triton 3.6
 unset FLAGTREE_BACKEND
 MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v
