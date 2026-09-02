@@ -28,7 +28,7 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**1.2 Source-free Installation**
+**1.2 Source-free Installation (for Triton 3.6)**
 
 ```shell
 # Note: First install PyTorch, then execute the following commands
