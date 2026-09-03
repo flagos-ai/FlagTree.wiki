@@ -118,6 +118,7 @@ docker load -i flagtree-enflame3.5-py312-torch2.9.1-ubuntu24.04.202603.tar.gz
 ```
 
 ```shell
+# host
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
     --privileged \
@@ -130,6 +131,10 @@ efsmi
 docker stop ${CONTAINER}
 docker start ${CONTAINER}
 docker exec -it ${CONTAINER} /bin/bash
+
+# container
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/topsruntime_1.10.25-1_amd64.deb
+dpkg -i topsruntime_1.10.25-1_amd64.deb    # If efsmi shows 1.10.25 on the host
 ```
 
 **1.2 Source-free Installation**
