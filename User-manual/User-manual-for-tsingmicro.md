@@ -12,7 +12,7 @@ tsm_smi  # SMI V0.28791.2.01
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-tsingmicro-py310-torch2.7.0-ubuntu22.04:202607-3.3-V0.28791.2.01-base
 # Plan A: docker pull (11.9GB)
 docker pull ${IMAGE}
-# Plan B: docker load (5.0GB)
+# Plan B: docker load (5.3GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-tsingmicro-py310-torch2.7.0-ubuntu22.04.202607-3.3-V0.28791.2.01-base.tar.gz
 docker load -i flagtree-tsingmicro-py310-torch2.7.0-ubuntu22.04.202607-3.3-V0.28791.2.01-base.tar.gz
 ```
