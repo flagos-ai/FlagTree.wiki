@@ -49,8 +49,8 @@ If your network connection is available, you do not need to download the depende
 ```shell
 mkdir -p ~/.flagtree/iluvatar; cd ~/.flagtree/iluvatar
 # llvm
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/iluvatar-llvm22-x86_64_v0.6.0.tar.gz
-tar zxvf iluvatar-llvm22-x86_64_v0.6.0.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/iluvatar-llvm22-x86_64_v0.6.1.tar.gz
+tar zxvf iluvatar-llvm22-x86_64_v0.6.1.tar.gz
 ```
 
 **2.2 Manually download the Triton dependencies**
