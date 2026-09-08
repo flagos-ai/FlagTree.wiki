@@ -84,15 +84,18 @@ wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/llvm-7d5de303-ubuntu-a
 tar zxvf llvm-7d5de303-ubuntu-aarch64-python311-compat_v0.6.0.tar.gz
 ```
 
+To check out which commit of flir, please refer to https://github.com/flagos-ai/FlagTree/blob/triton_v3.5.x/python/setup_tools/utils/__init__.py
+
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree/third_party
 git clone https://github.com/flagos-ai/flir.git
 ```
 
+To check out which commit of AscendNPU-IR, please refer to https://github.com/flagos-ai/FlagTree/blob/triton_v3.5.x/python/setup_tools/utils/ascend.py
+
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree/third_party/ascend
-git clone https://gitcode.com/Ascend/AscendNPU-IR.git
-git checkout 4c304921
+git clone https://github.com/flagos-ai/FlagTree-AscendNPU-IR.git
 ```
 
 **2.3 Manually download the Triton dependencies**
