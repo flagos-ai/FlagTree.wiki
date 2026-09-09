@@ -8,13 +8,12 @@
 **1.1 Use the image (BW1000)**
 
 ```shell
-# Plan A: docker pull (28.4GB)
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-hcu3.6-py310-torch2.4.1-ubuntu22.04:202604-base
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04:202608-3.6-vllm0.24.0
+# Plan A: docker pull (30.6GB)
 docker pull ${IMAGE}
-# Plan B: docker load (7.3GB)
-IMAGE=flagtree-hcu3.6-py310-torch2.4.1-ubuntu22.04:202604-base
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-hcu3.6-py310-torch2.4.1-ubuntu22.04.202604-base.tar.gz
-docker load -i flagtree-hcu3.6-py310-torch2.4.1-ubuntu22.04.202604-base.tar.gz
+# Plan B: docker load (8.1GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202608-3.6-vllm0.24.0.tar.gz
+docker load -i flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202608-3.6-vllm0.24.0.tar.gz
 ```
 
 ```shell
@@ -27,7 +26,7 @@ docker run -dit \
     -v /opt/hyhal:/opt/hyhal \
     -v /etc/localtime:/etc/localtime:ro \
     -v /data:/data -v /home:/home \
-    -w /root --name ${CONTAINER} ${IMAGE}
+    -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
@@ -88,32 +87,7 @@ Refer to [Tests of hcu3.6 backend](https://github.com/flagos-ai/FlagTree/tree/ma
 
 ## 4. Run Qwen vLLM benchmark
 
-**4.1 Use the image (BW1000)**
-
-```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04:202608-3.6-vllm0.24.0
-# Plan A: docker pull (30.6GB)
-docker pull ${IMAGE}
-# Plan B: docker load (8.1GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202608-3.6-vllm0.24.0.tar.gz
-docker load -i flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202608-3.6-vllm0.24.0.tar.gz
-```
-
-```shell
-CONTAINER=flagtree-dev-xxx
-docker run -dit \
-    --network=host --ipc=host --privileged=true \
-    --group-add video --cap-add=SYS_PTRACE \
-    --security-opt seccomp=unconfined \
-    --device=/dev/kfd --device=/dev/mkfd --device=/dev/dri \
-    -v /opt/hyhal:/opt/hyhal \
-    -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home \
-    -w /root --name ${CONTAINER} ${IMAGE} bash
-docker exec -it ${CONTAINER} /bin/bash
-```
-
-**4.2 Install FlagOS**
+**4.1 Install FlagOS**
 
 Install flagtree as described above.
 
@@ -131,7 +105,7 @@ cd vllm-plugin-FL; git checkout v0.3.0-rc1.post1
 python3 -m pip install --no-build-isolation .
 ```
 
-**4.3 Download the model**
+**4.2 Download the model**
 
 ```shell
 python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B \
@@ -140,7 +114,7 @@ python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
     --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B
 ```
 
-**4.4 Run the benchmark**
+**4.3 Run the benchmark**
 
 ```shell
 # ~/env.sh
