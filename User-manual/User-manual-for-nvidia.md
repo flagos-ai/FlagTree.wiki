@@ -159,7 +159,7 @@ Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree
 
 ## 4. Run Qwen vLLM benchmark
 
-**4.1 Use the image**
+**4.1 Use the image (for Triton 3.6)**
 
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.11.0_cu130-cuda13.0-ubuntu24.04:202609-3.6-vllm0.24.0
