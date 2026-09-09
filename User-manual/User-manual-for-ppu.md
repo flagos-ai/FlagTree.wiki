@@ -8,13 +8,12 @@
 **1.1 Use the image (810E)**
 
 ```shell
-# Plan A: docker pull (42.7GB)
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202608-3.6-base
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202607-3.6-vllm0.24.0
+# Plan A: docker pull (42.8GB)
 docker pull ${IMAGE}
-# Plan B: docker load (18GB)
-IMAGE=flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202607-3.6-base
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202608-3.6-base.tar.gz
-docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202608-3.6-base.tar.gz
+# Plan B: docker load (GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-3.6-vllm0.24.0.tar.gz
+docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-3.6-vllm0.24.0.tar.gz
 ```
 
 ```shell
@@ -90,35 +89,7 @@ Refer to [Tests of ppu3.6 backend](https://github.com/flagos-ai/FlagTree/tree/ma
 
 ## 4. Run Qwen vLLM benchmark
 
-**4.1 Use the image (810E)**
-
-```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202607-3.6-vllm0.24.0
-# Plan A: docker pull (42.8GB)
-docker pull ${IMAGE}
-# Plan B: docker load (GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-3.6-vllm0.24.0.tar.gz
-docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-3.6-vllm0.24.0.tar.gz
-```
-
-```shell
-CONTAINER=flagtree-dev-xxx
-devices=()
-for i in {0..15}; do
-  devices+=(--device=/dev/alixpu_ppu$i)
-done
-docker run -dit \
-    --network=host \
-    --device=/dev/alixpu \
-    --device=/dev/alixpu_ctl \
-    "${devices[@]}" \
-    -v /etc/localtime:/etc/localtime:ro \
-    -v /home:/home \
-    -w /root --name ${CONTAINER} ${IMAGE} bash
-docker exec -it ${CONTAINER} /bin/bash
-```
-
-**4.2 Install FlagOS**
+**4.1 Install FlagOS**
 
 Install flagtree as described above.
 
@@ -136,7 +107,7 @@ cd vllm-plugin-FL; git checkout f4319bd2
 python3 -m pip install --no-build-isolation .
 ```
 
-**4.3 Download the model**
+**4.2 Download the model**
 
 ```shell
 python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B \
@@ -145,7 +116,7 @@ python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
     --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B
 ```
 
-**4.4 Run the benchmark**
+**4.3 Run the benchmark**
 
 ```shell
 # ~/env.sh
