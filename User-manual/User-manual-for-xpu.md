@@ -8,13 +8,12 @@
 **1.1 Use the image (P800)**
 
 ```shell
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04:202608-base
 # Plan A: docker pull (59.9GB)
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04:202606-base
 docker pull ${IMAGE}
 # Plan B: docker load (32GB)
-IMAGE=flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04:202606-base
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202606-base.tar.gz
-docker load -i flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202606-base.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202608-base.tar.gz
+docker load -i flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202608-base.tar.gz
 ```
 
 ```shell
