@@ -144,7 +144,7 @@ python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
 
 ```shell
 # ~/env.sh
-export CUDA_VISIBLE_DEVICES=0,1  # BW1000 * 2 for Qwen3.6-27B
+export HIP_VISIBLE_DEVICES=0,1  # BW1000 * 2 for Qwen3.6-27B
 export VLLM_QWEN3_PORT=8000
 ```
 
