@@ -141,8 +141,10 @@ export VLLM_QWEN3_PORT=8000
 ```shell
 export BENCH_SCRIPT_DIR="${GIT_DIR}/FlagTree/.github/workflows/benchmark/mthreads/mthreads3.6-qwen3.6"
 cd ${MODEL_DIR}
+vim ${BENCH_SCRIPT_DIR}/start.sh  # Edit vllm serve Qwen3.6-27B or Qwen3.6-35B-A3B
 bash ${BENCH_SCRIPT_DIR}/start.sh
 bash ${BENCH_SCRIPT_DIR}/test.sh
+vim ${BENCH_SCRIPT_DIR}/all_perf.py  # Edit TOKENIZER_PATH
 bash ${BENCH_SCRIPT_DIR}/perf.sh
 bash ${BENCH_SCRIPT_DIR}/stop.sh
 ```
