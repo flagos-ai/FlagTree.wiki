@@ -91,7 +91,7 @@ Refer to [Tests of hcu3.6 backend](https://github.com/flagos-ai/FlagTree/tree/ma
 **4.1 Use the image (BW1000)**
 
 ```shell
-IMAGE=hharbor.baai.ac.cn/flagtree/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04:202608-3.6-vllm0.24.0
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04:202608-3.6-vllm0.24.0
 # Plan A: docker pull (30.6GB)
 docker pull ${IMAGE}
 # Plan B: docker load (8.1GB)
