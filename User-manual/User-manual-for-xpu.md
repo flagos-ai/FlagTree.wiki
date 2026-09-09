@@ -18,6 +18,9 @@ docker load -i flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202606-base.tar.gz
 ```
 
 ```shell
+# host
+xpu-smi  # Driver Version: 5.0.21.47
+
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
     --net=host --privileged \
@@ -35,8 +38,9 @@ docker run -dit \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 
-# Confirm pybind11 version
-python3 -c 'import pybind11; print(pybind11.__version__)'  # Should be 3.0.4
+# container
+xpu-smi  # Driver Version: 515.58
+python3 -m pip show pybind11  # Should be 3.0.1
 ```
 
 **1.2 Source-free Installation**
