@@ -214,6 +214,12 @@ python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
 **4.4 Run the benchmark**
 
 ```shell
+# ~/env.sh
+export CUDA_VISIBLE_DEVICES=0,1  # H100 * 2 for Qwen3.6-27B
+export VLLM_QWEN3_PORT=8000
+```
+
+```shell
 export BENCH_SCRIPT_DIR="${GIT_DIR}/FlagTree/.github/workflows/benchmark/nvidia/nv3.6-qwen3.6"
 cd ${MODEL_DIR}
 vim ${BENCH_SCRIPT_DIR}/start.sh  # Edit vllm serve Qwen3.6-27B or Qwen3.6-35B-A3B
