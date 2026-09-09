@@ -86,6 +86,81 @@ python3 -m pip show flagtree
 
 Refer to [Tests of hcu3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/hcu3.6-build-and-test.yml)
 
+## 4. Run Qwen vLLM benchmark
+
+**4.1 Use the image (BW1000)**
+
+```shell
+IMAGE=hharbor.baai.ac.cn/flagtree/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04:202608-3.6-vllm0.24.0
+# Plan A: docker pull (30.6GB)
+docker pull ${IMAGE}
+# Plan B: docker load (8.1GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202608-3.6-vllm0.24.0.tar.gz
+docker load -i flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202608-3.6-vllm0.24.0.tar.gz
+```
+
+```shell
+CONTAINER=flagtree-dev-xxx
+docker run -dit \
+    --network=host --ipc=host --privileged=true \
+    --group-add video --cap-add=SYS_PTRACE \
+    --security-opt seccomp=unconfined \
+    --device=/dev/kfd --device=/dev/mkfd --device=/dev/dri \
+    -v /opt/hyhal:/opt/hyhal \
+    -v /etc/localtime:/etc/localtime:ro \
+    -v /data:/data -v /home:/home \
+    -w /root --name ${CONTAINER} ${IMAGE} bash
+docker exec -it ${CONTAINER} /bin/bash
+```
+
+**4.2 Install FlagOS**
+
+Install flagtree as described above.
+
+Install flag_gems and vllm-plugin-fl as follows.
+
+```shell
+git clone https://github.com/flagos-ai/FlagGems.git
+cd FlagGems; git checkout v5.3.2
+python3 -m pip install --no-build-isolation .
+```
+
+```shell
+git clone https://github.com/flagos-ai/vllm-plugin-FL.git
+cd vllm-plugin-FL; git checkout v0.3.0-rc1.post1
+python3 -m pip install --no-build-isolation .
+```
+
+**4.3 Download the model**
+
+```shell
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B \
+    --local_dir ${MODEL_DIR}/Qwen3.6-27B
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
+    --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B
+```
+
+**4.4 Run the benchmark**
+
+```shell
+# ~/env.sh
+export CUDA_VISIBLE_DEVICES=0,1  # BW1000 * 2 for Qwen3.6-27B
+export VLLM_QWEN3_PORT=8000
+```
+
+```shell
+export BENCH_SCRIPT_DIR="${GIT_DIR}/FlagTree/.github/workflows/benchmark/hcu/hcu3.6-qwen3.6"
+cd ${MODEL_DIR}
+vim ${BENCH_SCRIPT_DIR}/start.sh  # Edit vllm serve Qwen3.6-27B or Qwen3.6-35B-A3B
+bash ${BENCH_SCRIPT_DIR}/start.sh
+bash ${BENCH_SCRIPT_DIR}/test.sh
+vim ${BENCH_SCRIPT_DIR}/all_perf.py  # Edit TOKENIZER_PATH
+bash ${BENCH_SCRIPT_DIR}/perf.sh
+bash ${BENCH_SCRIPT_DIR}/stop.sh
+```
+
+Refer to [Qwen Benchmark of hcu3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/hcu3.6-qwen-benchmark.yaml)
+
 ---
 
 # 💫 HYGON（海光信息）[hcu](https://github.com/flagos-ai/flagtree/tree/triton_v3.1.x/third_party/hcu/)3.1
