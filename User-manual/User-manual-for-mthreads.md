@@ -133,6 +133,12 @@ python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
 **4.4 Run the benchmark**
 
 ```shell
+# ~/env.sh
+export CUDA_VISIBLE_DEVICES=0,1,2,3  # S5000 * 4 for Qwen3.6-27B
+export VLLM_QWEN3_PORT=8000
+```
+
+```shell
 export BENCH_SCRIPT_DIR="${GIT_DIR}/FlagTree/.github/workflows/benchmark/mthreads/mthreads3.6-qwen3.6"
 cd ${MODEL_DIR}
 bash ${BENCH_SCRIPT_DIR}/start.sh
