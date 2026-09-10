@@ -53,6 +53,13 @@ wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/iluvatar-llvm22-x86_64
 tar zxvf iluvatar-llvm22-x86_64_v0.6.1.tar.gz
 ```
 
+To check out which commit of FlagPrism, please refer to https://github.com/flagos-ai/FlagTree/blob/main/python/setup_tools/utils/__init__.py
+
+```shell
+cd ${YOUR_CODE_DIR}/FlagTree/third_party
+git clone https://github.com/flagos-ai/FlagPrism.git
+```
+
 **2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
