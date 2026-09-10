@@ -5,7 +5,7 @@
 
 ## 1. Quick start
 
-**1.1 Use the image (Triton 3.6, GCU300/GCU400)**
+**1.1 Use the image (GCU300|GCU400)**
 
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
@@ -105,7 +105,7 @@ Refer to [Tests of enflame3.6 backend](https://github.com/flagos-ai/FlagTree/tre
 
 ## 1. Quick start
 
-**1.1 Use the image (Triton 3.5, GCU300/GCU400)**
+**1.1 Use the image (GCU300|GCU400)**
 
 ```shell
 # Plan A: docker pull (13.3GB)
@@ -201,7 +201,7 @@ Refer to [Tests of enflame3.5 backend](https://github.com/flagos-ai/FlagTree/blo
 
 ## 1. Quick start
 
-**1.1 Use the image (Triton 3.3, GCU300)**
+**1.1 Use the image (GCU300)**
 
 ```shell
 # Plan A: docker pull (12.5GB)
