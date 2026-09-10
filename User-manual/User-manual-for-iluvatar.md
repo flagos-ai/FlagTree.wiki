@@ -13,7 +13,7 @@ ixsmi  # IX-ML: 4.4.0  Driver Version: 4.5.0  CUDA Version: 10.2
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04:202609-3.6-vllm0.24.0
 # Plan A: docker pull (55.3GB)
 docker pull ${IMAGE}
-# Plan B: docker load (GB)
+# Plan B: docker load (20GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
 docker load -i flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
 ```
