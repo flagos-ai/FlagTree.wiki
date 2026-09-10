@@ -53,6 +53,13 @@ RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simpl
 python3.12 -m pip install mlir $RES
 ```
 
+To check out which commit of cuda-tile, please refer to https://github.com/flagos-ai/FlagTree/blob/main/python/setup_tools/utils/__init__.py
+
+```shell
+cd ${YOUR_CODE_DIR}/FlagTree/third_party/tileir/third_party
+git clone https://github.com/NVIDIA/cuda-tile.git
+```
+
 **2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
