@@ -1,11 +1,11 @@
 # 💫 T-Head（平头哥）[ppu](https://github.com/flagos-ai/FlagTree/tree/main/third_party/ppu/)3.6
 
 - Based on Triton 3.6, x64
-- Available for 810E
+- Available for 810E, 890P
 
 ## 1. Quick start
 
-**1.1 Use the image (810E)**
+**1.1 Use the image (810E|890P)**
 
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202607-3.6-vllm0.24.0
