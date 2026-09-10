@@ -8,14 +8,14 @@
 **1.1 Use the image (BI-V150)**
 
 ```shell
-modinfo iluvatar | grep "description"  # f65d8ac7
-# Plan A: docker pull (19.2GB)
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-iluvatar-py312-torch2.7.1-4.4.0release_f65d8ac7-ubuntu24.04:202606-3.6-base
+modinfo iluvatar | grep "description"  # 6384f0db
+ixsmi  # IX-ML: 4.4.0  Driver Version: 4.5.0  CUDA Version: 10.2
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04:202609-3.6-vllm0.24.0
+# Plan A: docker pull (55.3GB)
 docker pull ${IMAGE}
-# Plan B: docker load (5.5GB)
-IMAGE=flagtree-iluvatar-py312-torch2.7.1-4.4.0release_f65d8ac7-ubuntu24.04:202606-3.6-base
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-iluvatar-py312-torch2.7.1-4.4.0release_f65d8ac7-ubuntu24.04.202606-3.6-base.tar.gz
-docker load -i flagtree-iluvatar-py312-torch2.7.1-4.4.0release_f65d8ac7-ubuntu24.04.202606-3.6-base.tar.gz
+# Plan B: docker load (GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
+docker load -i flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
 ```
 
 ```shell
@@ -24,6 +24,7 @@ docker run -dit \
     --net=host --pid=host --privileged \
     --cap-add=ALL \
     --security-opt seccomp=unconfined \
+    -v /usr/local/corex-4.5.0/bin/ixsmi:/usr/local/corex-4.5.0/bin/ixsmi \
     -v /lib/modules:/lib/modules -v /dev:/dev  \
     -v /etc/localtime:/etc/localtime:ro \
     -v /data1:/data1 -v /home:/home \
