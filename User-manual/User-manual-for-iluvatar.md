@@ -28,7 +28,7 @@ docker run -dit \
     -v /lib/modules:/lib/modules -v /dev:/dev  \
     -v /etc/localtime:/etc/localtime:ro \
     -v /data1:/data1 -v /home:/home \
-    -w /root --name ${CONTAINER} ${IMAGE}
+    -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
