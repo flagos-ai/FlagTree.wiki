@@ -1,6 +1,6 @@
 # 💫 AMD [amd](https://github.com/flagos-ai/FlagTree/tree/main/third_party/amd/)
 
-- Based on Triton 3.1/3.2/3.3/3.4/3.5/3.6/3.7, x64
+- Based on Triton 3.1/3.2/3.3/3.4/3.5/3.6/3.7/3.8, x64
 
 ## 1. Quick start
 
