@@ -237,7 +237,7 @@ bash ${BENCH_SCRIPT_DIR}/perf.sh
 bash ${BENCH_SCRIPT_DIR}/stop.sh
 ```
 
-Refer to [Qwen Benchmark of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/nvidia3.6-qwen-benchmark.yaml)
+Refer to [Qwen Benchmark of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/nvidia3.6-qwen-benchmark.yml)
 
 # Q&A
 
