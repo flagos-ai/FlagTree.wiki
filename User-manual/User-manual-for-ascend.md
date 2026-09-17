@@ -52,7 +52,7 @@ docker exec -it ${CONTAINER} /bin/bash
 # Note: First install PyTorch, then execute the following commands
 python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
 RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.11 -m pip install flagtree===0.6.2a1+ascend3.5 $RES
+python3.11 -m pip install flagtree===0.7.0rc2+ascend3.5 $RES
 ```
 
 ## 2. Build from Source
