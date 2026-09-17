@@ -47,7 +47,7 @@ dpkg -s triton-gcu
 # Note: First install PyTorch, then execute the following commands
 python3 -m pip uninstall -y triton --break-system-packages  # Repeat the cmd until fully uninstalled
 RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.12 -m pip install flagtree===0.6.1+enflame3.6 --break-system-packages $RES
+python3.12 -m pip install flagtree===0.7.0rc2+enflame3.6 --break-system-packages $RES
 ```
 
 ## 2. Build from Source
