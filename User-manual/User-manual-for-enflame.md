@@ -19,8 +19,8 @@ docker load -i flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04.202607-base.tar
 ```
 
 ```shell
-TopsRider=TopsRider_Triton_gcu-3.6.0+1.0.20260826.cc.1.10.25_deb_amd64.run    # gcu400
-TopsRider=TopsRider_Triton_gcu-3.6.0+1.0.20260826.cc.1.9.29_deb_amd64.run     # gcu300
+TopsRider=TopsRider_Triton_gcu-3.6.0-1.0.20260826.cc.1.10.25_deb_amd64.run    # gcu400
+TopsRider=TopsRider_Triton_gcu-3.6.0-1.0.20260826.cc.1.9.29_deb_amd64.run     # gcu300
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/${TopsRider}        # 2.0GB
 
 # host
