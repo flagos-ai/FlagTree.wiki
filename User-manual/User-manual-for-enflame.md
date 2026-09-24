@@ -32,7 +32,7 @@ CONTAINER=flagtree-dev-xxx
 docker run -dit \
     --privileged \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /home:/home \
+    -v /home:/home -v /data:/data \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 
