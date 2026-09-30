@@ -8,12 +8,12 @@
 **1.1 Use the image (C550)**
 
 ```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-metax-py312-torch2.8.0-metax3.7.0.7-ubuntu22.04:202610-3.6-vllm0.24.0
-# Plan A: docker pull (45GB)
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-metax-py312-torch2.8.0-metax3.7.0.7-ubuntu22.04:20261001-3.6-vllm0.24.0
+# Plan A: docker pull (45.2GB)
 docker pull ${IMAGE}
 # Plan B: docker load (18GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-metax-py312-torch2.8.0-metax3.7.0.7-ubuntu22.04.202610-3.6-vllm0.24.0.tar.gz
-docker load -i flagtree-metax-py312-torch2.8.0-metax3.7.0.7-ubuntu22.04.202610-3.6-vllm0.24.0.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-metax-py312-torch2.8.0-metax3.7.0.7-ubuntu22.04.20261001-3.6-vllm0.24.0.tar.gz
+docker load -i flagtree-metax-py312-torch2.8.0-metax3.7.0.7-ubuntu22.04.20261001-3.6-vllm0.24.0.tar.gz
 ```
 
 ```shell
