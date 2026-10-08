@@ -7,6 +7,8 @@
 
 **1.1 Use the image (Hopper/Blackwell)**
 
+Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
+
 ```shell
 # Plan A: docker pull (24.9GB)
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.13.0a0_8145d630e8.nv26.06-cuda13.3-ubuntu24.04:202607-3.6-base
