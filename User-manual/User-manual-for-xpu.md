@@ -7,6 +7,8 @@
 
 **1.1 Use the image (P800)**
 
+Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
+
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04:202608-base
 # Plan A: docker pull (59.9GB)
