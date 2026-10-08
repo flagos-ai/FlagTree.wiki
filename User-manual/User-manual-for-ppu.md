@@ -7,6 +7,8 @@
 
 **1.1 Use the image (810E|890P)**
 
+Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
+
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202607-3.6-vllm0.24.0
 # Plan A: docker pull (42.8GB)
