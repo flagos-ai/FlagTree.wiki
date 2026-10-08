@@ -19,7 +19,7 @@ docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-
 ```shell
 CONTAINER=flagtree-dev-xxx
 devices=()
-for i in {0..7}; do
+for i in {0..15}; do
   devices+=(--device=/dev/alixpu_ppu$i)
 done
 docker run -dit \
