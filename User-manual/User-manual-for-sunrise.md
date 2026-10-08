@@ -7,6 +7,8 @@
 
 **1.1 Use the image (S2)**
 
+Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
+
 ```shell
 TODO
 ```
