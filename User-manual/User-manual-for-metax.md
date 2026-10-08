@@ -7,6 +7,8 @@
 
 **1.1 Use the image (C550)**
 
+Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
+
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-metax-py312-torch2.8.0-metax3.7.0.7-ubuntu22.04:20261001-3.6-vllm0.24.0
 # Plan A: docker pull (45.2GB)
