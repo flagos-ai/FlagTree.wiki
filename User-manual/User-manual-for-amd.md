@@ -6,6 +6,8 @@
 
 **1.1 Use the image (for Triton 3.6)**
 
+Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
+
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-amd-py312-torch2.11-rocm7.2.3-gfx1100-ubuntu22.04:202608-3.6-base
 # Plan A: docker pull (35.9GB)
