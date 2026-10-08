@@ -6,6 +6,8 @@
 
 **1.1 Use the preinstalled image (for the x64 CPU simulation environment)**
 
+Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
+
 If you use this preinstalled image, you do not need to perform the later installation steps.
 
 ```shell
