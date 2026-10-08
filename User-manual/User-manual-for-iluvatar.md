@@ -7,6 +7,8 @@
 
 **1.1 Use the image (BI-V150)**
 
+Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
+
 ```shell
 modinfo iluvatar | grep "description"  # 6384f0db
 ixsmi  # IX-ML: 4.4.0  Driver Version: 4.5.0  CUDA Version: 10.2
