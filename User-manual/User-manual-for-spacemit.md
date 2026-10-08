@@ -7,6 +7,8 @@
 
 **1.1 Use the image (x64 emulation environment)**
 
+Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
+
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-spacemit-py312-torch2.10.0-ubuntu24.04:202607-3.6-base
 # Plan A: docker pull (19.4GB)
