@@ -24,7 +24,7 @@ docker run -dit \
     --security-opt seccomp=unconfined \
     -v /dev:/dev -v /lib/modules:/lib/modules -v /sys:/sys \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home \
+    -v /data:/data -v /home:/home -v /mnt:/mnt \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
@@ -136,7 +136,7 @@ docker run -dit \
     --security-opt seccomp=unconfined \
     -v /dev:/dev -v /lib/modules:/lib/modules -v /sys:/sys \
     -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home \
+    -v /data:/data -v /home:/home -v /mnt:/mnt \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 ```
