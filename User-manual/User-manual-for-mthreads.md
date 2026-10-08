@@ -7,6 +7,8 @@
 
 **1.1 Use the image (Triton 3.6, MTT-S5000)**
 
+Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
+
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-mthreads-py310-torch2.7.1-musa4.3.5-mcc5.1.0-ubuntu22.04:202608-3.6-base
 # Plan A: docker pull (53.8GB)
