@@ -63,7 +63,7 @@ If your network connection is available, you do not need to download the depende
 mkdir -p ~/.flagtree/xpu; cd ~/.flagtree/xpu
 # llvm-pub22
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/llvm-pub-22.1.8-ubuntu2004_x86_64-v2.tar.gz
-mkdir llvm-pub22 && tar zxvf llvm-pub-22.1.8-ubuntu2004_x86_64-v2.tar.gz -C llvm_trust --strip-components=1
+mkdir llvm-pub22 && tar zxvf llvm-pub-22.1.8-ubuntu2004_x86_64-v2.tar.gz -C llvm-pub22 --strip-components=1
 # xpu-device-libs
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-device-libs-ubuntu-x64_v0.3.6.1.1.tar.gz
 tar zxvf xpu-device-libs-ubuntu-x64_v0.3.6.1.1.tar.gz
@@ -82,10 +82,10 @@ tar zxvf xre-Linux-x86_64_v0.3.0.tar.gz
 # xtdk-llvm19-printf
 wget https://klx-sdk-release-public.su.bcebos.com/v1/triton/XTDK/20260403/xtdk-llvm19-ubuntu2004_x86_64.tar.gz \
     -O xtdk-llvm19-printf-ubuntu2004_x86_64.tar.gz
-mkdir xtdk-llvm19-printf && tar zxvf xtdk-llvm19-printf-ubuntu2004_x86_64.tar.gz -C llvm_trust --strip-components=1
+mkdir xtdk-llvm19-printf && tar zxvf xtdk-llvm19-printf-ubuntu2004_x86_64.tar.gz -C xtdk-llvm19-printf --strip-components=1
 # xtdk-llvm19
 wget https://klx-sdk-release-public.su.bcebos.com/xtdk_llvm19/trust/latest/xtdk-llvm19-ubuntu2004_x86_64.tar.gz
-mkdir xtdk-llvm19 && tar zxvf xtdk-llvm19-ubuntu2004_x86_64.tar.gz -C llvm_trust --strip-components=1
+mkdir xtdk-llvm19 && tar zxvf xtdk-llvm19-ubuntu2004_x86_64.tar.gz -C xtdk-llvm19 --strip-components=1
 # llvm_trust
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/llvm22/20260615/xtdk-llvm22-ubuntu2004_x86_64.tar.gz
 mkdir llvm_trust && tar zxvf xtdk-llvm22-ubuntu2004_x86_64.tar.gz -C llvm_trust --strip-components=1
