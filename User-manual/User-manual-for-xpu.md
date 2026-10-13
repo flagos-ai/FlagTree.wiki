@@ -69,9 +69,8 @@ wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-sdnn-objects_v0.3.
 tar zxvf xpu-sdnn-objects_v0.3.6.8.1.tar.gz
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-runtime-so_v0.3.6.2.0.tar.gz
 tar zxvf xpu-runtime-so_v0.3.6.2.0.tar.gz
-mkdir llvm_trust
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/llvm22/20260615/xtdk-llvm22-ubuntu2004_x86_64.tar.gz
-tar zxvf xtdk-llvm22-ubuntu2004_x86_64.tar.gz -C llvm_trust --strip-components=1
+mkdir llvm_trust && tar zxvf xtdk-llvm22-ubuntu2004_x86_64.tar.gz -C llvm_trust --strip-components=1
 ```
 
 **2.2 Manually download the Triton dependencies**
