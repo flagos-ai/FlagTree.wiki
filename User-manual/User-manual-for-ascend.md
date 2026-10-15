@@ -67,24 +67,7 @@ python3.11 -m pip install flagtree===0.7.0+ascend3.5 $RES
 
 ## 2. Build from Source
 
-**2.1 Install CANN**
-
-- A2 CANN is already installed in the 910B image. A3 CANN is already installed in the 910C image. 
-- You can register an account at https://www.hiascend.com/developer/download/community/result?module=cann and download the corresponding `cann-ops` for your platform.
-
-```shell
-# cann-toolkit (A2|A3)
-chmod +x Ascend-cann-toolkit_9.0.0_linux-aarch64.run
-./Ascend-cann-toolkit_9.0.0_linux-aarch64.run --install
-# cann-ops for 910B (A2)
-chmod +x Ascend-cann-910b-ops_9.0.0_linux-aarch64.run
-./Ascend-cann-910b-ops_9.0.0_linux-aarch64.run --install
-# cann-ops for 910C (A3)
-chmod +x Ascend-cann-A3-ops_9.0.0_linux-aarch64.run
-./Ascend-cann-A3-ops_9.0.0_linux-aarch64.run --install
-```
-
-**2.2 Manually download the FlagTree dependencies**
+**2.1 Manually download the FlagTree dependencies**
 
 If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
 
@@ -109,7 +92,7 @@ cd ${YOUR_CODE_DIR}/FlagTree/third_party/ascend
 git clone https://github.com/flagos-ai/FlagTree-AscendNPU-IR.git
 ```
 
-**2.3 Manually download the Triton dependencies**
+**2.2 Manually download the Triton dependencies**
 
 The Triton dependencies are already downloaded and installed in the image.
 If your network connection is available, you do not need to download the dependencies which will be fetched automatically during the build.
@@ -124,7 +107,7 @@ sh python/scripts/unpack_triton_build_deps.sh ./build-deps-triton_3.5.x-linux-aa
 After executing the above script, the original ~/.triton directory will be renamed, and a new ~/.triton directory will be created to store the pre-downloaded packages.
 Note that the script will prompt for manual confirmation during execution.
 
-**2.4 Build Commands**
+**2.3 Build Commands**
 
 ```shell
 cd ${YOUR_CODE_DIR}/FlagTree
