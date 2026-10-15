@@ -32,9 +32,12 @@ docker load -i flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64.20260
 ```shell
 ## cann 9.1.0
 
-# 910B Plan A: docker pull (15.2GB)
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend-910b-py311-cann9.1.0-ubuntu22.04-aarch64:202610-3.5-torch2.12.0-shmem-base
+# 910B Plan A: docker pull (15.2GB)
 docker pull ${IMAGE}
+# 910B Plan B: docker load (5.2GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend-910b-py311-cann9.1.0-ubuntu22.04-aarch64.202610-3.5-torch2.12.0-shmem-base.tar.gz
+docker load -i flagtree-ascend-910b-py311-cann9.1.0-ubuntu22.04-aarch64.202610-3.5-torch2.12.0-shmem-base.tar.gz
 ```
 
 ```shell
