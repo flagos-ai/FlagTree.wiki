@@ -55,6 +55,25 @@ RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simpl
 python3.12 -m pip install mlir $RES
 ```
 
+```shell
+mkdir -p ~/.flagtree/tileir; cd ~/.flagtree/tileir
+# cuda_tileiras
+# wget https://developer.download.nvidia.com/compute/cuda/redist/cuda_tileiras/linux-x86_64/cuda_tileiras-linux-x86_64-13.4.59-archive.tar.xz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/cuda_tileiras-linux-x86_64-13.4.59-archive.tar.xz
+mkdir cuda_tileiras && \
+    tar xvf cuda_tileiras-linux-x86_64-13.4.59-archive.tar.xz -C cuda_tileiras --strip-components=1
+# cuda_nvcc
+# https://developer.download.nvidia.com/compute/cuda/redist/cuda_nvcc/linux-x86_64/cuda_nvcc-linux-x86_64-13.4.59-archive.tar.xz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/cuda_nvcc-linux-x86_64-13.4.59-archive.tar.xz
+mkdir cuda_nvcc && \
+    tar xvf cuda_nvcc-linux-x86_64-13.4.59-archive.tar.xz -C cuda_nvcc --strip-components=1
+# libnvvm
+# https://developer.download.nvidia.com/compute/cuda/redist/libnvvm/linux-x86_64/libnvvm-linux-x86_64-13.4.59-archive.tar.xz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/libnvvm-linux-x86_64-13.4.59-archive.tar.xz
+mkdir libnvvm && \
+    tar xvf libnvvm-linux-x86_64-13.4.59-archive.tar.xz -C libnvvm --strip-components=1
+```
+
 To check out which commit of cuda-tile, please refer to https://github.com/flagos-ai/FlagTree/blob/main/python/setup_tools/utils/__init__.py
 
 ```shell
