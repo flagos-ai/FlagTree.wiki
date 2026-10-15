@@ -58,7 +58,7 @@ python3.12 -m pip install mlir $RES
 ```shell
 mkdir -p ~/.flagtree/tileir; cd ~/.flagtree/tileir
 # cuda_tileiras
-# wget https://developer.download.nvidia.com/compute/cuda/redist/cuda_tileiras/linux-x86_64/cuda_tileiras-linux-x86_64-13.4.59-archive.tar.xz
+# https://developer.download.nvidia.com/compute/cuda/redist/cuda_tileiras/linux-x86_64/cuda_tileiras-linux-x86_64-13.4.59-archive.tar.xz
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/cuda_tileiras-linux-x86_64-13.4.59-archive.tar.xz
 mkdir cuda_tileiras && \
     tar xvf cuda_tileiras-linux-x86_64-13.4.59-archive.tar.xz -C cuda_tileiras --strip-components=1
