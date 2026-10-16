@@ -10,34 +10,43 @@
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
 ```shell
-## cann 9.0.0
+# cann9.0.0, python3.11
 
-# 910B Plan A: docker pull (13.3GB)
+## 910B Plan A: docker pull (13.3GB)
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend3.5-910b-py311-cann9.0.0-ubuntu22.04-aarch64:202606-torch2.9.0-base
 docker pull ${IMAGE}
-# 910B Plan B: docker load (4.8GB)
+## 910B Plan B: docker load (4.8GB)
 IMAGE=flagtree-ascend3.5-910b-py311-cann9.0.0-ubuntu22.04-aarch64:202606-torch2.9.0-base
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend3.5-910b-py311-cann9.0.0-ubuntu22.04-aarch64.202606-torch2.9.0-base.tar.gz
 docker load -i flagtree-ascend3.5-910b-py311-cann9.0.0-ubuntu22.04-aarch64.202606-torch2.9.0-base.tar.gz
 
-# 910C Plan A: docker pull (19.2GB)
+## 910C Plan A: docker pull (19.2GB)
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64:202608-torch2.10.0-vllm0.20.2
 docker pull ${IMAGE}
-# 910C Plan B: docker load (6.6GB)
+## 910C Plan B: docker load (6.6GB)
 IMAGE=flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64:202608-torch2.10.0-vllm0.20.2
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64.202608-torch2.10.0-vllm0.20.2.tar.gz
 docker load -i flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64.202608-torch2.10.0-vllm0.20.2.tar.gz
 ```
 
 ```shell
-## cann 9.1.0
+# cann9.1.0, python3.11
 
+# 910B
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend-910b-py311-cann9.1.0-ubuntu22.04-aarch64:202610-3.5-torch2.12.0-shmem-base
 # 910B Plan A: docker pull (15.2GB)
 docker pull ${IMAGE}
 # 910B Plan B: docker load (5.2GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend-910b-py311-cann9.1.0-ubuntu22.04-aarch64.202610-3.5-torch2.12.0-shmem-base.tar.gz
 docker load -i flagtree-ascend-910b-py311-cann9.1.0-ubuntu22.04-aarch64.202610-3.5-torch2.12.0-shmem-base.tar.gz
+
+# 910C
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend-910c-py311-cann9.1.0-ubuntu22.04-aarch64:202610-3.5-torch2.12.0-shmem-base
+# 910C Plan A: docker pull (15.1GB)
+docker pull ${IMAGE}
+# 910C Plan B: docker load (5.2GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend-910c-py311-cann9.1.0-ubuntu22.04-aarch64.202610-3.5-torch2.12.0-shmem-base.tar.gz
+docker load -i flagtree-ascend-910c-py311-cann9.1.0-ubuntu22.04-aarch64.202610-3.5-torch2.12.0-shmem-base.tar.gz
 ```
 
 ```shell
