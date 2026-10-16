@@ -10,23 +10,29 @@
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
 ```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04:202607-base
-# Plan A: docker pull (19.2GB)
+# GCU300
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame-py312-gcu300-1.9.29-ubuntu24.04:202610-3.6-torch2.11.0-vllm0.24.0
+## GCU300 Plan A: docker pull (21.9GB)
 docker pull ${IMAGE}
-# Plan B: docker load (4.0GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04.202607-base.tar.gz
-docker load -i flagtree-enflame3.6-py312-torch2.10.0-ubuntu24.04.202607-base.tar.gz
+## GCU300 Plan B: docker load (4.1GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame-py312-gcu300-1.9.29-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
+docker load -i flagtree-enflame-py312-gcu300-1.9.29-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
 ```
 
 ```shell
-TopsRider=TopsRider_Triton_gcu-3.6.0-1.0.20260826.cc.1.10.25_deb_amd64.run    # gcu400
-TopsRider=TopsRider_Triton_gcu-3.6.0-1.0.20260826.cc.1.9.29_deb_amd64.run     # gcu300
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/${TopsRider}        # 2.0GB
+# GCU400
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame-py312-gcu400-1.10.25-ubuntu24.04:202610-3.6-torch2.11.0-vllm0.24.0
+## GCU400 Plan A: docker pull (23.4GB)
+docker pull ${IMAGE}
+## GCU400 Plan B: docker load (4.4GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame-py312-gcu400-1.10.25-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
+docker load -i flagtree-enflame-py312-gcu400-1.10.25-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
+```
 
+```shell
 # host
-sh ${TopsRider} --driver -y    # on the host: restart the container after installing driver
-cat /sys/module/enflame/version
 efsmi
+cat /sys/module/enflame/version  # GCU300: 1.9.29, GCU400: 1.10.25
 
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
@@ -37,8 +43,7 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 
 # container
-sh ${TopsRider} --container -y    # in the container
-dpkg -s triton-gcu
+dpkg -s triton-gcu  # GCU300: 1.9.29, GCU400: 1.10.25
 ```
 
 **1.2 Source-free Installation**
