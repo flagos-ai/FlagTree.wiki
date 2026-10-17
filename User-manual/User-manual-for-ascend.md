@@ -32,7 +32,7 @@ docker load -i flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64.20260
 ```
 
 ```shell
-# cann9.1.0, python3.11
+# cann9.1.0, python3.11, torch2.12.0
 
 ## 910B
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend-910b-py311-cann9.1.0-ubuntu22.04-aarch64:202610-3.5-torch2.12.0-shmem-base
