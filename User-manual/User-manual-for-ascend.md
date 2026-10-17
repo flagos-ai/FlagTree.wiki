@@ -57,9 +57,9 @@ docker run -dit -u 0 --user=root \
     --network=host --pid=host --ipc=host --privileged \
     -v /usr/local/Ascend/driver:/usr/local/Ascend/driver \
     -v /usr/local/Ascend/add-ons/:/usr/local/Ascend/add-ons/ \
+    -v /usr/local/dcmi:/usr/local/dcmi \
     -v /usr/local/sbin/:/usr/local/sbin/ \
     -v /etc/ascend_install.info:/etc/ascend_install.info \
-    -v /usr/local/dcmi:/usr/local/dcmi \
     --device=/dev/davinci0 --device=/dev/davinci1 \
     --device=/dev/davinci2 --device=/dev/davinci3 \
     --device=/dev/davinci4 --device=/dev/davinci5 \
