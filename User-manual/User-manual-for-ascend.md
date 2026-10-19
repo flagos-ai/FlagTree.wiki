@@ -148,7 +148,13 @@ Refer to [Tests of ascend3.5 backend](https://github.com/flagos-ai/FlagTree/blob
 **4.1 Use the image (910C)**
 
 ```shell
+### Plan A: docker pull (19.2GB)
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64:202608-torch2.10.0-vllm0.20.2
+docker pull ${IMAGE}
+### Plan B: docker load (6.6GB)
+IMAGE=flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64:202608-torch2.10.0-vllm0.20.2
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64.202608-torch2.10.0-vllm0.20.2.tar.gz
+docker load -i flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64.202608-torch2.10.0-vllm0.20.2.tar.gz
 ```
 
 **4.2 Install FlagOS**
