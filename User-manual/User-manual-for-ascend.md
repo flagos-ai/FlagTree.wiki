@@ -74,7 +74,7 @@ docker exec -it ${CONTAINER} /bin/bash
 # Note: First install PyTorch, then execute the following commands
 python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
 RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.11 -m pip install flagtree===0.7.0+ascend3.5 $RES
+python3.11 -m pip install flagtree===0.7.1a1+ascend3.5 $RES
 ```
 
 ## 2. Build from Source
@@ -85,6 +85,10 @@ If your network connection is available, you do not need to download the depende
 
 ```shell
 mkdir -p ~/.flagtree/ascend; cd ~/.flagtree/ascend
+# python3.12
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/llvm-7d5de303-ubuntu-aarch64-python312-compat_v0.7.0.tar.gz
+tar zxvf llvm-7d5de303-ubuntu-aarch64-python312-compat_v0.7.0.tar.gz
+# python3.11
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/llvm-7d5de303-ubuntu-aarch64-python311-compat_v0.6.0.tar.gz
 tar zxvf llvm-7d5de303-ubuntu-aarch64-python311-compat_v0.6.0.tar.gz
 ```
