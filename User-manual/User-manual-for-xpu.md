@@ -27,7 +27,7 @@ docker run -dit \
     --net=host --privileged \
     --ulimit stack=67108864 --ulimit memlock=-1 \
     --ulimit nofile=120000 --shm-size=256g \
-    --group-add video --cap-add=SYS_PTRACE --cap-add=SYS_ADMIN \
+    --cap-add=SYS_PTRACE --cap-add=SYS_ADMIN \
     --security-opt seccomp=unconfined \
     --device=/dev/xpu0:/dev/xpu0 --device=/dev/xpu1:/dev/xpu1 \
     --device=/dev/xpu2:/dev/xpu2 --device=/dev/xpu3:/dev/xpu3 \
