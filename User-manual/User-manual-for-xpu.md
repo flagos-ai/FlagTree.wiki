@@ -10,12 +10,12 @@
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
 ```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04:202608-base
-# Plan A: docker pull (59.9GB)
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04:202610-vllm0.24.0-plugin-cx-gems
+# Plan A: docker pull (30.6GB)
 docker pull ${IMAGE}
-# Plan B: docker load (32GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202608-base.tar.gz
-docker load -i flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202608-base.tar.gz
+# Plan B: docker load (14GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202610-vllm0.24.0-plugin-cx-gems.tar.gz
+docker load -i flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202610-vllm0.24.0-plugin-cx-gems.tar.gz
 ```
 
 ```shell
@@ -130,6 +130,56 @@ python3 -m pip show flagtree
 Before testing, you need to execute `export XPU_EVENT_KL3_ENABLE=1`
 
 Refer to [Tests of xpu3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/xpu3.6-build-and-test.yml)
+
+## 4. Run Qwen vLLM benchmark
+
+**4.1 Install FlagOS**
+
+Install flagtree as described above.
+
+Install flag_gems and vllm-plugin-fl as follows.
+
+```shell
+git clone https://github.com/flagos-ai/FlagGems.git
+cd FlagGems; git checkout v5.4.0-rc2.post1
+python3 -m pip install --no-build-isolation .
+```
+
+```shell
+git clone https://github.com/flagos-ai/vllm-plugin-FL.git
+cd vllm-plugin-FL; git checkout e15ddd4
+python3 -m pip install --no-build-isolation .
+```
+
+**4.2 Download the model**
+
+```shell
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B \
+    --local_dir ${MODEL_DIR}/Qwen3.6-27B
+python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
+    --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B
+```
+
+**4.3 Run the benchmark**
+
+```shell
+# ~/env.sh
+export CUDA_VISIBLE_DEVICES=0,1,2,3  # P800 * 4 for Qwen3.6-27B
+export VLLM_QWEN3_PORT=7000
+```
+
+```shell
+export BENCH_SCRIPT_DIR="${GIT_DIR}/FlagTree/.github/workflows/benchmark/xpu/xpu3.6-qwen3.6"
+cd ${MODEL_DIR}
+vim ${BENCH_SCRIPT_DIR}/start.sh  # Edit vllm serve Qwen3.6-27B or Qwen3.6-35B-A3B
+bash ${BENCH_SCRIPT_DIR}/start.sh
+bash ${BENCH_SCRIPT_DIR}/test.sh
+vim ${BENCH_SCRIPT_DIR}/all_perf.py  # Edit TOKENIZER_PATH
+bash ${BENCH_SCRIPT_DIR}/perf.sh
+bash ${BENCH_SCRIPT_DIR}/stop.sh
+```
+
+Refer to [Qwen Benchmark of xpu3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/xpu3.6-qwen-benchmark.yml)
 
 ---
 
