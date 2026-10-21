@@ -68,7 +68,47 @@ docker run -dit -u 0 --user=root \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**1.2 Source-free Installation**
+**1.2 CANN Installation**
+
+CANN is already installed in the image.
+If you want to install CANN manually, you can register an account at https://www.hiascend.com/developer/download/community/result?module=cann and download the corresponding `cann-toolkit` and `cann-ops` for your platform.
+
+```shell
+## cann-toolkit for 910B|910C
+chmod +x Ascend-cann-toolkit_9.1.0_linux-aarch64.run
+./Ascend-cann-toolkit_9.1.0_linux-aarch64.run --install
+## cann-ops for 910B (A2)
+chmod +x Ascend-cann-910b-ops_9.1.0_linux-aarch64.run
+./Ascend-cann-910b-ops_9.1.0_linux-aarch64.run --install
+## cann-ops for 910C (A3)
+chmod +x Ascend-cann-A3-ops_9.1.0_linux-aarch64.run
+./Ascend-cann-A3-ops_9.1.0_linux-aarch64.run --install
+```
+
+```shell
+## cann-toolkit 910B|910C
+chmod +x Ascend-cann-toolkit_9.0.0_linux-aarch64.run
+./Ascend-cann-toolkit_9.0.0_linux-aarch64.run --install
+## cann-ops for 910B (A2)
+chmod +x Ascend-cann-910b-ops_9.0.0_linux-aarch64.run
+./Ascend-cann-910b-ops_9.0.0_linux-aarch64.run --install
+## cann-ops for 910C (A3)
+chmod +x Ascend-cann-A3-ops_9.0.0_linux-aarch64.run
+./Ascend-cann-A3-ops_9.0.0_linux-aarch64.run --install
+```
+
+CANN SHMEM is already installed in the image.
+If you want to install CANN SHMEM manually, you can execute the following command.
+
+```shell
+python3 -m pip install cann-shmem==1.6.0 -i https://ascend.devcloud.huaweicloud.com/cann/pypi/simple/
+cd /usr/local/Ascend
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/cann-9.1.0-shmem.tar.gz
+tar zxvf cann-9.1.0-shmem.tar.gz
+export PATH=/usr/local/Ascend/cann-9.1.0-shmem/bin:${PATH}
+```
+
+**1.3 Source-free Installation**
 
 ```shell
 # Note: First install PyTorch, then execute the following commands
