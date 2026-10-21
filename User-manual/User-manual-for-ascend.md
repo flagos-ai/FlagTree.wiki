@@ -89,7 +89,7 @@ CANN SHMEM is already installed in the image.
 If you want to install CANN SHMEM manually, you can execute the following command.
 
 ```shell
-python3 -m pip install cann-shmem==1.6.0 -i https://ascend.devcloud.huaweicloud.com/cann/pypi/simple/
+python3 -m pip install -r python/requirements-ascend.txt
 cd /usr/local/Ascend
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/cann-9.1.0-shmem.tar.gz
 tar zxvf cann-9.1.0-shmem.tar.gz
