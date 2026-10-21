@@ -85,18 +85,6 @@ chmod +x Ascend-cann-A3-ops_9.1.0_linux-aarch64.run
 ./Ascend-cann-A3-ops_9.1.0_linux-aarch64.run --install
 ```
 
-```shell
-## cann-toolkit 910B|910C
-chmod +x Ascend-cann-toolkit_9.0.0_linux-aarch64.run
-./Ascend-cann-toolkit_9.0.0_linux-aarch64.run --install
-## cann-ops for 910B (A2)
-chmod +x Ascend-cann-910b-ops_9.0.0_linux-aarch64.run
-./Ascend-cann-910b-ops_9.0.0_linux-aarch64.run --install
-## cann-ops for 910C (A3)
-chmod +x Ascend-cann-A3-ops_9.0.0_linux-aarch64.run
-./Ascend-cann-A3-ops_9.0.0_linux-aarch64.run --install
-```
-
 CANN SHMEM is already installed in the image.
 If you want to install CANN SHMEM manually, you can execute the following command.
 
