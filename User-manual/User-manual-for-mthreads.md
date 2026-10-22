@@ -49,10 +49,10 @@ If your network connection is available, you do not need to download the depende
 
 ```shell
 mkdir -p ~/.flagtree/mthreads; cd ~/.flagtree/mthreads
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/mthreads-llvm22-x64_v0.6.1.tar.gz
-tar zxvf mthreads-llvm22-x64_v0.6.1.tar.gz
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/mthreads_local_binary_v0.7.0.tar.gz
-tar zxvf mthreads_local_binary_v0.7.0.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/mthreads-llvm22-x64_v0.7.1.tar.gz
+tar zxvf mthreads-llvm22-x64_v0.7.1.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/mthreads_local_binary_v0.7.1.tar.gz
+tar zxvf mthreads_local_binary_v0.7.1.tar.gz
 ```
 
 **2.2 Manually download the Triton dependencies**
