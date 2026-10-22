@@ -21,7 +21,7 @@ docker load -i flagtree-mthreads-py310-torch2.7.1-musa4.3.5-mcc5.1.0-ubuntu22.04
 ```shell
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
-    --network=host --pid=host --privileged \
+    --network=host --privileged \
     --cap-add=SYS_PTRACE \
     --shm-size 16gb \
     --security-opt seccomp=unconfined \
