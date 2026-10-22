@@ -23,8 +23,7 @@ docker load -i flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04
 ```shell
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
-    --net=host --pid=host --privileged \
-    --cap-add=ALL \
+    --net=host --privileged \
     --security-opt seccomp=unconfined \
     -v /usr/local/corex-4.5.0/bin/ixsmi:/usr/local/corex-4.5.0/bin/ixsmi \
     -v /lib/modules:/lib/modules -v /dev:/dev  \
