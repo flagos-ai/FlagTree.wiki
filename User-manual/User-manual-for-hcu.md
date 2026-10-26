@@ -25,6 +25,7 @@ docker run -dit \
     --group-add video --cap-add=SYS_PTRACE \
     --security-opt seccomp=unconfined \
     --device=/dev/kfd --device=/dev/mkfd --device=/dev/dri \
+    -v /opt/hyhal/lib/cmake/rocm_smi:/opt/hyhal/lib/cmake/rocm_smi \
     -v /opt/hyhal:/opt/hyhal \
     -v /etc/localtime:/etc/localtime:ro \
     -v /data:/data -v /home:/home \
