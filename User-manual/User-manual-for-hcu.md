@@ -10,12 +10,12 @@
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
 ```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04:202608-3.6-vllm0.24.0
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04:202610-3.6-vllm0.24.0
 # Plan A: docker pull (30.6GB)
 docker pull ${IMAGE}
 # Plan B: docker load (8.1GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202608-3.6-vllm0.24.0.tar.gz
-docker load -i flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202608-3.6-vllm0.24.0.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202610-3.6-vllm0.24.0.tar.gz
+docker load -i flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202610-3.6-vllm0.24.0.tar.gz
 ```
 
 ```shell
