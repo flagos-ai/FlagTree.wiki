@@ -210,7 +210,7 @@ Install flag_gems and vllm-plugin-fl as follows.
 
 ```shell
 git clone https://github.com/flagos-ai/FlagGems.git
-cd FlagGems; git checkout v5.3.5
+cd FlagGems; git checkout v5.4.0
 python3 -m pip install --no-build-isolation .
 ```
 
@@ -218,6 +218,11 @@ python3 -m pip install --no-build-isolation .
 git clone https://github.com/flagos-ai/vllm-plugin-FL.git
 cd vllm-plugin-FL; git checkout v0.3.0-rc0
 python3 -m pip install --no-build-isolation .
+```
+
+```shell
+python3 -m pip install 'flagcx==0.14.0rc2.post2+cuda13.3' \
+    --index-url https://resource.flagos.net/repository/flagos-pypi-nvidia/simple
 ```
 
 **4.3 Download the model**
@@ -233,7 +238,7 @@ python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
 
 ```shell
 # ~/env.sh
-export CUDA_VISIBLE_DEVICES=0,1  # H100 * 2 for Qwen3.6-27B
+export CUDA_VISIBLE_DEVICES=0,1  # H100 * 2 or H20(144GB) * 1 for Qwen3.6-27B
 export VLLM_QWEN3_PORT=7000
 ```
 
