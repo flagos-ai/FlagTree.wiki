@@ -206,7 +206,7 @@ docker exec -it ${CONTAINER} /bin/bash
 
 Install flagtree as described above.
 
-Install flag_gems and vllm-plugin-fl as follows.
+Install flag_gems, vllm-plugin-fl and flagcx as follows.
 
 ```shell
 git clone https://github.com/flagos-ai/FlagGems.git
