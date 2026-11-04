@@ -49,8 +49,10 @@ If your network connection is available, you do not need to download the depende
 
 ```shell
 mkdir -p ~/.flagtree/hcu; cd ~/.flagtree/hcu
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/hcu-llvm22-b0ca808-glibc2.35-glibcxx3.4.30-ubuntu-x86_64_v0.5.0.tar.gz
-tar zxvf hcu-llvm22-b0ca808-glibc2.35-glibcxx3.4.30-ubuntu-x86_64_v0.5.0.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/libdushmem_device_gfx936_bc.tar.gz
+tar zxvf libdushmem_device_gfx936_bc.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/hcu-llvm22-188a510-glibc2.35-glibcxx3.4.30-ubuntu-x86_64.tar.gz
+tar zxvf hcu-llvm22-188a510-glibc2.35-glibcxx3.4.30-ubuntu-x86_64.tar.gz
 ```
 
 **2.2 Manually download the Triton dependencies**
