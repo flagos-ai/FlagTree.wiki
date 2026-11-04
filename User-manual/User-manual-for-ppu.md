@@ -26,6 +26,7 @@ for i in {0..15}; do
 done
 docker run -dit \
     --network=host \
+    --shm-size 512g
     --device=/dev/alixpu \
     --device=/dev/alixpu_ctl \
     "${devices[@]}" \
