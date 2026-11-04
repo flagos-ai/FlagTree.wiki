@@ -86,7 +86,7 @@ wget https://klx-sdk-release-public.su.bcebos.com/v1/triton/XTDK/20260403/xtdk-l
 mkdir xtdk-llvm19-printf && \
     tar zxvf xtdk-llvm19-printf-ubuntu2004_x86_64.tar.gz -C xtdk-llvm19-printf --strip-components=1
 # xtdk-llvm19
-wget https://klx-sdk-release-public.su.bcebos.com/xtdk_llvm19/trust/latest/xtdk-llvm19-ubuntu2004_x86_64.tar.gz
+wget https://klx-sdk-release-public.su.bcebos.com/xtdk_llvm19/trust/20261013/xtdk-llvm19-ubuntu2004_x86_64.tar.gz
 mkdir xtdk-llvm19 && \
     tar zxvf xtdk-llvm19-ubuntu2004_x86_64.tar.gz -C xtdk-llvm19 --strip-components=1
 # llvm_trust
