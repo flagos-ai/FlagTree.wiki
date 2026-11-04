@@ -13,7 +13,7 @@ Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to do
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04:202611-3.6-vllm0.24.0
 # Plan A: docker pull (32.6GB)
 docker pull ${IMAGE}
-# Plan B: docker load (8.1GB)
+# Plan B: docker load (8.6GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202611-3.6-vllm0.24.0.tar.gz
 docker load -i flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202611-3.6-vllm0.24.0.tar.gz
 ```
