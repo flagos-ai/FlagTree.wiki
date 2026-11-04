@@ -1,21 +1,21 @@
 # 💫 HYGON（海光信息）[hcu](https://github.com/flagos-ai/FlagTree/tree/main/third_party/hcu/)3.6
 
 - Based on Triton 3.6, x64
-- Available for K100/BW1000
+- Available for K100, BW1000, BW1100
 
 ## 1. Quick start
 
-**1.1 Use the image (BW1000)**
+**1.1 Use the image (BW1000|BW1100)**
 
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
 ```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04:202610-3.6-vllm0.24.0
-# Plan A: docker pull (30.6GB)
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04:202611-3.6-vllm0.24.0
+# Plan A: docker pull (32.6GB)
 docker pull ${IMAGE}
 # Plan B: docker load (8.1GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202610-3.6-vllm0.24.0.tar.gz
-docker load -i flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202610-3.6-vllm0.24.0.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202611-3.6-vllm0.24.0.tar.gz
+docker load -i flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202611-3.6-vllm0.24.0.tar.gz
 ```
 
 ```shell
