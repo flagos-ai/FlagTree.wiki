@@ -21,7 +21,7 @@ docker load -i flagtree-hcu-py310-torch2.10.0-dtk26.04-ubuntu22.04.202611-3.6-vl
 ```shell
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
-    --network=host --ipc=host --privileged=true \
+    --network=host --ipc=host --privileged=true --shm-size=32g \
     --group-add video --cap-add=SYS_PTRACE \
     --security-opt seccomp=unconfined \
     --device=/dev/kfd --device=/dev/mkfd --device=/dev/dri \
