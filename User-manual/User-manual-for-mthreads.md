@@ -110,7 +110,7 @@ python3 -m pip install --no-build-isolation .
 
 ```shell
 git clone https://github.com/flagos-ai/vllm-plugin-FL.git
-cd vllm-plugin-FL
+cd vllm-plugin-FL; git checkout 9dded2482
 python3 -m pip install --no-build-isolation .
 ```
 
