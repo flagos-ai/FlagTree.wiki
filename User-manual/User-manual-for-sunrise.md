@@ -30,10 +30,11 @@ If your network connection is available, you do not need to download the depende
 
 ```shell
 mkdir -p ~/.flagtree/sunrise; cd ~/.flagtree/sunrise
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/llvm-ff67ef55-triton-v3.6.x.tar.gz
-tar zxvf llvm-ff67ef55-triton-v3.6.x.tar.gz
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/sunriseTritonPlugin_v0.7.0.1.tar.gz
 tar zxvf sunriseTritonPlugin_v0.7.0.1.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/llvm-ff67ef55-triton-v3.6.x.tar.gz
+mkdir sunrise_llvm-ff67ef55-triton-v3.6.x && \
+    tar zxvf llvm-ff67ef55-triton-v3.6.x.tar.gz -C sunrise_llvm-ff67ef55-triton-v3.6.x --strip-components=1
 ```
 
 **2.2 Manually download the Triton dependencies**
