@@ -50,7 +50,7 @@ python3 -m pip show pybind11  # Should be 3.0.1
 # Note: First install PyTorch, then execute the following commands
 python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
 RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.10 -m pip install flagtree===0.7.1a1+xpu3.6 $RES
+python3.10 -m pip install flagtree===0.7.1+xpu3.6 $RES
 ```
 
 ## 2. Build from Source
@@ -69,14 +69,17 @@ mkdir llvm-pub22 && \
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-device-libs-ubuntu-x64_v0.3.6.1.1.tar.gz
 tar zxvf xpu-device-libs-ubuntu-x64_v0.3.6.1.1.tar.gz
 # xpu-python-impl-so
-wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-python-impl-so_v0.3.6.9.0.tar.gz
-tar zxvf xpu-python-impl-so_v0.3.6.9.0.tar.gz
+wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-python-impl-so_v0.3.6.9.2.tar.gz
+mkdir xpu-python-impl-so_v0.3.6.9.2 && \
+    tar zxvf xpu-python-impl-so_v0.3.6.9.2.tar.gz -C xpu-python-impl-so_v0.3.6.9.2 --strip-components=1
+tar zxvf 
 # xpu-runtime-so
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-runtime-so_v0.3.6.2.0.tar.gz
 tar zxvf xpu-runtime-so_v0.3.6.2.0.tar.gz
 # xpu-sdnn-objects
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-sdnn-objects_v0.3.6.9.1.tar.gz
-tar zxvf xpu-sdnn-objects_v0.3.6.9.1.tar.gz
+mkdir xpu-sdnn-objects_v0.3.6.9.1 && \
+    tar zxvf xpu-sdnn-objects_v0.3.6.9.1.tar.gz -C xpu-sdnn-objects_v0.3.6.9.1 --strip-components=1
 # xre-Linux-x86_64
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/xre-Linux-x86_64_v0.3.0.tar.gz
 tar zxvf xre-Linux-x86_64_v0.3.0.tar.gz
@@ -87,8 +90,8 @@ mkdir xtdk-llvm19-printf && \
     tar zxvf xtdk-llvm19-printf-ubuntu2004_x86_64.tar.gz -C xtdk-llvm19-printf --strip-components=1
 # xtdk-llvm19
 wget https://klx-sdk-release-public.su.bcebos.com/xtdk_llvm19/trust/20261013/xtdk-llvm19-ubuntu2004_x86_64.tar.gz
-mkdir xtdk-llvm19 && \
-    tar zxvf xtdk-llvm19-ubuntu2004_x86_64.tar.gz -C xtdk-llvm19 --strip-components=1
+mkdir xtdk-llvm19_20261013 && \
+    tar zxvf xtdk-llvm19-ubuntu2004_x86_64.tar.gz -C xtdk-llvm19_20261013 --strip-components=1
 # llvm_trust
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/llvm22/20260615/xtdk-llvm22-ubuntu2004_x86_64.tar.gz
 mkdir llvm_trust && \
