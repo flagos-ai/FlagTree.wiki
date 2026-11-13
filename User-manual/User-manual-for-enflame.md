@@ -88,7 +88,7 @@ Note that the script will prompt for manual confirmation during execution.
 cd ${YOUR_CODE_DIR}/FlagTree
 git checkout main
 export FLAGTREE_BACKEND=enflame
-MAX_JOBS=8 python3 -m pip install . --no-build-isolation -v --break-system-packages
+MAX_JOBS=32 python3 -m pip install . --no-build-isolation -v --break-system-packages
 ```
 
 ## 3. Testing and validation
