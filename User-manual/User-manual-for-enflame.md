@@ -36,7 +36,7 @@ cat /sys/module/enflame/version  # GCU300: 1.9.29, GCU400: 1.10.25
 
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
-    --privileged \
+    --privileged --shm-size 32gb \
     -v /etc/localtime:/etc/localtime:ro \
     -v /home:/home -v /data:/data \
     -w /root --name ${CONTAINER} ${IMAGE} bash
