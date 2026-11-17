@@ -32,7 +32,7 @@ docker load -i flagtree-enflame-py312-gcu400-1.10.25-ubuntu24.04.202610-3.6-torc
 ```shell
 # host
 efsmi
-cat /sys/module/enflame/version  # GCU300: 1.9.29, GCU400: 1.10.25
+cat /sys/module/enflame/version  # GCU300: 1.9.29, GCU400: 4.1.6
 
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
@@ -43,7 +43,7 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 
 # container
-dpkg -s triton-gcu  # GCU300: 1.9.29, GCU400: 1.10.25
+dpkg -s triton-gcu  # GCU300: 1.0.20261116.cc.1.9.29, GCU400: 1.0.20261116.cc.4.1.6
 ```
 
 **1.2 Source-free Installation**
