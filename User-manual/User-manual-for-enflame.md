@@ -103,7 +103,7 @@ Refer to [Tests of enflame3.6 backend](https://github.com/flagos-ai/FlagTree/tre
 
 ## 4. Run Qwen vLLM benchmark
 
-**4.0 Use the image
+**4.0 Use the image**
 
 ```shell
 # GCU300
