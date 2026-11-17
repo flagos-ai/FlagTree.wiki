@@ -11,22 +11,22 @@ Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to do
 
 ```shell
 # GCU300
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame-py312-gcu300-1.9.29-ubuntu24.04:202610-3.6-torch2.11.0-vllm0.24.0
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame-py312-torch2.11.0-gcu300-1.9.29-ubuntu24.04:202611-3.6-vllm0.24.0
 ## GCU300 Plan A: docker pull (21.9GB)
 docker pull ${IMAGE}
 ## GCU300 Plan B: docker load (4.1GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame-py312-gcu300-1.9.29-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
-docker load -i flagtree-enflame-py312-gcu300-1.9.29-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame-py312-torch2.11.0-gcu300-1.9.29-ubuntu24.04.202611-3.6-vllm0.24.0.tar.gz
+docker load -i flagtree-enflame-py312-torch2.11.0-gcu300-1.9.29-ubuntu24.04.202611-3.6-vllm0.24.0.tar.gz
 ```
 
 ```shell
 # GCU400
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame-py312-gcu400-1.10.25-ubuntu24.04:202610-3.6-torch2.11.0-vllm0.24.0
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame-py312-torch2.11.0-gcu400-4.1.6-ubuntu24.04:202611-3.6-vllm0.24.0
 ## GCU400 Plan A: docker pull (23.4GB)
 docker pull ${IMAGE}
 ## GCU400 Plan B: docker load (4.4GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame-py312-gcu400-1.10.25-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
-docker load -i flagtree-enflame-py312-gcu400-1.10.25-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame-py312-torch2.11.0-gcu400-4.1.6-ubuntu24.04.202611-3.6-vllm0.24.0.tar.gz
+docker load -i flagtree-enflame-py312-torch2.11.0-gcu400-4.1.6-ubuntu24.04.202611-3.6-vllm0.24.0.tar.gz
 ```
 
 ```shell
@@ -102,28 +102,6 @@ python3 -m pip show flagtree
 Refer to [Tests of enflame3.6 backend](https://github.com/flagos-ai/FlagTree/tree/main/.github/workflows/enflame3.6-gcu400-build-and-test.yml)
 
 ## 4. Run Qwen vLLM benchmark
-
-**4.0 Use the image**
-
-```shell
-# GCU300
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame-py312-gcu300-1.9.29-ubuntu24.04:202610-3.6-torch2.11.0-vllm0.24.0
-## GCU300 Plan A: docker pull (21.9GB)
-docker pull ${IMAGE}
-## GCU300 Plan B: docker load (4.1GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame-py312-gcu300-1.9.29-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
-docker load -i flagtree-enflame-py312-gcu300-1.9.29-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
-```
-
-```shell
-# GCU400
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame-py312-gcu400-1.10.25-ubuntu24.04:202610-3.6-torch2.11.0-vllm0.24.0
-## GCU400 Plan A: docker pull (23.4GB)
-docker pull ${IMAGE}
-## GCU400 Plan B: docker load (4.4GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame-py312-gcu400-1.10.25-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
-docker load -i flagtree-enflame-py312-gcu400-1.10.25-ubuntu24.04.202610-3.6-torch2.11.0-vllm0.24.0.tar.gz
-```
 
 **4.1 Install FlagOS**
 
