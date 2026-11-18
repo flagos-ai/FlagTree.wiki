@@ -12,9 +12,9 @@ Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to do
 ```shell
 # GCU300
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame-py312-torch2.11.0-gcu300-1.9.29-ubuntu24.04:202611-3.6-vllm0.24.0
-## GCU300 Plan A: docker pull (21.9GB)
+## GCU300 Plan A: docker pull (14.5GB)
 docker pull ${IMAGE}
-## GCU300 Plan B: docker load (4.1GB)
+## GCU300 Plan B: docker load (3.3GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame-py312-torch2.11.0-gcu300-1.9.29-ubuntu24.04.202611-3.6-vllm0.24.0.tar.gz
 docker load -i flagtree-enflame-py312-torch2.11.0-gcu300-1.9.29-ubuntu24.04.202611-3.6-vllm0.24.0.tar.gz
 ```
@@ -22,9 +22,9 @@ docker load -i flagtree-enflame-py312-torch2.11.0-gcu300-1.9.29-ubuntu24.04.2026
 ```shell
 # GCU400
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-enflame-py312-torch2.11.0-gcu400-4.1.6-ubuntu24.04:202611-3.6-vllm0.24.0
-## GCU400 Plan A: docker pull (23.4GB)
+## GCU400 Plan A: docker pull (24.1GB)
 docker pull ${IMAGE}
-## GCU400 Plan B: docker load (4.4GB)
+## GCU400 Plan B: docker load (4.6GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-enflame-py312-torch2.11.0-gcu400-4.1.6-ubuntu24.04.202611-3.6-vllm0.24.0.tar.gz
 docker load -i flagtree-enflame-py312-torch2.11.0-gcu400-4.1.6-ubuntu24.04.202611-3.6-vllm0.24.0.tar.gz
 ```
