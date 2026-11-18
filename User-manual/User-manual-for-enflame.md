@@ -31,6 +31,10 @@ docker load -i flagtree-enflame-py312-torch2.11.0-gcu400-4.1.6-ubuntu24.04.20261
 
 ```shell
 # host
+TopsRider=TopsRider_Triton_gcu-1.0.20261116.cc.1.9.29_deb_amd64.run  # GCU300
+TopsRider=TopsRider_Triton_gcu-1.0.20261116.cc.4.1.6_deb_amd64.run   # GCU400
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/${TopsRider}
+sh ${TopsRider} --driver -y  # on the host: restart the container after updating driver
 efsmi
 cat /sys/module/enflame/version  # GCU300: 1.9.29, GCU400: 4.1.6
 
