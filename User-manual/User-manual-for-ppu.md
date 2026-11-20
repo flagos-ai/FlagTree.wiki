@@ -29,7 +29,6 @@ docker run -dit \
     --device=/dev/alixpu \
     --device=/dev/alixpu_ctl \
     "${devices[@]}" \
-    -v /dev:/dev \
     -v /etc/localtime:/etc/localtime:ro \
     -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
