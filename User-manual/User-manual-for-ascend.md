@@ -51,7 +51,7 @@ docker load -i flagtree-ascend-910c-py311-cann9.1.0-ubuntu22.04-aarch64.202610-3
 
 ```shell
 CONTAINER=flagtree-dev-xxx
-docker run -dit -u 0 --user=root \
+docker run -dit -u 0 --user=root --shm-size 32g \
     --network=host --ipc=host --privileged \
     -v /usr/local/Ascend/driver:/usr/local/Ascend/driver \
     -v /usr/local/dcmi:/usr/local/dcmi \
