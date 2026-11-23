@@ -102,8 +102,8 @@ export PATH=/usr/local/Ascend/cann-9.1.0-shmem/bin:${PATH}
 # Note: First install PyTorch, then execute the following commands
 python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
 RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.12 -m pip install flagtree===0.7.1+ascend3.5 $RES
-python3.11 -m pip install flagtree===0.7.1+ascend3.5 $RES
+python3.12 -m pip install flagtree===0.7.2a1+ascend3.5 $RES
+python3.11 -m pip install flagtree===0.7.2a1+ascend3.5 $RES
 ```
 
 ## 2. Build from Source
