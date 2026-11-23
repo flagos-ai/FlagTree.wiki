@@ -85,7 +85,7 @@ chmod +x Ascend-cann-A3-ops_9.1.0_linux-aarch64.run
 ./Ascend-cann-A3-ops_9.1.0_linux-aarch64.run --install
 ```
 
-CANN SHMEM is already installed in the image.
+CANN SHMEM is already installed in the image for TLE-DSA Communication.
 If you want to install CANN SHMEM manually, you can execute the following command.
 
 ```shell
