@@ -94,10 +94,21 @@ Refer to [Tests of ppu3.6 backend](https://github.com/flagos-ai/FlagTree/tree/ma
 **4.0 Use the image**
 
 ```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202607-3.6-vllm0.24.0
-# Plan A: docker pull (42.8GB)
+# vllm0.32.0
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202611-3.6-vllm0.32.0
+## Plan A: docker pull (40GB)
 docker pull ${IMAGE}
-# Plan B: docker load (18GB)
+## Plan B: docker load (18GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202611-3.6-vllm0.32.0.tar.gz
+docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202611-3.6-vllm0.32.0.tar.gz
+```
+
+```shell
+# vllm0.24.0
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202607-3.6-vllm0.24.0
+## Plan A: docker pull (42.8GB)
+docker pull ${IMAGE}
+## Plan B: docker load (18GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-3.6-vllm0.24.0.tar.gz
 docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-3.6-vllm0.24.0.tar.gz
 ```
@@ -110,13 +121,24 @@ Install flag_gems and vllm-plugin-fl as follows.
 
 ```shell
 git clone https://github.com/flagos-ai/FlagGems.git
-cd FlagGems; git checkout v5.3.4
+cd FlagGems
+git checkout v5.4.0  # For vllm0.32.0
+git checkout v5.3.4  # For vllm0.24.0
+python3 -m pip install --no-build-isolation .
+```
+
+```shell
+git clone https://github.com/flagos-ai/FlagGems-vllm.git
+cd FlagGems-vllm
+git checkout af184e5  # For vllm0.32.0
 python3 -m pip install --no-build-isolation .
 ```
 
 ```shell
 git clone https://github.com/flagos-ai/vllm-plugin-FL.git
-cd vllm-plugin-FL; git checkout v0.3.0-rc2.post1
+cd vllm-plugin-FL
+git checkout 814b6d3  # For vllm0.32.0
+git checkout v0.3.0-rc2.post1  # For vllm0.24.0
 python3 -m pip install --no-build-isolation .
 ```
 
