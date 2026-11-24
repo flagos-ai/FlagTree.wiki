@@ -36,7 +36,7 @@ TopsRider=TopsRider_Triton_gcu-1.0.20261116.cc.4.1.6_deb_amd64.run   # GCU400
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/${TopsRider}
 sh ${TopsRider} --driver -y  # on the host: restart the container after updating driver
 efsmi  # Driver Ver: 1.9.29 (GCU300), 4.1.6 (GCU400)
-cat /sys/module/enflame/version  # GCU300: 1.9.29, GCU400: 4.1.6
+cat /sys/module/enflame/version  # 1.9.29 (GCU300), 4.1.6 (GCU400)
 
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
@@ -47,7 +47,7 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 
 # container
-dpkg -s triton-gcu  # GCU300: 1.0.20261116.cc.1.9.29, GCU400: 1.0.20261116.cc.4.1.6
+dpkg -s triton-gcu  # 1.0.20261116.cc.1.9.29 (GCU300), 1.0.20261116.cc.4.1.6 (GCU400)
 export TOPS_VISIBLE_DIVECES=0  # Select chip
 ```
 
