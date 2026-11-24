@@ -19,6 +19,9 @@ docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202608-
 ```
 
 ```shell
+# host
+ppu-smi  # Driver Version: 1.3.2-d7f5a2
+
 CONTAINER=flagtree-dev-xxx
 devices=()
 for i in {0..15}; do
@@ -33,6 +36,11 @@ docker run -dit \
     -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
+
+# container
+cat /usr/local/PPU_SDK/release.yaml  # version: 2.1.0-a5f865
+ppu-smi  # HGGC Version: 13.0
+export CUDA_VISIBLE_DEVICES=0  # Select chip
 ```
 
 **1.2 Source-free Installation**
