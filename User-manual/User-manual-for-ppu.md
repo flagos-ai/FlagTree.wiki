@@ -26,8 +26,7 @@ CONTAINER=flagtree-dev-xxx
 devices=(); for i in {0..15}; do devices+=(--device=/dev/alixpu_ppu$i); done
 docker run -dit \
     --network=host --shm-size 32g \
-    --device=/dev/alixpu \
-    --device=/dev/alixpu_ctl \
+    --device=/dev/alixpu --device=/dev/alixpu_ctl \
     "${devices[@]}" \
     -v /etc/localtime:/etc/localtime:ro \
     -v /home:/home \
