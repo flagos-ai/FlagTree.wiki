@@ -48,6 +48,7 @@ docker exec -it ${CONTAINER} /bin/bash
 
 # container
 dpkg -s triton-gcu  # GCU300: 1.0.20261116.cc.1.9.29, GCU400: 1.0.20261116.cc.4.1.6
+export TOPS_VISIBLE_DIVECES=0  # Select chip
 ```
 
 **1.2 Source-free Installation**
