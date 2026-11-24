@@ -23,10 +23,7 @@ docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202608-
 ppu-smi  # Driver Version: 1.3.2-d7f5a2
 
 CONTAINER=flagtree-dev-xxx
-devices=()
-for i in {0..15}; do
-  devices+=(--device=/dev/alixpu_ppu$i)
-done
+devices=(); for i in {0..15}; do devices+=(--device=/dev/alixpu_ppu$i); done
 docker run -dit \
     --network=host --shm-size 32g \
     --device=/dev/alixpu \
