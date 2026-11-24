@@ -117,7 +117,7 @@ docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-
 
 Install flagtree as described above.
 
-Install flag_gems and vllm-plugin-fl as follows.
+Install flag_gems, flaggems_vllm and vllm-plugin-fl as follows.
 
 ```shell
 git clone https://github.com/flagos-ai/FlagGems.git
