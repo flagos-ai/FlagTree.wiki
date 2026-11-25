@@ -98,6 +98,28 @@ Refer to [Tests of iluvatar3.6 backend](https://github.com/flagos-ai/FlagTree/tr
 
 ## 4. Run Qwen vLLM benchmark
 
+**4.0 Use the image**
+
+```shell
+# vllm0.32.0
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04:202611-3.6-vllm0.32.0
+## Plan A: docker pull (57GB)
+docker pull ${IMAGE}
+## Plan B: docker load (20GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202611-3.6-vllm0.32.0.tar.gz
+docker load -i flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202611-3.6-vllm0.32.0.tar.gz
+```
+
+```shell
+# vllm0.24.0
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04:202609-3.6-vllm0.24.0
+## Plan A: docker pull (55.3GB)
+docker pull ${IMAGE}
+## Plan B: docker load (20GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
+docker load -i flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
+```
+
 **4.1 Install FlagOS**
 
 Install flagtree as described above.
