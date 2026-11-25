@@ -102,7 +102,7 @@ Refer to [Tests of iluvatar3.6 backend](https://github.com/flagos-ai/FlagTree/tr
 
 Install flagtree as described above.
 
-Install flag_gems and vllm-plugin-fl as follows.
+Install flag_gems, flaggems_vllm and vllm-plugin-fl as follows.
 
 ```shell
 git clone https://github.com/flagos-ai/FlagGems.git
