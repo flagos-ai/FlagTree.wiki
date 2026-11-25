@@ -252,7 +252,6 @@ If your network connection is available, you do not need to download the depende
 
 ```shell
 mkdir -p ~/.flagtree/iluvatar; cd ~/.flagtree/iluvatar
-# llvm
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/iluvatar-llvm18-x86_64_v0.5.0.tar.gz
 tar zxvf iluvatar-llvm18-x86_64_v0.5.0.tar.gz
 
