@@ -104,7 +104,7 @@ Refer to [Tests of iluvatar3.6 backend](https://github.com/flagos-ai/FlagTree/tr
 
 ## 4. Run Qwen vLLM benchmark
 
-**4.0 Use the image**
+**4.0 Use the image (BI-V150)**
 
 ```shell
 # vllm0.32.0
