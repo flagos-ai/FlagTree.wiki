@@ -176,9 +176,22 @@ Refer to [Tests of ascend3.5 backend](https://github.com/flagos-ai/FlagTree/blob
 
 ## 4. Run Qwen vLLM benchmark
 
-**4.1 Use the image (910C)**
+**4.0 Use the image (910C)**
 
 ```shell
+# vllm0.32.0: cann9.1.0, python3.11, ubuntu24.04
+## 910C
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend-910c-py311-torch2.10.0-vllm0.32.0-cann9.1.0-ubuntu24.04-aarch64:202611-3.5-base
+### Plan A: docker pull (27.4GB)
+docker pull ${IMAGE}
+### Plan B: docker load (GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend-910c-py311-torch2.10.0-vllm0.32.0-cann9.1.0-ubuntu24.04-aarch64.202611-3.5-base.tar.gz
+docker load -i flagtree-ascend-910c-py311-torch2.10.0-vllm0.32.0-cann9.1.0-ubuntu24.04-aarch64.202611-3.5-base.tar.gz
+```
+
+```shell
+# vllm0.24.0: cann9.0.0, python3.11, ubuntu22.04
+## 910C
 ### Plan A: docker pull (19.2GB)
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64:202608-torch2.10.0-vllm0.20.2
 docker pull ${IMAGE}
@@ -188,25 +201,36 @@ wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend3.5-910
 docker load -i flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64.202608-torch2.10.0-vllm0.20.2.tar.gz
 ```
 
-**4.2 Install FlagOS**
+**4.1 Install FlagOS**
 
 Install flagtree as described above.
 
-Install flag_gems and vllm-plugin-fl as follows.
+Install flag_gems, flaggems_vllm and vllm-plugin-fl as follows.
 
 ```shell
 git clone https://github.com/flagos-ai/FlagGems.git
-cd FlagGems; git checkout qwen-vllm_for_ascend
+cd FlagGems
+git checkout v5.4.0  # For vllm0.32.0
+git checkout qwen-vllm_for_ascend  # For vllm0.24.0
+python3 -m pip install --no-build-isolation .
+```
+
+```shell
+git clone https://github.com/flagos-ai/FlagGems-vllm.git
+cd FlagGems-vllm
+git checkout v0.1.0  # For vllm0.32.0
 python3 -m pip install --no-build-isolation .
 ```
 
 ```shell
 git clone https://github.com/flagos-ai/vllm-plugin-FL.git
 cd vllm-plugin-FL
+git checkout 01e5b60  # For vllm0.32.0
+git chekout 1326a33  # For vllm0.24.0
 python3 -m pip install --no-build-isolation .
 ```
 
-**4.3 Download the model**
+**4.2 Download the model**
 
 ```shell
 python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B \
@@ -215,7 +239,7 @@ python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
     --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B
 ```
 
-**4.4 Run the benchmark**
+**4.3 Run the benchmark**
 
 ```shell
 export BENCH_SCRIPT_DIR="${GIT_DIR}/FlagTree/.github/workflows/benchmark/ascend/ascend3.5-qwen3.6"
