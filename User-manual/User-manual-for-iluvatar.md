@@ -106,13 +106,24 @@ Install flag_gems and vllm-plugin-fl as follows.
 
 ```shell
 git clone https://github.com/flagos-ai/FlagGems.git
-cd FlagGems; git checkout v5.3.5
+cd FlagGems
+git checkout v5.5.0.dev0  # For vllm0.32.0
+git checkout v5.3.5  # For vllm0.24.0
+python3 -m pip install --no-build-isolation .
+```
+
+```shell
+git clone https://github.com/flagos-ai/FlagGems-vllm.git
+cd FlagGems-vllm
+git checkout ee34323  # For vllm0.32.0
 python3 -m pip install --no-build-isolation .
 ```
 
 ```shell
 git clone https://github.com/flagos-ai/vllm-plugin-FL.git
-cd vllm-plugin-FL; git checkout v0.3.0-rc1.post1
+cd vllm-plugin-FL
+git checkout 62e4aed5f  # For vllm0.32.0
+git checkout v0.3.0-rc1.post1  # For vllm0.24.0
 python3 -m pip install --no-build-isolation .
 ```
 
