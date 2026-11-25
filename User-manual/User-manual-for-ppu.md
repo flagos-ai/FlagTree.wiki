@@ -95,7 +95,7 @@ Refer to [Tests of ppu3.6 backend](https://github.com/flagos-ai/FlagTree/tree/ma
 
 ## 4. Run Qwen vLLM benchmark
 
-**4.0 Use the image**
+**4.0 Use the image (810E|890P)**
 
 ```shell
 # vllm0.32.0
