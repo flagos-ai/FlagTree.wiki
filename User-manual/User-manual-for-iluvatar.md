@@ -10,17 +10,19 @@
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
 ```shell
-modinfo iluvatar | grep "description"  # 6384f0db
-ixsmi  # IX-ML: 4.4.0  Driver Version: 4.5.0  CUDA Version: 10.2
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04:202609-3.6-vllm0.24.0
-# Plan A: docker pull (55.3GB)
+## Plan A: docker pull (55.3GB)
 docker pull ${IMAGE}
-# Plan B: docker load (20GB)
+## Plan B: docker load (20GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
 docker load -i flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
 ```
 
 ```shell
+# host
+ixsmi  # Driver Version: 4.5.0
+modinfo iluvatar | grep "description"  # 6384f0db
+
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
     --net=host --privileged --shm-size 32g \
@@ -31,6 +33,10 @@ docker run -dit \
     -v /data1:/data1 -v /home:/home \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
+
+# container
+ixsmi  # CUDA Version: 10.2
+export CUDA_VISIBLE_DEVICES=0  # Select chip
 ```
 
 **1.2 Source-free Installation**
@@ -118,6 +124,21 @@ docker pull ${IMAGE}
 ## Plan B: docker load (20GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
 docker load -i flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
+```
+
+```shell
+CONTAINER=flagtree-dev-xxx
+docker run -dit \
+    --net=host --privileged --shm-size 32g \
+    --security-opt seccomp=unconfined \
+    -v /usr/local/corex-4.5.0/lib64/libcuda.so.1:/usr/local/corex/lib64/libcuda.so.1 \
+    -v /usr/local/corex-4.5.0/lib64/libixml.so:/usr/local/corex/lib64/libixml.so \
+    -v /usr/local/corex-4.5.0/bin/ixsmi:/usr/local/corex/bin/ixsmi \
+    -v /lib/modules:/lib/modules -v /dev:/dev  \
+    -v /etc/localtime:/etc/localtime:ro \
+    -v /data1:/data1 -v /home:/home \
+    -w /root --entrypoint /bin/bash --name ${CONTAINER} ${IMAGE}
+docker exec -it ${CONTAINER} /bin/bash
 ```
 
 **4.1 Install FlagOS**
