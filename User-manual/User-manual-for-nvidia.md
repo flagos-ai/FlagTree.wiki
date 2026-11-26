@@ -192,8 +192,7 @@ docker load -i flagtree-py312-torch2.11.0_cu130-cuda13.0-ubuntu24.04.202609-3.6-
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
     --entrypoint /bin/bash \
-    --net=host --uts=host --ipc=host --privileged \
-    --shm-size 512g \
+    --net=host --uts=host --ipc=host --privileged --shm-size 32g \
     --security-opt seccomp=unconfined \
     --gpus=all \
     -v /etc/localtime:/etc/localtime:ro \
