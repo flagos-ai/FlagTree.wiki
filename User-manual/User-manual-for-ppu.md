@@ -102,7 +102,7 @@ Refer to [Tests of ppu3.6 backend](https://github.com/flagos-ai/FlagTree/tree/ma
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202611-3.6-vllm0.32.0
 ## Plan A: docker pull (40GB)
 docker pull ${IMAGE}
-## Plan B: docker load (18GB)
+## Plan B: docker load (14GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202611-3.6-vllm0.32.0.tar.gz
 docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202611-3.6-vllm0.32.0.tar.gz
 ```
