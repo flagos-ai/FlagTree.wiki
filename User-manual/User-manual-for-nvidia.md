@@ -22,7 +22,6 @@ CONTAINER=flagtree-dev-xxx
 docker run -dit \
     --net=host --uts=host --ipc=host --privileged \
     --ulimit stack=67108864 --ulimit memlock=-1 \
-    --security-opt seccomp=unconfined \
     --gpus=all \
     -v /etc/localtime:/etc/localtime:ro \
     -v /data:/data -v /home:/home \
@@ -193,7 +192,6 @@ CONTAINER=flagtree-dev-xxx
 docker run -dit \
     --entrypoint /bin/bash \
     --net=host --uts=host --ipc=host --privileged --shm-size 32g \
-    --security-opt seccomp=unconfined \
     --gpus=all \
     -v /etc/localtime:/etc/localtime:ro \
     -v /data:/data -v /home:/home \
