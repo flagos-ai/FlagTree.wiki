@@ -190,12 +190,11 @@ docker load -i flagtree-py312-torch2.11.0_cu130-cuda13.0-ubuntu24.04.202609-3.6-
 ```shell
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
-    --entrypoint /bin/bash \
     --net=host --uts=host --ipc=host --privileged --shm-size 32g \
     --gpus=all \
     -v /etc/localtime:/etc/localtime:ro \
     -v /data:/data -v /home:/home \
-    -w /root --name ${CONTAINER} ${IMAGE}
+    -w /root --entrypoint /bin/bash --name ${CONTAINER} ${IMAGE}
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
