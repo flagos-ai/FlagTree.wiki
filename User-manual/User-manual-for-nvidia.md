@@ -226,7 +226,7 @@ python3 -m pip install --no-build-isolation .
 ```shell
 git clone https://github.com/flagos-ai/FlagGems-vllm.git
 cd FlagGems-vllm
-git checkout -b codex/ascend-v2-sampling-v020  # For vllm0.32.0
+git checkout v0.1.0  # For vllm0.32.0
 python3 -m pip install --no-build-isolation .
 ```
 
