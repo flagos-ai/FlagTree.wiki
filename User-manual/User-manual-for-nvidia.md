@@ -9,24 +9,33 @@
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
 ```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.8.0a0_5228986c39.nv25.05-cuda12.9-ubuntu24.04:202608-3.6-base
-## Plan A: docker pull (36.1GB)
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04:202611-3.6-base
+## Plan A: docker pull (37.4GB)
 docker pull ${IMAGE}
-## Plan B: docker load (16GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-py312-torch2.8.0a0_5228986c39.nv25.05-cuda12.9-ubuntu24.04.202608-3.6-base.tar.gz
-docker load -i flagtree-py312-torch2.8.0a0_5228986c39.nv25.05-cuda12.9-ubuntu24.04.202608-3.6-base.tar.gz
+## Plan B: docker load (14GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202611-3.6-base.tar.gz
+docker load -i flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202611-3.6-base.tar.gz
 ```
 
 ```shell
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
-    --net=host --uts=host --ipc=host --privileged \
-    --ulimit stack=67108864 --ulimit memlock=-1 \
+    --net=host --uts=host --ipc=host --privileged --shm-size 32g \
     --gpus=all \
     -v /etc/localtime:/etc/localtime:ro \
     -v /data:/data -v /home:/home \
-    -w /root --name ${CONTAINER} ${IMAGE} bash
+    -w /root --entrypoint /bin/bash --name ${CONTAINER} ${IMAGE}
 docker exec -it ${CONTAINER} /bin/bash
+```
+
+```
+## Main software packages:
+vllm==0.32.0+cu129, transformers==5.19.0,
+torch==2.13.0+cu129, torchvision==0.28.0+cu129, torchaudio==2.11.0+cu129, torchcodec==0.16.0+cu129,
+flashinfer-jit-cache==0.7.0.post1+cu129,
+nvidia-nvshmem-cu12==3.4.5, nvidia-cusparse-cu12==12.5.10.65, nvidia-cusolver-cu12==11.7.5.82,
+numpy==2.2.6, pandas==3.1.1, pybind11==3.1.0, distro==1.9.0, SQLAlchemy==2.0.48, scipy==1.18.1,
+nanobind==3.1.0, setuptools==80.10.2, wheel==0.48.0
 ```
 
 **1.2 Source-free Installation (for Triton 3.6)**
@@ -173,7 +182,7 @@ Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree
 **4.0 Use the image (for Triton 3.6)**
 
 ```shell
-# vllm0.32.0
+# vllm0.32.0: torch2.13
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04:202611-3.6-base
 ## Plan A: docker pull (37.4GB)
 docker pull ${IMAGE}
@@ -183,7 +192,7 @@ docker load -i flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.2
 ```
 
 ```shell
-# vllm0.24.0
+# vllm0.24.0: torch2.11
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.11.0_cu130-cuda13.0-ubuntu24.04:202609-3.6-vllm0.24.0
 ## Plan A: docker pull (42GB)
 docker pull ${IMAGE}
@@ -192,22 +201,11 @@ wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-py312-torch2.
 docker load -i flagtree-py312-torch2.11.0_cu130-cuda13.0-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
 ```
 
-```shell
-CONTAINER=flagtree-dev-xxx
-docker run -dit \
-    --net=host --uts=host --ipc=host --privileged --shm-size 32g \
-    --gpus=all \
-    -v /etc/localtime:/etc/localtime:ro \
-    -v /data:/data -v /home:/home \
-    -w /root --entrypoint /bin/bash --name ${CONTAINER} ${IMAGE}
-docker exec -it ${CONTAINER} /bin/bash
-```
-
 **4.1 Install FlagOS**
 
 Install flagtree as described above.
 
-Install flag_gems, flaggems_vllm, vllm-plugin-fl and flagcx as follows.
+Install flag_gems, flaggems_vllm and vllm-plugin-fl as follows.
 
 ```shell
 git clone https://github.com/flagos-ai/FlagGems.git
@@ -220,21 +218,19 @@ python3 -m pip install --no-build-isolation .
 ```shell
 git clone https://github.com/flagos-ai/FlagGems-vllm.git
 cd FlagGems-vllm
-git checkout v0.1.0  # For vllm0.32.0
+git checkout b5c2c22  # For vllm0.32.0
 python3 -m pip install --no-build-isolation .
 ```
 
 ```shell
 git clone https://github.com/flagos-ai/vllm-plugin-FL.git
 cd vllm-plugin-FL
-git checkout TODO  # For vllm0.32.0
+git checkout -b 0.5.0-dev origin/0.5.0-dev  # For vllm0.32.0
 git checkout v0.3.0-rc0  # For vllm0.24.0
 python3 -m pip install --no-build-isolation .
 ```
 
 ```shell
-python3.12 -m pip install 'flagcx==0.14.1+cuda13.3' \
-    --index-url https://resource.flagos.net/repository/flagos-pypi-nvidia/simple  # For vllm0.32.0
 python3.12 -m pip install 'flagcx==0.14.0rc2.post2+cuda13.3' \
     --index-url https://resource.flagos.net/repository/flagos-pypi-nvidia/simple  # For vllm0.24.0
 ```
