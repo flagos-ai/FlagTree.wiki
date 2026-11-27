@@ -144,7 +144,7 @@ Note that the script will prompt for manual confirmation during execution.
 apt update; apt install zlib1g zlib1g-dev libxml2 libxml2-dev nlohmann-json3-dev
 cd ${YOUR_CODE_DIR}/FlagTree
 python3 -m pip install -r python/requirements.txt
-cd python; git checkout -b triton_v3.1.x origin/triton_v3.2.x  # For Triton 3.1
+cd python; git checkout -b triton_v3.1.x origin/triton_v3.1.x  # For Triton 3.1
 cd python; git checkout -b triton_v3.2.x origin/triton_v3.2.x  # For Triton 3.2
 cd python; git checkout -b triton_v3.3.x origin/triton_v3.3.x  # For Triton 3.3
 git checkout -b triton_v3.4.x origin/triton_v3.4.x  # For Triton 3.4
