@@ -38,15 +38,6 @@ RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simpl
 python3.12 -m pip install flagtree===0.7.0 $RES
 ```
 
-```shell
-# For cuda13.3
-python3 -m pip install 'flagcx==0.14.0rc2.post2+cuda13.3' \
-    --index-url https://resource.flagos.net/repository/flagos-pypi-nvidia/simple
-# For cuda12.8
-python3 -m pip install 'flagcx==0.14.0rc2.post2+cuda12.8' \
-    --index-url https://resource.flagos.net/repository/flagos-pypi-nvidia/simple
-```
-
 ## 2. Build from Source
 
 **2.1 Manually download the LLVM**
@@ -239,6 +230,8 @@ python3 -m pip install --no-build-isolation .
 ```
 
 ```shell
+pip install 'flagcx==0.14.1+cuda13.3' \
+    --index-url https://resource.flagos.net/repository/flagos-pypi-nvidia/simple  # For vllm0.32.0
 python3 -m pip install 'flagcx==0.14.0rc2.post2+cuda13.3' \
     --index-url https://resource.flagos.net/repository/flagos-pypi-nvidia/simple  # For vllm0.24.0
 ```
