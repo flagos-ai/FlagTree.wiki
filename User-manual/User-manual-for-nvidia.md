@@ -10,9 +10,9 @@ Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to do
 
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.8.0a0_5228986c39.nv25.05-cuda12.9-ubuntu24.04:202608-3.6-base
-# Plan A: docker pull (36.1GB)
+## Plan A: docker pull (36.1GB)
 docker pull ${IMAGE}
-# Plan B: docker load (16GB)
+## Plan B: docker load (16GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-py312-torch2.8.0a0_5228986c39.nv25.05-cuda12.9-ubuntu24.04.202608-3.6-base.tar.gz
 docker load -i flagtree-py312-torch2.8.0a0_5228986c39.nv25.05-cuda12.9-ubuntu24.04.202608-3.6-base.tar.gz
 ```
@@ -176,9 +176,20 @@ Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree
 
 ## 4. Run Qwen vLLM benchmark
 
-**4.1 Use the image (for Triton 3.6)**
+**4.0 Use the image (for Triton 3.6)**
 
 ```shell
+# vllm0.32.0
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04:202611-3.6-base
+# Plan A: docker pull (37.4GB)
+docker pull ${IMAGE}
+# Plan B: docker load (14GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202611-3.6-base.tar.gz
+docker load -i flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202611-3.6-base.tar.gz
+```
+
+```shell
+# vllm0.24.0
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.11.0_cu130-cuda13.0-ubuntu24.04:202609-3.6-vllm0.24.0
 # Plan A: docker pull (42GB)
 docker pull ${IMAGE}
@@ -198,7 +209,7 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-**4.2 Install FlagOS**
+**4.1 Install FlagOS**
 
 Install flagtree as described above.
 
@@ -229,10 +240,10 @@ python3 -m pip install --no-build-isolation .
 
 ```shell
 python3 -m pip install 'flagcx==0.14.0rc2.post2+cuda13.3' \
-    --index-url https://resource.flagos.net/repository/flagos-pypi-nvidia/simple
+    --index-url https://resource.flagos.net/repository/flagos-pypi-nvidia/simple  # For vllm0.24.0
 ```
 
-**4.3 Download the model**
+**4.2 Download the model**
 
 ```shell
 python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B \
@@ -241,7 +252,7 @@ python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
     --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B
 ```
 
-**4.4 Run the benchmark**
+**4.3 Run the benchmark**
 
 ```shell
 # ~/env.sh
