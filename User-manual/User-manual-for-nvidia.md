@@ -202,17 +202,28 @@ docker exec -it ${CONTAINER} /bin/bash
 
 Install flagtree as described above.
 
-Install flag_gems, vllm-plugin-fl and flagcx as follows.
+Install flag_gems, flaggems_vllm, vllm-plugin-fl and flagcx as follows.
 
 ```shell
 git clone https://github.com/flagos-ai/FlagGems.git
-cd FlagGems; git checkout v5.4.0
+cd FlagGems
+git checkout 6fe7709  # For vllm0.32.0
+git checkout v5.4.0  # For vllm0.24.0
+python3 -m pip install --no-build-isolation .
+```
+
+```shell
+git clone https://github.com/flagos-ai/FlagGems-vllm.git
+cd FlagGems-vllm
+git checkout -b codex/ascend-v2-sampling-v020  # For vllm0.32.0
 python3 -m pip install --no-build-isolation .
 ```
 
 ```shell
 git clone https://github.com/flagos-ai/vllm-plugin-FL.git
-cd vllm-plugin-FL; git checkout v0.3.0-rc0
+cd vllm-plugin-FL
+git checkout TODO  # For vllm0.32.0
+git checkout v0.3.0-rc0  # For vllm0.24.0
 python3 -m pip install --no-build-isolation .
 ```
 
