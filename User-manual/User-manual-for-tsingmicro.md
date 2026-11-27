@@ -20,6 +20,7 @@ docker load -i flagtree-tsingmicro-py310-torch2.11.0-ubuntu22.04.202608-3.6-V0.2
 ```
 
 ```shell
+# host
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
     --network=host --ipc=host --privileged \
@@ -29,6 +30,10 @@ docker run -dit \
     -v /data:/data -v /home:/home -v /mnt:/mnt \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
+
+# container
+export USE_TORCH_XLA=0 TORCH_COMPILE_DISABLE=1
+export PRECISION_MODE=0  # 0: High performance (default), 2: High precision
 ```
 
 **1.2 Source-free Installation**
