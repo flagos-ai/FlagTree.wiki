@@ -32,6 +32,8 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
+Image info:
+
 ```
 ## Main software packages:
 /opt/dtk/aillvm  # https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/aillvm.tar.gz (replaced)
