@@ -28,7 +28,7 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
-Image info: based on vllm/vllm-openai:v0.32.0-cu129
+Image info: based on `vllm/vllm-openai:v0.32.0-cu129`
 
 ```
 ## Main software packages:
