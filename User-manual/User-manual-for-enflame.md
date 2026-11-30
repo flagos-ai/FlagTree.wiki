@@ -30,7 +30,7 @@ docker load -i flagtree-enflame-py312-torch2.11.0-gcu400-4.1.6-ubuntu24.04.20261
 ```
 
 ```shell
-# host
+# Host
 TopsRider=TopsRider_Triton_gcu-1.0.20261116.cc.1.9.29_deb_amd64.run  # GCU300
 TopsRider=TopsRider_Triton_gcu-1.0.20261116.cc.4.1.6_deb_amd64.run   # GCU400
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/${TopsRider}
@@ -46,7 +46,7 @@ docker run -dit \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 
-# container
+# Container
 dpkg -s triton-gcu  # 1.0.20261116.cc.1.9.29 (GCU300), 1.0.20261116.cc.4.1.6 (GCU400)
 export TOPS_VISIBLE_DIVECES=0  # Select chip
 ```
