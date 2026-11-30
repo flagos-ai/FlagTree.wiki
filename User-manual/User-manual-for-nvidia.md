@@ -9,12 +9,12 @@
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
 ```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04:202611-3.6-base
-## Plan A: docker pull (37.4GB)
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04:202612-3.6-base
+## Plan A: docker pull (38.6GB)
 docker pull ${IMAGE}
 ## Plan B: docker load (14GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202611-3.6-base.tar.gz
-docker load -i flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202611-3.6-base.tar.gz
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202612-3.6-base.tar.gz
+docker load -i flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202612-3.6-base.tar.gz
 ```
 
 ```shell
@@ -36,6 +36,11 @@ flashinfer-jit-cache==0.7.0.post1+cu129,
 nvidia-nvshmem-cu12==3.4.5, nvidia-cusparse-cu12==12.5.10.65, nvidia-cusolver-cu12==11.7.5.82,
 numpy==2.2.6, pandas==3.1.1, pybind11==3.1.0, distro==1.9.0, SQLAlchemy==2.0.48, scipy==1.18.1,
 nanobind==3.1.0, setuptools==80.10.2, wheel==0.48.0
+
+mlir==0.5.0 --index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple  # For building FlagTree
+    export PATH=/usr/local/lib/python3.12/dist-packages/mlir/llvm_artifact/bin:${PATH}  # For Running TLE-Raw
+/opt/nccl-2.26.5  # Extracted from https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/nccl-2.26.5.tar.gz
+    export CCL_HOME=/opt/nccl-2.26.5  # For buiding FlagCX
 ```
 
 **1.2 Source-free Installation (for Triton 3.6)**
