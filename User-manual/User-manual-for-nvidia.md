@@ -34,7 +34,7 @@ Based on vllm/vllm-openai:v0.32.0-cu129
 ## Main software packages:
 vllm==0.32.0+cu129, transformers==5.19.0,
 torch==2.13.0+cu129, torchvision==0.28.0+cu129, torchaudio==2.11.0+cu129, torchcodec==0.16.0+cu129,
-flashinfer-jit-cache==0.7.0.post1+cu129,
+flashinfer-python==0.7.0.post1, flashinfer-jit-cache==0.7.0.post1+cu129,
 nvidia-nvshmem-cu12==3.4.5, nvidia-cusparse-cu12==12.5.10.65, nvidia-cusolver-cu12==11.7.5.82,
 numpy==2.2.6, pandas==3.1.1, pybind11==3.1.0, distro==1.9.0, SQLAlchemy==2.0.48, scipy==1.18.1,
 nanobind==3.1.0, setuptools==80.10.2, wheel==0.48.0
