@@ -29,6 +29,8 @@ docker exec -it ${CONTAINER} /bin/bash
 ```
 
 ```
+Based on vllm/vllm-openai:v0.32.0-cu129
+
 ## Main software packages:
 vllm==0.32.0+cu129, transformers==5.19.0,
 torch==2.13.0+cu129, torchvision==0.28.0+cu129, torchaudio==2.11.0+cu129, torchcodec==0.16.0+cu129,
