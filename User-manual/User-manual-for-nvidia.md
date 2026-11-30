@@ -41,7 +41,7 @@ nanobind==3.1.0, setuptools==80.10.2, wheel==0.48.0
 
 mlir==0.5.0 --index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple  # For building
     export PATH=/usr/local/lib/python3.12/dist-packages/mlir/llvm_artifact/bin:${PATH}  # For TLE-Raw
-/opt/nccl-2.26.5  # Extracted from https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/nccl-2.26.5.tar.gz
+/opt/nccl-2.26.5  # https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/nccl-2.26.5.tar.gz
     export CCL_HOME=/opt/nccl-2.26.5  # For buiding FlagCX
 ```
 
