@@ -10,7 +10,6 @@
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
 ```shell
-tsm_smi  # SMI V0.28791.2.01
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-tsingmicro-py310-torch2.11.0-ubuntu22.04:202608-3.6-V0.28791.2.01-base
 # Plan A: docker pull (13.3GB)
 docker pull ${IMAGE}
@@ -20,7 +19,9 @@ docker load -i flagtree-tsingmicro-py310-torch2.11.0-ubuntu22.04.202608-3.6-V0.2
 ```
 
 ```shell
-# host
+# Host
+tsm_smi --version  # Driver Version: V0.28791.2
+
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
     --network=host --ipc=host --privileged \
@@ -31,7 +32,8 @@ docker run -dit \
     -w /root --name ${CONTAINER} ${IMAGE} bash
 docker exec -it ${CONTAINER} /bin/bash
 
-# container
+# Container
+tsm_smi --version  # Runtime Version: 1.4.0, Multimedia Version: 1.0.0
 export USE_TORCH_XLA=0 TORCH_COMPILE_DISABLE=1
 export PRECISION_MODE=0  # 0: High performance (default), 2: High precision
 ```
