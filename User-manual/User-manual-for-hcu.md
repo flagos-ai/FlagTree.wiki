@@ -32,6 +32,11 @@ docker run -dit \
 docker exec -it ${CONTAINER} /bin/bash
 ```
 
+```
+## Main software packages:
+/opt/dtk/aillvm  # Extracted from https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/aillvm.tar.gz and replaced
+```
+
 **1.2 Source-free Installation**
 
 ```shell
