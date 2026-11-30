@@ -20,7 +20,7 @@ docker load -i flagtree-tsingmicro-py310-torch2.11.0-ubuntu22.04.202608-3.6-V0.2
 
 ```shell
 # Host
-tsm_smi --version  # Driver Version: V0.28791.2
+tsm_smi --version  # Driver Version: V0.28791.2, Runtime Version: 1.4.0
 
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
