@@ -42,7 +42,7 @@ export PRECISION_MODE=0  # 0: High performance (default), 2: High precision
 # Note: First install PyTorch, then execute the following commands
 python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
 RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.10 -m pip install flagtree===0.7.1a1+tsingmicro3.6 $RES
+python3.10 -m pip install flagtree===0.7.1+tsingmicro3.6 $RES
 ```
 
 ⚠️ The tsingmicro3.6 version requires installing the FlagTree dependencies according to steps `2.1`.
