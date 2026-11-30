@@ -232,7 +232,7 @@ python3 -m pip install --no-build-isolation .
 ```shell
 git clone https://github.com/flagos-ai/vllm-plugin-FL.git
 cd vllm-plugin-FL
-git checkout -b 0.5.0-dev origin/0.5.0-dev  # For vllm0.32.0
+git checkout 4856534  # For vllm0.32.0, on branch 0.5.0-dev
 git checkout v0.3.0-rc0  # For vllm0.24.0
 python3 -m pip install --no-build-isolation .
 ```
