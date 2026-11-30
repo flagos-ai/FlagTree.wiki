@@ -12,7 +12,7 @@ Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to do
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04:202612-3.6-base
 ## Plan A: docker pull (38.6GB)
 docker pull ${IMAGE}
-## Plan B: docker load (14GB)
+## Plan B: docker load (15GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202612-3.6-base.tar.gz
 docker load -i flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202612-3.6-base.tar.gz
 ```
@@ -37,8 +37,8 @@ nvidia-nvshmem-cu12==3.4.5, nvidia-cusparse-cu12==12.5.10.65, nvidia-cusolver-cu
 numpy==2.2.6, pandas==3.1.1, pybind11==3.1.0, distro==1.9.0, SQLAlchemy==2.0.48, scipy==1.18.1,
 nanobind==3.1.0, setuptools==80.10.2, wheel==0.48.0
 
-mlir==0.5.0 --index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple  # For building FlagTree
-    export PATH=/usr/local/lib/python3.12/dist-packages/mlir/llvm_artifact/bin:${PATH}  # For Running TLE-Raw
+mlir==0.5.0 --index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple  # For building
+    export PATH=/usr/local/lib/python3.12/dist-packages/mlir/llvm_artifact/bin:${PATH}  # For TLE-Raw
 /opt/nccl-2.26.5  # Extracted from https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/nccl-2.26.5.tar.gz
     export CCL_HOME=/opt/nccl-2.26.5  # For buiding FlagCX
 ```
@@ -188,12 +188,12 @@ Refer to [Tests of nvidia3.6 backend](https://github.com/flagos-ai/FlagTree/tree
 
 ```shell
 # vllm0.32.0: torch2.13
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04:202611-3.6-base
-## Plan A: docker pull (37.4GB)
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04:202612-3.6-base
+## Plan A: docker pull (38.6GB)
 docker pull ${IMAGE}
-## Plan B: docker load (14GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202611-3.6-base.tar.gz
-docker load -i flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202611-3.6-base.tar.gz
+## Plan B: docker load (15GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202612-3.6-base.tar.gz
+docker load -i flagtree-py312-torch2.13.0cu129-vllm0.32.0-cuda13.3-ubuntu24.04.202612-3.6-base.tar.gz
 ```
 
 ```shell
@@ -236,6 +236,8 @@ python3 -m pip install --no-build-isolation .
 ```
 
 ```shell
+python3.12 -m pip install 'flagcx==0.14.1+cuda12.8' \
+    --index-url https://resource.flagos.net/repository/flagos-pypi-nvidia/simple  # For vllm0.32.0
 python3.12 -m pip install 'flagcx==0.14.0rc2.post2+cuda13.3' \
     --index-url https://resource.flagos.net/repository/flagos-pypi-nvidia/simple  # For vllm0.24.0
 ```
