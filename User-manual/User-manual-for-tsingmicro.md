@@ -24,8 +24,7 @@ tsm_smi --version  # Driver Version: V0.28791.2, Runtime Version: 1.4.0
 
 CONTAINER=flagtree-dev-xxx
 docker run -dit \
-    --network=host --ipc=host --privileged \
-    --security-opt seccomp=unconfined \
+    --net=host --ipc=host --privileged \
     -v /dev:/dev -v /lib/modules:/lib/modules -v /sys:/sys \
     -v /etc/localtime:/etc/localtime:ro \
     -v /data:/data -v /home:/home -v /mnt:/mnt \
