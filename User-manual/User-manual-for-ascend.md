@@ -27,6 +27,15 @@ docker pull ${IMAGE}
 ### 910C Plan B: docker load (9.9GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend-910c-py312-torch2.10.0-vllm0.24.0-cann9.1.0-ubuntu22.04-aarch64.202610-3.5-shmem.tar.gz
 docker load -i flagtree-ascend-910c-py312-torch2.10.0-vllm0.24.0-cann9.1.0-ubuntu22.04-aarch64.202610-3.5-shmem.tar.gz
+
+## Main software packages:
+vllm==0.24.0+empty, vllm_ascend==0.19.1rc2.dev1157+g6443b2a38, transformers==5.13.0,
+torch==2.10.0+cpu, torch_npu==2.10.0.post2, torchvision==0.25.0+cpu, torchaudio==2.10.0+cpu,
+numpy==1.26.4, pandas==3.0.6, pybind11==3.0.4, distro==1.9.0, SQLAlchemy==2.0.48, scipy==1.16.0,
+nanobind==2.12.0, setuptools==80.10.2, wheel==0.48.0
+cann-shmem==1.6.0 --index-url=https://ascend.devcloud.huaweicloud.com/cann/pypi/simple  # For shmem
+/usr/local/Ascend/cann-9.1.0-shmem  # https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/cann-9.1.0-shmem.tar.gz
+    export PATH=/usr/local/Ascend/cann-9.1.0-shmem/bin:${PATH}  # For shmem
 ```
 
 ```shell
@@ -47,6 +56,14 @@ docker pull ${IMAGE}
 ### 910C Plan B: docker load (5.2GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend-910c-py311-cann9.1.0-ubuntu22.04-aarch64.202610-3.5-torch2.12.0-shmem-base.tar.gz
 docker load -i flagtree-ascend-910c-py311-cann9.1.0-ubuntu22.04-aarch64.202610-3.5-torch2.12.0-shmem-base.tar.gz
+
+## Main software packages:
+torch==2.12.0+cpu, torch_npu==2.12.0,
+numpy==1.26.4, pandas==3.0.6, pybind11==3.1.0, distro==1.9.0, SQLAlchemy==2.0.48, scipy==1.16.0,
+nanobind==2.12.0, setuptools==79.0.1, wheel==0.48.0
+cann-shmem==1.6.0 --index-url=https://ascend.devcloud.huaweicloud.com/cann/pypi/simple  # For shmem
+/usr/local/Ascend/cann-9.1.0-shmem  # https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/cann-9.1.0-shmem.tar.gz
+    export PATH=/usr/local/Ascend/cann-9.1.0-shmem/bin:${PATH}  # For shmem
 ```
 
 ```shell
