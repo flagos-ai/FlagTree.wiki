@@ -136,6 +136,15 @@ docker pull ${IMAGE}
 ## Plan B: docker load (18GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-3.6-vllm0.24.0.tar.gz
 docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-3.6-vllm0.24.0.tar.gz
+
+## Main software packages:
+vllm==0.24.0+empty, transformers==5.8.1,
+torch==2.10.0, torchvision==0.25.0, torchaudio==2.10.0,
+flashinfer-python==0.6.8.post1+v0.1.0.ppu2.1.0,
+numpy==1.26.0, pandas==3.0.5, pybind11==3.1.0, distro==1.9.0, SQLAlchemy==2.0.52, scipy==1.11.3,
+nanobind==3.0.0, setuptools==80.10.2, wheel==0.48.0
+mlir==0.5.0 --index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple  # For building
+    export PATH=/usr/local/lib/python3.12/dist-packages/mlir/llvm_artifact/bin:${PATH}  # For TLE-Raw
 ```
 
 **4.1 Install FlagOS**
