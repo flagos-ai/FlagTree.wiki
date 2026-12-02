@@ -39,6 +39,16 @@ ixsmi  # CUDA Version: 10.2
 export CUDA_VISIBLE_DEVICES=0  # Select chip
 ```
 
+Image info:
+
+```
+## Main software packages:
+vllm==0.24.0+empty, transformers==5.14.1,
+torch==2.10.0+corex.4.5.0, torchvision==0.25.0+corex.4.5.0, torchaudio==2.10.0+corex.4.5.0,
+numpy==1.26.4, pandas==3.0.5, pybind11==3.1.0, distro==1.9.0, SQLAlchemy==2.0.52, scipy==1.17.1,
+nanobind==3.0.1, setuptools==80.10.2, wheel==0.48.0
+```
+
 **1.2 Source-free Installation**
 
 ```shell
@@ -113,6 +123,12 @@ docker pull ${IMAGE}
 ## Plan B: docker load (20GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202611-3.6-vllm0.32.0.tar.gz
 docker load -i flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202611-3.6-vllm0.32.0.tar.gz
+
+## Main software packages:
+vllm==0.32.0+empty, transformers==5.14.1,
+torch==2.10.0+corex.4.5.0, torchvision==0.25.0+corex.4.5.0, torchaudio==2.10.0+corex.4.5.0,
+numpy==1.26.4, pandas==3.0.6, pybind11==3.1.0, distro==1.9.0, SQLAlchemy==2.0.48, scipy==1.17.1,
+nanobind==3.1.0, setuptools==80.10.2, wheel==0.48.0
 ```
 
 ```shell
@@ -123,6 +139,12 @@ docker pull ${IMAGE}
 ## Plan B: docker load (20GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
 docker load -i flagtree-iluvatar-py312-torch2.10.0-corex4.5.0-cu10.2-ubuntu24.04.202609-3.6-vllm0.24.0.tar.gz
+
+## Main software packages:
+vllm==0.24.0+empty, transformers==5.14.1,
+torch==2.10.0+corex.4.5.0, torchvision==0.25.0+corex.4.5.0, torchaudio==2.10.0+corex.4.5.0,
+numpy==1.26.4, pandas==3.0.5, pybind11==3.1.0, distro==1.9.0, SQLAlchemy==2.0.52, scipy==1.17.1,
+nanobind==3.0.1, setuptools==80.10.2, wheel==0.48.0
 ```
 
 ```shell
