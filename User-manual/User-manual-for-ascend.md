@@ -187,6 +187,15 @@ docker pull ${IMAGE}
 ### Plan B: docker load (9.7GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend-910c-py311-torch2.10.0-vllm0.32.0-cann9.1.0-ubuntu24.04-aarch64.202611-3.5-base.tar.gz
 docker load -i flagtree-ascend-910c-py311-torch2.10.0-vllm0.32.0-cann9.1.0-ubuntu24.04-aarch64.202611-3.5-base.tar.gz
+
+## Main software packages:
+vllm==0.32.0+empty, transformers==5.17.0,
+torch==2.10.0+cpu, torch_npu==2.10.0, torchvision==0.25.0+cpu, torchaudio==2.10.0+cpu,
+numpy==1.26.4, pandas==3.1.1, pybind11==3.0.3, distro==1.9.0, SQLAlchemy==2.0.48, scipy==1.16.0,
+nanobind==2.12.0, setuptools==80.10.2, wheel==0.48.0
+cann-shmem==1.6.0 --index-url=https://ascend.devcloud.huaweicloud.com/cann/pypi/simple  # For shmem
+/usr/local/Ascend/cann-9.1.0-shmem  # https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/cann-9.1.0-shmem.tar.gz
+    export PATH=/usr/local/Ascend/cann-9.1.0-shmem/bin:${PATH}  # For shmem
 ```
 
 ```shell
