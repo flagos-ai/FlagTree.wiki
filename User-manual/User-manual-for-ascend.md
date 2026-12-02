@@ -184,7 +184,7 @@ Refer to [Tests of ascend3.5 backend](https://github.com/flagos-ai/FlagTree/blob
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend-910c-py311-torch2.10.0-vllm0.32.0-cann9.1.0-ubuntu24.04-aarch64:202611-3.5-base
 ### Plan A: docker pull (27.4GB)
 docker pull ${IMAGE}
-### Plan B: docker load (GB)
+### Plan B: docker load (9.7GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend-910c-py311-torch2.10.0-vllm0.32.0-cann9.1.0-ubuntu24.04-aarch64.202611-3.5-base.tar.gz
 docker load -i flagtree-ascend-910c-py311-torch2.10.0-vllm0.32.0-cann9.1.0-ubuntu24.04-aarch64.202611-3.5-base.tar.gz
 ```
