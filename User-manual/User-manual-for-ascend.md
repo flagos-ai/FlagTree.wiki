@@ -199,7 +199,7 @@ cann-shmem==1.6.0 --index-url=https://ascend.devcloud.huaweicloud.com/cann/pypi/
 ```
 
 ```shell
-# vllm0.24.0: cann9.0.0, python3.11, ubuntu22.04
+# vllm0.20.2: cann9.0.0, python3.11, ubuntu22.04
 ## 910C
 ### Plan A: docker pull (19.2GB)
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64:202608-torch2.10.0-vllm0.20.2
@@ -208,6 +208,12 @@ docker pull ${IMAGE}
 IMAGE=flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64:202608-torch2.10.0-vllm0.20.2
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64.202608-torch2.10.0-vllm0.20.2.tar.gz
 docker load -i flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64.202608-torch2.10.0-vllm0.20.2.tar.gz
+
+## Main software packages:
+vllm==0.20.2+empty, transformers==5.5.3,
+torch==2.10.0+cpu, torch_npu==2.10.0, torchvision==0.25.0+cpu, torchaudio==2.10.0+cpu,
+numpy==1.26.4, pandas==3.0.5, pybind11==3.0.4, distro==1.9.0, SQLAlchemy==2.0.51, scipy==1.13.1,
+nanobind==2.13.0, setuptools==79.0.1, wheel==0.47.0
 ```
 
 **4.1 Install FlagOS**
