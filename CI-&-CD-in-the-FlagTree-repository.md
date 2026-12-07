@@ -7,32 +7,29 @@ It not only serves as a quality gate but also enables rapid validation across mu
 
 |Backend|Unit test<br>& tutorials|FlagGems<br>test|FlagGems-vllm<br>test|Distributed<br>test|VLLM<br>test|CD|
 |-------|------------------------|----------------|---------------------|-------------------|------------|--|
-|nvidia3.8|✅|||||
-|nvidia3.7|✅|||||
-|nvidia3.6|✅|||||
-|nvidia3.5|✅|||||
-|tileir3.6|✅|||||
-|amd3.6|✅|||||
-|aipu3.3|✅|||||
-|enflame3.6<br>GCU400|✅|||||
-|enflame3.6<br>GCU300|✅|||||
-|enflame3.5<br>GCU300|✅|||||
-|ascend3.5<br>910b(py312)|✅|||||
-|ascend3.5<br>910b(py311)|✅|||||
-|ascend3.5<br>910c(py312)|✅|||||
-|ascend3.5<br>910c(py311)|✅|||||
-|rpu3.6|✅|||||
-|hcu3.6<br>bw1000|✅|||||
-|hcu3.6<br>bw1100|✅|||||
-|iluvatar3.6<br>BI-V150|✅|||||
-|metax3.6<br>C550|✅|||||
-|mthreads3.6<br>S5000|✅|||||
-|spacemit3.6|✅|||||
-|sunrise3.6|✅|||||
-|ppu3.6<br>810E|✅|||||
-|tsingmicro3.7<br>TX81|✅|||||
-|tsingmicro3.6<br>TX81|✅|||||
-|xpu3.6<br>P800|✅|||||
+|nvidia3.6|✅|✅|||||
+|tileir3.6|✅||||||
+|amd3.6|✅|✅|✅||||
+|aipu3.3|✅||||||
+|enflame3.6<br>GCU400|✅||||||
+|enflame3.6<br>GCU300|✅|✅|||||
+|enflame3.5<br>GCU300|✅||||||
+|ascend3.5<br>910b(py312)|✅|✅||✅|||
+|ascend3.5<br>910b(py311)|✅|||✅|||
+|ascend3.5<br>910c(py312)|✅|✅||✅|||
+|ascend3.5<br>910c(py311)|✅|✅||✅|||
+|rpu3.6|✅||||||
+|hcu3.6<br>bw1000|✅|✅|✅||||
+|hcu3.6<br>bw1100|✅|✅|✅||||
+|iluvatar3.6<br>BI-V150|✅|✅|✅||||
+|metax3.6<br>C550|✅|✅|✅||||
+|mthreads3.6<br>S5000|✅|✅|✅||||
+|spacemit3.6|✅||||||
+|sunrise3.6|✅||||||
+|ppu3.6<br>810E|✅|✅|✅||||
+|tsingmicro3.7<br>TX81|✅|✅|||||
+|tsingmicro3.6<br>TX81|✅|✅|||||
+|xpu3.6<br>P800|✅|✅|✅||||
 
 
 
