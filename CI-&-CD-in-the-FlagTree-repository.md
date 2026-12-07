@@ -11,14 +11,13 @@ It not only serves as a quality gate but also enables rapid validation across mu
 |amd3.6|✅|✅|✅|||✅|
 |enflame3.6<br>GCU400|✅||||||
 |enflame3.6<br>GCU300|✅|✅|||✅|✅|
-|enflame3.5<br>GCU300|✅||||||
 |ascend3.5<br>910b(py312)|✅|✅||✅||✅|
 |ascend3.5<br>910b(py311)|✅|||✅|||
 |ascend3.5<br>910c(py312)|✅|✅||✅|||
 |ascend3.5<br>910c(py311)|✅|✅||✅|✅|✅|
 |hcu3.6<br>bw1000|✅|✅|✅||✅|✅|
 |hcu3.6<br>bw1100|✅|✅|✅|✅|✅||
-|iluvatar3.6<br>BI-V150|✅|✅|✅||||
+|iluvatar3.6<br>BI-V150|✅|✅|✅||✅|✅|
 |metax3.6<br>C550|✅|✅|✅||✅|✅|
 |mthreads3.6<br>S5000|✅|✅|✅||✅|✅|
 |ppu3.6<br>810E|✅|✅|✅||✅|✅|
