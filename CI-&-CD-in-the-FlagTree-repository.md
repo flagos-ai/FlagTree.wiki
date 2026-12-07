@@ -9,8 +9,7 @@ It not only serves as a quality gate but also enables rapid validation across mu
 |-------|------------------------|----------------|---------------------|-------------------|------------|--|
 |nvidia3.6|✅|✅||✅|✅|✅|
 |amd3.6|✅|✅|✅|||✅|
-|enflame3.6<br>GCU400|✅||||||
-|enflame3.6<br>GCU300|✅|✅|||✅|✅|
+|enflame3.6|✅|✅|||✅|✅|
 |ascend3.5<br>910b(py312)|✅|✅||✅||✅|
 |ascend3.5<br>910b(py311)|✅|||✅|||
 |ascend3.5<br>910c(py312)|✅|✅||✅|||
@@ -22,7 +21,6 @@ It not only serves as a quality gate but also enables rapid validation across mu
 |mthreads3.6<br>S5000|✅|✅|✅||✅|✅|
 |ppu3.6<br>810E|✅|✅|✅||✅|✅|
 |tsingmicro3.7<br>TX81|✅|✅||||✅|
-|tsingmicro3.6<br>TX81|✅|✅||||✅|
 |xpu3.6<br>P800|✅|✅|✅||✅|✅|
 |aipu3.3|✅|||||✅|
 |rpu3.6|✅||||||
