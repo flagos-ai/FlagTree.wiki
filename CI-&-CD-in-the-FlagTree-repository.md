@@ -14,24 +14,25 @@ It not only serves as a quality gate but also enables rapid validation across mu
 |tileir3.6|✅|||||
 |amd3.6|✅|||||
 |aipu3.3|✅|||||
-|enflame3.6|✅|||||
-|enflame3.5|✅|||||
-|ascend3.5-910b(py312)|✅|||||
-|ascend3.5-910b(py311)|✅|||||
-|ascend3.5-910c(py312)|✅|||||
-|ascend3.5-910c(py311)|✅|||||
+|enflame3.6<br>GCU400|✅|||||
+|enflame3.6<br>GCU300|✅|||||
+|enflame3.5<br>GCU300|✅|||||
+|ascend3.5<br>910b(py312)|✅|||||
+|ascend3.5<br>910b(py311)|✅|||||
+|ascend3.5<br>910c(py312)|✅|||||
+|ascend3.5<br>910c(py311)|✅|||||
 |rpu3.6|✅|||||
-|hcu3.6(bw1000)|✅|||||
-|hcu3.6(bw1100)|✅|||||
-|iluvatar3.6|✅|||||
-|metax3.6|✅|||||
-|mthreads3.6|✅|||||
+|hcu3.6<br>bw1000|✅|||||
+|hcu3.6<br>bw1100|✅|||||
+|iluvatar3.6<br>BI-V150|✅|||||
+|metax3.6<br>C550|✅|||||
+|mthreads3.6<br>S5000|✅|||||
 |spacemit3.6|✅|||||
 |sunrise3.6|✅|||||
-|ppu3.6|✅|||||
-|tsingmicro3.7|✅|||||
-|tsingmicro3.6|✅|||||
-|xpu3.6|✅|||||
+|ppu3.6<br>810E|✅|||||
+|tsingmicro3.7<br>TX81|✅|||||
+|tsingmicro3.6<br>TX81|✅|||||
+|xpu3.6<br>P800|✅|||||
 
 
 
