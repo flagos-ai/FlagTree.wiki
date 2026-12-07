@@ -5,8 +5,8 @@ It not only serves as a quality gate but also enables rapid validation across mu
 <br>
 <img width="756" height="94" alt="image" src="https://github.com/user-attachments/assets/1a608201-8188-4170-ae5e-5688532720f0" />
 
-|Backend|Unit test & tutorials|FlagGems test|FlagGems-vllm test|Distributed test|VLLM test|CD|
-|-------|---------------------|-------------|------------------|----------------|---------|--|
+|Backend|Unit test<br>& tutorials|FlagGems<br>test|FlagGems-vllm<br>test|Distributed<br>test|VLLM<br>test|CD|
+|-------|------------------------|----------------|---------------------|-------------------|------------|--|
 |nvidia3.8|✅|||||
 |nvidia3.7|✅|||||
 |nvidia3.6|✅|||||
