@@ -1,7 +1,7 @@
 # 💫 HYGON（海光信息）[hcu](https://github.com/flagos-ai/FlagTree/tree/main/third_party/hcu/)3.6
 
 - Based on Triton 3.6, x64
-- Available for K100, BW1000, BW1100
+- Available for K100, BW1000, BW1101
 
 ## 1. Quick start
 
