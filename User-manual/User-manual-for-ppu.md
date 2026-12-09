@@ -47,9 +47,6 @@ torch==2.10.0, torchvision==0.25.0, torchaudio==2.10.0,
 flashinfer-python==0.6.8.post1+v0.1.0.ppu2.1.0,
 numpy==1.26.0, pandas==3.0.5, pybind11==3.1.0, distro==1.9.0, SQLAlchemy==2.0.52, scipy==1.11.3,
 nanobind==3.0.0, setuptools==80.10.2, wheel==0.48.0
-
-mlir==0.5.0 --index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple  # For building
-    export PATH=/usr/local/lib/python3.12/dist-packages/mlir/llvm_artifact/bin:${PATH}  # For TLE-Raw
 ```
 
 **1.2 Source-free Installation**
