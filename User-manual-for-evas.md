@@ -11,9 +11,9 @@ Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to do
 
 ```shell
 IMAGE=harbor.baai.ac.cn/flagtree/flagtree-evas-py310-torch2.14.1-runtime0.3.4-ubuntu22.04:202612-3.6-base
-## Plan A: docker pull (GB)
+## Plan A: docker pull (17.4GB)
 docker pull ${IMAGE}
-## Plan B: docker load (GB)
+## Plan B: docker load (7.3GB)
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-evas-py310-torch2.14.1-runtime0.3.4-ubuntu22.04.202612-3.6-base.tar.gz
 docker load -i flagtree-evas-py310-torch2.14.1-runtime0.3.4-ubuntu22.04.202612-3.6-base.tar.gz
 ```
