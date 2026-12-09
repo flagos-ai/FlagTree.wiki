@@ -8,6 +8,8 @@
 
 ### 💫 ARM China（安谋科技）[aipu](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-aipu)
 
+### 💫 EVAS Intelligence（奕行智能）[evas](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-evas)
+
 ### 💫 Enflame（燧原）[enflame](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-enflame)
 
 ### 💫 Huawei Ascend（华为昇腾）[ascend](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-ascend)
