@@ -50,7 +50,7 @@ python3 -m pip show pybind11  # Should be 3.0.1
 # Note: First install PyTorch, then execute the following commands
 python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
 RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.10 -m pip install flagtree===0.7.2a1+xpu3.6 $RES
+python3.10 -m pip install flagtree===0.7.2+xpu3.6 $RES
 ```
 
 ## 2. Build from Source
@@ -69,17 +69,17 @@ mkdir llvm-pub22 && \
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-device-libs-ubuntu-x64_v0.3.6.1.1.tar.gz
 tar zxvf xpu-device-libs-ubuntu-x64_v0.3.6.1.1.tar.gz
 # xpu-python-impl-so
-wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-python-impl-so_v0.3.6.9.2.tar.gz
-mkdir xpu-python-impl-so_v0.3.6.9.2 && \
-    tar zxvf xpu-python-impl-so_v0.3.6.9.2.tar.gz -C xpu-python-impl-so_v0.3.6.9.2 --strip-components=1
+wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-python-impl-so_v0.3.6.9.5.tar.gz
+mkdir xpu-python-impl-so_v0.3.6.9.5 && \
+    tar zxvf xpu-python-impl-so_v0.3.6.9.5.tar.gz -C xpu-python-impl-so_v0.3.6.9.5 --strip-components=1
 tar zxvf 
 # xpu-runtime-so
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-runtime-so_v0.3.6.2.0.tar.gz
 tar zxvf xpu-runtime-so_v0.3.6.2.0.tar.gz
 # xpu-sdnn-objects
-wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-sdnn-objects_v0.3.6.9.1.tar.gz
-mkdir xpu-sdnn-objects_v0.3.6.9.1 && \
-    tar zxvf xpu-sdnn-objects_v0.3.6.9.1.tar.gz -C xpu-sdnn-objects_v0.3.6.9.1 --strip-components=1
+wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-sdnn-objects_v0.3.6.9.2.tar.gz
+mkdir xpu-sdnn-objects_v0.3.6.9.2 && \
+    tar zxvf xpu-sdnn-objects_v0.3.6.9.2.tar.gz -C xpu-sdnn-objects_v0.3.6.9.2 --strip-components=1
 # xre-Linux-x86_64
 wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/xre-Linux-x86_64_v0.3.0.tar.gz
 tar zxvf xre-Linux-x86_64_v0.3.0.tar.gz
