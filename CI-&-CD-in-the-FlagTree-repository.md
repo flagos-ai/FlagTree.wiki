@@ -10,7 +10,7 @@ It not only serves as a quality gate but also enables rapid validation across mu
 |Backend|Unit test<br>& tutorials|FlagGems<br>test|FlagGems-vllm<br>test|Distributed<br>test|VLLM<br>test|CD|
 |-------|------------------------|----------------|---------------------|-------------------|------------|--|
 |nvidia3.6|✅|✅||✅|✅|✅|
-|amd3.6|✅|✅|✅||✅|✅|
+|amd3.6|✅|✅|✅|✅||✅|
 |enflame3.6|✅|✅|✅||✅|✅|
 |ascend3.5<br>910b(py312)|✅|✅||✅||✅|
 |ascend3.5<br>910b(py311)|✅|||✅|||
