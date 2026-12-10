@@ -10,12 +10,12 @@
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
 ```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202608-3.6-base
-## Plan A: docker pull (42.7GB)
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04:202607-3.6-base
+## Plan A: docker pull (40.3GB)
 docker pull ${IMAGE}
-## Plan B: docker load (18GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202608-3.6-base.tar.gz
-docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202608-3.6-base.tar.gz
+## Plan B: docker load (17GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-3.6-base.tar.gz
+docker load -i flagtree-ppu-py312-torch2.10.0-sdk2.1.0-cu130-ubuntu24.04.202607-3.6-base.tar.gz
 ```
 
 ```shell
