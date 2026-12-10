@@ -72,7 +72,6 @@ tar zxvf xpu-device-libs-ubuntu-x64_v0.3.6.1.1.tar.gz
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-python-impl-so_v0.3.6.9.5.tar.gz
 mkdir xpu-python-impl-so_v0.3.6.9.5 && \
     tar zxvf xpu-python-impl-so_v0.3.6.9.5.tar.gz -C xpu-python-impl-so_v0.3.6.9.5 --strip-components=1
-tar zxvf 
 # xpu-runtime-so
 wget https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-runtime-so_v0.3.6.2.0.tar.gz
 tar zxvf xpu-runtime-so_v0.3.6.2.0.tar.gz
