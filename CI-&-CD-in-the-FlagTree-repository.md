@@ -18,7 +18,7 @@ It not only serves as a quality gate but also enables rapid validation across mu
 |ascend3.5<br>910c(py311)|✅|✅|✅|✅|✅|✅|
 |hcu3.6<br>bw1000|✅|✅|✅||✅|✅|
 |hcu3.6<br>bw1101|✅|✅|✅|✅|✅||
-|iluvatar3.6<br>BI-V150|✅|✅|✅||✅|✅|
+|iluvatar3.6<br>BI-V150|✅|✅|✅|✅|✅|✅|
 |metax3.6<br>C550|✅|✅|✅||✅|✅|
 |mthreads3.6<br>S5000|✅|✅|✅||✅|✅|
 |ppu3.6<br>810E|✅|✅|✅||✅|✅|
