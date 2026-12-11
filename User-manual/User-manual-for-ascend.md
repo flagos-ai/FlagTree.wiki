@@ -13,7 +13,7 @@ Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to do
 # cann9.1.0, python3.12
 
 ## 910B
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend-910c-py312-torch2.10.0-vllm0.24.0-cann9.1.0-ubuntu22.04-aarch64:202610-3.5-shmem
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-ascend-910b-py312-torch2.10.0-vllm0.24.0-cann9.1.0-ubuntu22.04-aarch64:202610-3.5-shmem
 ### 910B Plan A: docker pull (29.2GB)
 docker pull ${IMAGE}
 ### 910B Plan B: docker load (9.9GB)
