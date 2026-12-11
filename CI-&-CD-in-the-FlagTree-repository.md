@@ -25,10 +25,10 @@ It not only serves as a quality gate but also enables rapid validation across mu
 |tsingmicro3.7<br>TX81|✅|✅||||✅|
 |xpu3.6<br>P800|✅|✅|✅||✅|✅|
 |aipu3.3|✅|||||✅|
+|evas3.6|✅||||||
 |rpu3.6|✅||||||
 |spacemit3.6|✅||||||
 |sunrise3.6|✅||||||
 |tileir3.6|✅|||||✅|
-
 
 
