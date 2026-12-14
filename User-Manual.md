@@ -57,10 +57,10 @@ RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simpl
 |ascend    |python3.12 -m pip install flagtree===0.7.2+ascend3.5 $RES       |3.5|GLIBC_2.35<br>GLIBCXX_3.4.30<br>CXXABI_1.3.13|
 |ascend    |python3.11 -m pip install flagtree===0.7.2+ascend3.5 $RES       |3.5|GLIBC_2.35<br>GLIBCXX_3.4.30<br>CXXABI_1.3.13|
 |enflame   |python3.12 -m pip install flagtree===0.7.1+enflame3.6 $RES      |3.6|GLIBC_2.39<br>GLIBCXX_3.4.33<br>CXXABI_1.3.15|
-|hcu       |python3.10 -m pip install flagtree===0.7.1a1+hcu3.6 $RES        |3.6|GLIBC_2.35<br>GLIBCXX_3.4.30<br>CXXABI_1.3.13|
-|iluvatar  |python3.12 -m pip install flagtree===0.7.1a2+iluvatar3.6 $RES   |3.6|GLIBC_2.39<br>GLIBCXX_3.4.33<br>CXXABI_1.3.15|
+|hcu       |python3.10 -m pip install flagtree===0.7.1+hcu3.6 $RES          |3.6|GLIBC_2.35<br>GLIBCXX_3.4.30<br>CXXABI_1.3.13|
+|iluvatar  |python3.12 -m pip install flagtree===0.7.1+iluvatar3.6 $RES     |3.6|GLIBC_2.39<br>GLIBCXX_3.4.33<br>CXXABI_1.3.15|
 |metax     |python3.12 -m pip install flagtree===0.7.0+metax3.6 $RES        |3.6|GLIBC_2.35<br>GLIBCXX_3.4.30<br>CXXABI_1.3.13|
-|mthreads  |python3.10 -m pip install flagtree===0.7.1a2+mthreads3.6 $RES   |3.6|GLIBC_2.35<br>GLIBCXX_3.4.30<br>CXXABI_1.3.13|
+|mthreads  |python3.10 -m pip install flagtree===0.7.1+mthreads3.6 $RES     |3.6|GLIBC_2.35<br>GLIBCXX_3.4.30<br>CXXABI_1.3.13|
 |ppu       |python3.12 -m pip install flagtree===0.7.1+ppu3.6 $RES          |3.6|GLIBC_2.39<br>GLIBCXX_3.4.33<br>CXXABI_1.3.15|
 |sunrise   |python3.10 -m pip install flagtree===0.7.0+sunrise3.6 $RES      |3.6|GLIBC_2.39<br>GLIBCXX_3.4.33<br>CXXABI_1.3.15|
 |tsingmicro|python3.12 -m pip install flagtree===0.8.1a1+tsingmicro3.7 $RES |3.7|GLIBC_2.39<br>GLIBCXX_3.4.33<br>CXXABI_1.3.15|
