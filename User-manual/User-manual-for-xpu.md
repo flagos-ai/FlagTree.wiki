@@ -26,7 +26,7 @@ CONTAINER=flagtree-dev-xxx
 docker run -dit \
     --net=host --privileged \
     --ulimit stack=67108864 --ulimit memlock=-1 \
-    --ulimit nofile=120000 --shm-size=256g \
+    --ulimit nofile=120000 --shm-size=32g \
     --cap-add=SYS_PTRACE --cap-add=SYS_ADMIN \
     --security-opt seccomp=unconfined \
     --device=/dev/xpu0:/dev/xpu0 --device=/dev/xpu1:/dev/xpu1 \
