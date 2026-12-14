@@ -10,12 +10,12 @@
 Tips: You can use `apt install aria2; aria2c -c ...` instead of `wget ...` to download large files with resume support.
 
 ```shell
-IMAGE=harbor.baai.ac.cn/flagtree/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04:20261021-vllm0.24.0-plugin-cx-gems
-# Plan A: docker pull (30.6GB)
+IMAGE=harbor.baai.ac.cn/flagtree/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04:202611-vllm0.24.0-plugin-cx-gems
+# Plan A: docker pull (34.1GB)
 docker pull ${IMAGE}
-# Plan B: docker load (14GB)
-wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.20261021-vllm0.24.0-plugin-cx-gems.tar.gz
-docker load -i flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.20261021-vllm0.24.0-plugin-cx-gems.tar.gz
+# Plan B: docker load (15GB)
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202611-vllm0.24.0-plugin-cx-gems.tar.gz
+docker load -i flagtree-xpu3.6-py310-torch2.9.0-ubuntu22.04.202611-vllm0.24.0-plugin-cx-gems.tar.gz
 ```
 
 ```shell
@@ -166,7 +166,7 @@ python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
 
 ```shell
 # ~/env.sh
-export CUDA_VISIBLE_DEVICES=0,1,2,3  # P800 * 4 for Qwen3.6-27B
+export CUDA_VISIBLE_DEVICES=0,1  # P800 * 4 for Qwen3.6-27B
 export VLLM_QWEN3_PORT=7000
 ```
 
