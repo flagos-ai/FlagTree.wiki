@@ -123,6 +123,8 @@ python3.12 -m pip install flagtree===0.7.2+ascend3.5 $RES
 python3.11 -m pip install flagtree===0.7.2+ascend3.5 $RES
 ```
 
+It is available for `cann9.1.0` & `cann9.2.1`.
+
 ## 2. Build from Source
 
 **2.1 Manually download the FlagTree dependencies**
