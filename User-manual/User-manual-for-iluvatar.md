@@ -55,7 +55,7 @@ nanobind==3.0.1, setuptools==80.10.2, wheel==0.48.0
 # Note: First install PyTorch, then execute the following commands
 python3 -m pip uninstall -y triton  # Repeat the cmd until fully uninstalled
 RES="--index-url=https://resource.flagos.net/repository/flagos-pypi-hosted/simple"
-python3.12 -m pip install flagtree===0.7.1+iluvatar3.6 $RES
+python3.12 -m pip install flagtree===0.8.0a1+iluvatar3.6 $RES
 ```
 
 ## 2. Build from Source
