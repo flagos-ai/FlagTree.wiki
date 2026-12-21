@@ -113,6 +113,18 @@ tar zxvf cann-9.1.0-shmem.tar.gz
 export PATH=/usr/local/Ascend/cann-9.1.0-shmem/bin:${PATH}
 ```
 
+To use FlagTree under other CANN versions, apply the following patches.
+
+```shell
+cd /usr/local/Ascend
+wget https://baai-cp-web.ks3-cn-beijing.ksyuncs.com/trans/cann-9.1.0-shmem-tools.tar.gz
+tar zxvf cann-9.1.0-shmem-tools.tar.gz
+export CANN_TOOLS_PATH=/usr/local/Ascend/cann-9.1.0-shmem-tools/tools
+export PATH=${CANN_TOOLS_PATH}/bisheng_compiler/bin:${CANN_TOOLS_PATH}/bishengir/bin:${PATH}
+export LD_LIBRARY_PATH=${CANN_TOOLS_PATH}/bisheng_compiler/lib:${CANN_TOOLS_PATH}/bishengir/lib:${LD_LIBRARY_PATH}
+which bisheng bishengir-compile bishengir-opt
+```
+
 **1.3 Source-free Installation**
 
 ```shell
