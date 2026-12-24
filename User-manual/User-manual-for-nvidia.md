@@ -245,10 +245,11 @@ python3.12 -m pip install 'flagcx==0.14.0rc2.post2+cuda13.3' \
 **4.2 Download the model**
 
 ```shell
+cd ${MODEL_DIR}
 python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-27B \
-    --local_dir ${MODEL_DIR}/Qwen3.6-27B
+    --local_dir ./Qwen3.6-27B
 python3 -m modelscope.cli.cli download --model Qwen/Qwen3.6-35B-A3B \
-    --local_dir ${MODEL_DIR}/Qwen3.6-35B-A3B
+    --local_dir ./Qwen3.6-35B-A3B
 ```
 
 **4.3 Run the benchmark**
